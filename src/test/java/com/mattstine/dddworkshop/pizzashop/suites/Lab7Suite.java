@@ -2,15 +2,14 @@ package com.mattstine.dddworkshop.pizzashop.suites;
 
 import com.mattstine.dddworkshop.pizzashop.delivery.*;
 import com.mattstine.dddworkshop.pizzashop.kitchen.*;
-import org.junit.platform.runner.JUnitPlatform;
 import org.junit.platform.suite.api.IncludeTags;
 import org.junit.platform.suite.api.SelectClasses;
-import org.junit.runner.RunWith;
+import org.junit.platform.suite.api.Suite;
 
 /**
  * @author Matt Stine
  */
-@RunWith(JUnitPlatform.class)
+@Suite
 @SelectClasses({
 		KitchenOrderTests.class,
 		PizzaTests.class,

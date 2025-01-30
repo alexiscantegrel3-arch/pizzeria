@@ -7,11 +7,10 @@ import com.mattstine.dddworkshop.pizzashop.payments.DefaultPaymentServiceIntegra
 import com.mattstine.dddworkshop.pizzashop.payments.DefaultPaymentServiceTests;
 import com.mattstine.dddworkshop.pizzashop.payments.InProcessEventSourcedPaymentRepositoryTests;
 import com.mattstine.dddworkshop.pizzashop.payments.PaymentTests;
-import org.junit.platform.runner.JUnitPlatform;
 import org.junit.platform.suite.api.SelectClasses;
-import org.junit.runner.RunWith;
+import org.junit.platform.suite.api.Suite;
 
-@RunWith(JUnitPlatform.class)
+@Suite
 @SelectClasses({
         AmountTests.class,
         InProcessEventLogTests.class,

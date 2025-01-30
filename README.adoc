@@ -1,0 +1,28 @@
+= Domain-Driven Design and Event-Driven Microservices
+
+*Learning a Pathway to Evolutionary Architecture*
+
+
+This project is a fork fom https://github.com/ddd-edm-online-course/ddd-edm-course-lab-tmpl
+
+== Running Tests
+
+Use the available profiles to test the different labs:
+
+.Testing the first lab
+[source,shell]
+----
+mvn test -PLab1
+----
+
+.Testing the second lab
+[source,shell]
+----
+mvn test -PLab2
+----
+
+.Testing the last lab
+[source,shell]
+----
+mvn test -PLab7
+----
