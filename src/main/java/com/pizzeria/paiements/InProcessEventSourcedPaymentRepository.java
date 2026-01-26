@@ -1,15 +1,15 @@
 package com.pizzeria.paiements;
 
-import com.pizzeria.infrastructure.events.ports.EventLog;
-import com.pizzeria.infrastructure.events.ports.Topic;
-import com.pizzeria.infrastructure.repository.adapters.InProcessEventSourcedRepository;
+import com.pizzeria.infrastructure.evenements.ports.JournalDesEvenements;
+import com.pizzeria.infrastructure.evenements.ports.Theme;
+import com.pizzeria.infrastructure.repository.adapters.DepotEvenementsEnCoursDeTraitement;
 
 /**
  * @author Matt Stine
  */
-final class InProcessEventSourcedPaymentRepository extends InProcessEventSourcedRepository<PaymentReference, Payment, Payment.PaymentState, PaymentEvent, PaymentAddedEvent> implements PaymentRepository {
-    InProcessEventSourcedPaymentRepository(EventLog eventLog,
-                                           Topic topic) {
-        super(eventLog, PaymentReference.class, Payment.class, Payment.PaymentState.class, PaymentAddedEvent.class, topic);
+final class InProcessEventSourcedPaymentRepository extends DepotEvenementsEnCoursDeTraitement<ReferencePaiement, Paiement, Paiement.PaymentState, EvenementPaiement, PaymentAddedEvent> implements DepotPaiement {
+    InProcessEventSourcedPaymentRepository(JournalDesEvenements journalDesEvenements,
+                                           Theme theme) {
+        super(journalDesEvenements, ReferencePaiement.class, Paiement.class, Paiement.PaymentState.class, PaymentAddedEvent.class, theme);
     }
 }

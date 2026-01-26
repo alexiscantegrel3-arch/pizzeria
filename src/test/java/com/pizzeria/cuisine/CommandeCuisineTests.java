@@ -1,8 +1,8 @@
 package com.pizzeria.cuisine;
 
-import com.pizzeria.infrastructure.events.ports.EventLog;
-import com.pizzeria.infrastructure.events.ports.Topic;
-import com.pizzeria.commandes.OnlineOrderReference;
+import com.pizzeria.infrastructure.evenements.ports.JournalDesEvenements;
+import com.pizzeria.infrastructure.evenements.ports.Theme;
+import com.pizzeria.commandes.ReferenceCommandeEnLigne;
 import org.junit.jupiter.api.*;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -17,20 +17,20 @@ import static org.mockito.Mockito.verify;
 @IndicativeSentencesGeneration(separator = " ", generator = DisplayNameGenerator.ReplaceUnderscores.class)
 public class CommandeCuisineTests {
 
-    private CommandeCuisine kitchenOrder;
-    private EventLog eventLog;
+    private CommandeCuisine commandeCuisine;
+    private JournalDesEvenements journalDesEvenements;
     private ReferenceCommandeCuisine ref;
-    private OnlineOrderReference onlineOrderRef;
+    private ReferenceCommandeEnLigne referenceCommandeEnLigne;
 
     @BeforeEach
     public void setUp() {
-        eventLog = mock(EventLog.class);
+        journalDesEvenements = mock(JournalDesEvenements.class);
         ref = new ReferenceCommandeCuisine();
-        onlineOrderRef = new OnlineOrderReference();
-        kitchenOrder = CommandeCuisine.builder()
+        referenceCommandeEnLigne = new ReferenceCommandeEnLigne();
+        commandeCuisine = CommandeCuisine.builder()
                 .ref(ref)
-                .onlineOrderRef(onlineOrderRef)
-                .eventLog(eventLog)
+                .onlineOrderRef(referenceCommandeEnLigne)
+                .journalDesEvenements(journalDesEvenements)
                 .pizza(CommandeCuisine.Pizza.builder().taille(CommandeCuisine.Pizza.Taille.PETITE).build())
                 .pizza(CommandeCuisine.Pizza.builder().taille(CommandeCuisine.Pizza.Taille.MOYENNE).build())
                 .build();
@@ -39,119 +39,119 @@ public class CommandeCuisineTests {
     @Test
     @Tag("Lab1Tests")
     public void should_be_buildable() {
-        assertThat(kitchenOrder).isNotNull();
+        assertThat(commandeCuisine).isNotNull();
     }
 
     @Test
     @Tag("Lab1Tests")
     public void should_start_in_the_new_state() {
-        assertThat(kitchenOrder.isNew()).isTrue();
+        assertThat(commandeCuisine.estNouvelle()).isTrue();
     }
 
     @Test
     @Tag("Lab1Tests")
     public void should_update_its_state_when_it_receives_the_start_prep_command() {
-        kitchenOrder.startPrep();
-        assertThat(kitchenOrder.isPrepping()).isTrue();
+        commandeCuisine.commencerPreparation();
+        assertThat(commandeCuisine.estEnPreparation()).isTrue();
     }
 
     @Test
     @Tag("Lab1Tests")
     public void should_only_start_prepping_if_it_is_in_the_new_state() {
-        kitchenOrder.startPrep();
-        assertThatIllegalStateException().isThrownBy(kitchenOrder::startPrep);
+        commandeCuisine.commencerPreparation();
+        assertThatIllegalStateException().isThrownBy(commandeCuisine::commencerPreparation);
     }
 
     @Test
     @Tag("Lab1Tests")
     public void should_update_its_state_when_it_receives_the_start_bake_command() {
-        kitchenOrder.startPrep();
-        kitchenOrder.startBake();
-        assertThat(kitchenOrder.isBaking()).isTrue();
+        commandeCuisine.commencerPreparation();
+        commandeCuisine.commencerCuisson();
+        assertThat(commandeCuisine.estEnCuisson()).isTrue();
     }
 
     @Test
     @Tag("Lab1Tests")
 	public void should_only_start_baking_if_it_is_in_the_prepping_state() {
-        assertThatIllegalStateException().isThrownBy(kitchenOrder::startBake);
+        assertThatIllegalStateException().isThrownBy(commandeCuisine::commencerCuisson);
     }
 
     @Test
     @Tag("Lab1Tests")
     public void should_update_its_state_when_it_receives_the_start_assembly_command() {
-        kitchenOrder.startPrep();
-        kitchenOrder.startBake();
-        kitchenOrder.startAssembly();
-        assertThat(kitchenOrder.hasStartedAssembly()).isTrue();
+        commandeCuisine.commencerPreparation();
+        commandeCuisine.commencerCuisson();
+        commandeCuisine.commencerAssemblage();
+        assertThat(commandeCuisine.hasStartedAssembly()).isTrue();
     }
 
     @Test
     @Tag("Lab1Tests")
     public void should_only_start_assembling_if_it_is_in_the_baking_state() {
-        assertThatIllegalStateException().isThrownBy(kitchenOrder::startAssembly);
+        assertThatIllegalStateException().isThrownBy(commandeCuisine::commencerAssemblage);
     }
 
     @Test
     @Tag("Lab1Tests")
     public void should_update_its_state_when_it_receives_the_finish_assembly_command() {
-        kitchenOrder.startPrep();
-        kitchenOrder.startBake();
-        kitchenOrder.startAssembly();
-        kitchenOrder.finishAssembly();
-        assertThat(kitchenOrder.hasFinishedAssembly()).isTrue();
+        commandeCuisine.commencerPreparation();
+        commandeCuisine.commencerCuisson();
+        commandeCuisine.commencerAssemblage();
+        commandeCuisine.terminerAssemblage();
+        assertThat(commandeCuisine.aTermineAssemblage()).isTrue();
     }
 
     @Test
     @Tag("Lab1Tests")
     public void should_only_finish_assembling_if_it_is_in_the_assembling_state() {
-        assertThatIllegalStateException().isThrownBy(kitchenOrder::finishAssembly);
+        assertThatIllegalStateException().isThrownBy(commandeCuisine::terminerAssemblage);
     }
 
     @Test
     @Tag("Lab2Tests")
     public void should_publish_an_event_when_it_receives_the_start_prep_command() {
-        kitchenOrder.startPrep();
-        verify(eventLog).publish(eq(new Topic("kitchen_orders")), isA(KitchenOrderPrepStartedEvent.class));
+        commandeCuisine.commencerPreparation();
+        verify(journalDesEvenements).publier(eq(new Theme("kitchen_orders")), isA(EvenementCommandeCuisinePreparationCommencee.class));
     }
 
     @Test
     @Tag("Lab2Tests")
     public void should_publish_an_event_when_it_receives_the_start_bake_command() {
-        kitchenOrder.startPrep();
-        kitchenOrder.startBake();
-        verify(eventLog).publish(eq(new Topic("kitchen_orders")), isA(KitchenOrderPrepStartedEvent.class));
-        verify(eventLog).publish(eq(new Topic("kitchen_orders")), isA(KitchenOrderBakeStartedEvent.class));
+        commandeCuisine.commencerPreparation();
+        commandeCuisine.commencerCuisson();
+        verify(journalDesEvenements).publier(eq(new Theme("kitchen_orders")), isA(EvenementCommandeCuisinePreparationCommencee.class));
+        verify(journalDesEvenements).publier(eq(new Theme("kitchen_orders")), isA(EvenementCommandeCuisineCuissonCommencee.class));
     }
 
     @Test
     @Tag("Lab2Tests")
     public void should_publish_an_event_when_it_receives_the_start_assembly_command() {
-        kitchenOrder.startPrep();
-        kitchenOrder.startBake();
-        kitchenOrder.startAssembly();
-        verify(eventLog).publish(eq(new Topic("kitchen_orders")), isA(KitchenOrderPrepStartedEvent.class));
-        verify(eventLog).publish(eq(new Topic("kitchen_orders")), isA(KitchenOrderBakeStartedEvent.class));
-        verify(eventLog).publish(eq(new Topic("kitchen_orders")), isA(KitchenOrderAssemblyStartedEvent.class));
+        commandeCuisine.commencerPreparation();
+        commandeCuisine.commencerCuisson();
+        commandeCuisine.commencerAssemblage();
+        verify(journalDesEvenements).publier(eq(new Theme("kitchen_orders")), isA(EvenementCommandeCuisinePreparationCommencee.class));
+        verify(journalDesEvenements).publier(eq(new Theme("kitchen_orders")), isA(EvenementCommandeCuisineCuissonCommencee.class));
+        verify(journalDesEvenements).publier(eq(new Theme("kitchen_orders")), isA(EvenementCommandeCuisineAssemblageCommence.class));
     }
 
     @Test
     @Tag("Lab2Tests")
     public void should_publish_an_event_when_it_receives_the_finish_assembly_command() {
-        kitchenOrder.startPrep();
-        kitchenOrder.startBake();
-        kitchenOrder.startAssembly();
-        kitchenOrder.finishAssembly();
-        verify(eventLog).publish(eq(new Topic("kitchen_orders")), isA(KitchenOrderPrepStartedEvent.class));
-        verify(eventLog).publish(eq(new Topic("kitchen_orders")), isA(KitchenOrderBakeStartedEvent.class));
-        verify(eventLog).publish(eq(new Topic("kitchen_orders")), isA(KitchenOrderAssemblyStartedEvent.class));
-        verify(eventLog).publish(eq(new Topic("kitchen_orders")), isA(KitchenOrderAssemblyFinishedEvent.class));
+        commandeCuisine.commencerPreparation();
+        commandeCuisine.commencerCuisson();
+        commandeCuisine.commencerAssemblage();
+        commandeCuisine.terminerAssemblage();
+        verify(journalDesEvenements).publier(eq(new Theme("kitchen_orders")), isA(EvenementCommandeCuisinePreparationCommencee.class));
+        verify(journalDesEvenements).publier(eq(new Theme("kitchen_orders")), isA(EvenementCommandeCuisineCuissonCommencee.class));
+        verify(journalDesEvenements).publier(eq(new Theme("kitchen_orders")), isA(EvenementCommandeCuisineAssemblageCommence.class));
+        verify(journalDesEvenements).publier(eq(new Theme("kitchen_orders")), isA(EvenementCommandeCuisineAssemblageFini.class));
     }
 
     @Test
     @Tag("Lab4Tests")
     public void accumulator_function_should_return_an_added_kitchen_order() {
-        KitchenOrderAddedEvent orderAddedEvent = new KitchenOrderAddedEvent(ref, kitchenOrder.etat());
-        assertThat(kitchenOrder.accumulatorFunction().apply(kitchenOrder.identity(), orderAddedEvent)).isEqualTo(kitchenOrder);
+        EvenementCommandeCuisineAjoutee orderAddedEvent = new EvenementCommandeCuisineAjoutee(ref, commandeCuisine.etat());
+        assertThat(commandeCuisine.accumulatorFunction().apply(commandeCuisine.identite(), orderAddedEvent)).isEqualTo(commandeCuisine);
     }
 
     @Test
@@ -159,98 +159,98 @@ public class CommandeCuisineTests {
     public void accumulator_function_should_return_a_prepping_kitchen_order() {
         CommandeCuisine expectedKitchenOrder = CommandeCuisine.builder()
                 .ref(ref)
-                .onlineOrderRef(onlineOrderRef)
-                .eventLog(eventLog)
+                .onlineOrderRef(referenceCommandeEnLigne)
+                .journalDesEvenements(journalDesEvenements)
                 .pizza(CommandeCuisine.Pizza.builder().taille(CommandeCuisine.Pizza.Taille.PETITE).build())
                 .pizza(CommandeCuisine.Pizza.builder().taille(CommandeCuisine.Pizza.Taille.MOYENNE).build())
                 .build();
-        expectedKitchenOrder.startPrep();
+        expectedKitchenOrder.commencerPreparation();
 
-        KitchenOrderAddedEvent orderAddedEvent = new KitchenOrderAddedEvent(ref, kitchenOrder.etat());
-        kitchenOrder.accumulatorFunction().apply(kitchenOrder.identity(), orderAddedEvent);
+        EvenementCommandeCuisineAjoutee orderAddedEvent = new EvenementCommandeCuisineAjoutee(ref, commandeCuisine.etat());
+        commandeCuisine.accumulatorFunction().apply(commandeCuisine.identite(), orderAddedEvent);
 
-        KitchenOrderPrepStartedEvent orderPrepStartedEvent = new KitchenOrderPrepStartedEvent(ref);
-        assertThat(kitchenOrder.accumulatorFunction().apply(kitchenOrder, orderPrepStartedEvent)).isEqualTo(expectedKitchenOrder);
+        EvenementCommandeCuisinePreparationCommencee orderPrepStartedEvent = new EvenementCommandeCuisinePreparationCommencee(ref);
+        assertThat(commandeCuisine.accumulatorFunction().apply(commandeCuisine, orderPrepStartedEvent)).isEqualTo(expectedKitchenOrder);
     }
 
     @Test
     @Tag("Lab4Tests")
     public void accumulator_function_should_return_a_baking_kitchen_order() {
-        CommandeCuisine expectedKitchenOrder = CommandeCuisine.builder()
+        CommandeCuisine commandeCuisineAttendue = CommandeCuisine.builder()
                 .ref(ref)
-                .onlineOrderRef(onlineOrderRef)
-                .eventLog(eventLog)
+                .onlineOrderRef(referenceCommandeEnLigne)
+                .journalDesEvenements(journalDesEvenements)
                 .pizza(CommandeCuisine.Pizza.builder().taille(CommandeCuisine.Pizza.Taille.PETITE).build())
                 .pizza(CommandeCuisine.Pizza.builder().taille(CommandeCuisine.Pizza.Taille.MOYENNE).build())
                 .build();
-        expectedKitchenOrder.startPrep();
-        expectedKitchenOrder.startBake();
+        commandeCuisineAttendue.commencerPreparation();
+        commandeCuisineAttendue.commencerCuisson();
 
-        KitchenOrderAddedEvent orderAddedEvent = new KitchenOrderAddedEvent(ref, kitchenOrder.etat());
-        kitchenOrder.accumulatorFunction().apply(kitchenOrder.identity(), orderAddedEvent);
+        EvenementCommandeCuisineAjoutee orderAddedEvent = new EvenementCommandeCuisineAjoutee(ref, commandeCuisine.etat());
+        commandeCuisine.accumulatorFunction().apply(commandeCuisine.identite(), orderAddedEvent);
 
-        KitchenOrderPrepStartedEvent orderPrepStartedEvent = new KitchenOrderPrepStartedEvent(ref);
-        kitchenOrder.accumulatorFunction().apply(kitchenOrder, orderPrepStartedEvent);
+        EvenementCommandeCuisinePreparationCommencee orderPrepStartedEvent = new EvenementCommandeCuisinePreparationCommencee(ref);
+        commandeCuisine.accumulatorFunction().apply(commandeCuisine, orderPrepStartedEvent);
 
-        KitchenOrderBakeStartedEvent orderBakeStartedEvent = new KitchenOrderBakeStartedEvent(ref);
-        assertThat(kitchenOrder.accumulatorFunction().apply(kitchenOrder, orderBakeStartedEvent)).isEqualTo(expectedKitchenOrder);
+        EvenementCommandeCuisineCuissonCommencee orderBakeStartedEvent = new EvenementCommandeCuisineCuissonCommencee(ref);
+        assertThat(commandeCuisine.accumulatorFunction().apply(commandeCuisine, orderBakeStartedEvent)).isEqualTo(commandeCuisineAttendue);
     }
 
     @Test
     @Tag("Lab4Tests")
     public void accumulator_function_should_return_an_assembling_kitchen_order() {
-        CommandeCuisine expectedKitchenOrder = CommandeCuisine.builder()
+        CommandeCuisine commandeCuisineAttendue = CommandeCuisine.builder()
                 .ref(ref)
-                .onlineOrderRef(onlineOrderRef)
-                .eventLog(eventLog)
+                .onlineOrderRef(referenceCommandeEnLigne)
+                .journalDesEvenements(journalDesEvenements)
                 .pizza(CommandeCuisine.Pizza.builder().taille(CommandeCuisine.Pizza.Taille.PETITE).build())
                 .pizza(CommandeCuisine.Pizza.builder().taille(CommandeCuisine.Pizza.Taille.MOYENNE).build())
                 .build();
-        expectedKitchenOrder.startPrep();
-        expectedKitchenOrder.startBake();
-        expectedKitchenOrder.startAssembly();
+        commandeCuisineAttendue.commencerPreparation();
+        commandeCuisineAttendue.commencerCuisson();
+        commandeCuisineAttendue.commencerAssemblage();
 
-        KitchenOrderAddedEvent orderAddedEvent = new KitchenOrderAddedEvent(ref, kitchenOrder.etat());
-        kitchenOrder.accumulatorFunction().apply(kitchenOrder.identity(), orderAddedEvent);
+        EvenementCommandeCuisineAjoutee orderAddedEvent = new EvenementCommandeCuisineAjoutee(ref, commandeCuisine.etat());
+        commandeCuisine.accumulatorFunction().apply(commandeCuisine.identite(), orderAddedEvent);
 
-        KitchenOrderPrepStartedEvent orderPrepStartedEvent = new KitchenOrderPrepStartedEvent(ref);
-        kitchenOrder.accumulatorFunction().apply(kitchenOrder, orderPrepStartedEvent);
+        EvenementCommandeCuisinePreparationCommencee orderPrepStartedEvent = new EvenementCommandeCuisinePreparationCommencee(ref);
+        commandeCuisine.accumulatorFunction().apply(commandeCuisine, orderPrepStartedEvent);
 
-        KitchenOrderBakeStartedEvent orderBakeStartedEvent = new KitchenOrderBakeStartedEvent(ref);
-        kitchenOrder.accumulatorFunction().apply(kitchenOrder, orderBakeStartedEvent);
+        EvenementCommandeCuisineCuissonCommencee orderBakeStartedEvent = new EvenementCommandeCuisineCuissonCommencee(ref);
+        commandeCuisine.accumulatorFunction().apply(commandeCuisine, orderBakeStartedEvent);
 
-        KitchenOrderAssemblyStartedEvent orderAssemblyStartedEvent = new KitchenOrderAssemblyStartedEvent(ref);
-        assertThat(kitchenOrder.accumulatorFunction().apply(kitchenOrder, orderAssemblyStartedEvent)).isEqualTo(expectedKitchenOrder);
+        EvenementCommandeCuisineAssemblageCommence orderAssemblyStartedEvent = new EvenementCommandeCuisineAssemblageCommence(ref);
+        assertThat(commandeCuisine.accumulatorFunction().apply(commandeCuisine, orderAssemblyStartedEvent)).isEqualTo(commandeCuisineAttendue);
     }
 
     @Test
     @Tag("Lab4Tests")
     public void accumulator_function_should_return_an_assembled_kitchen_order() {
-        CommandeCuisine expectedKitchenOrder = CommandeCuisine.builder()
+        CommandeCuisine commandeCuisineAttendue = CommandeCuisine.builder()
                 .ref(ref)
-                .onlineOrderRef(onlineOrderRef)
-                .eventLog(eventLog)
+                .onlineOrderRef(referenceCommandeEnLigne)
+                .journalDesEvenements(journalDesEvenements)
                 .pizza(CommandeCuisine.Pizza.builder().taille(CommandeCuisine.Pizza.Taille.PETITE).build())
                 .pizza(CommandeCuisine.Pizza.builder().taille(CommandeCuisine.Pizza.Taille.MOYENNE).build())
                 .build();
-        expectedKitchenOrder.startPrep();
-        expectedKitchenOrder.startBake();
-        expectedKitchenOrder.startAssembly();
-        expectedKitchenOrder.finishAssembly();
+        commandeCuisineAttendue.commencerPreparation();
+        commandeCuisineAttendue.commencerCuisson();
+        commandeCuisineAttendue.commencerAssemblage();
+        commandeCuisineAttendue.terminerAssemblage();
 
-        KitchenOrderAddedEvent orderAddedEvent = new KitchenOrderAddedEvent(ref, kitchenOrder.etat());
-        kitchenOrder.accumulatorFunction().apply(kitchenOrder.identity(), orderAddedEvent);
+        EvenementCommandeCuisineAjoutee orderAddedEvent = new EvenementCommandeCuisineAjoutee(ref, commandeCuisine.etat());
+        commandeCuisine.accumulatorFunction().apply(commandeCuisine.identite(), orderAddedEvent);
 
-        KitchenOrderPrepStartedEvent orderPrepStartedEvent = new KitchenOrderPrepStartedEvent(ref);
-        kitchenOrder.accumulatorFunction().apply(kitchenOrder, orderPrepStartedEvent);
+        EvenementCommandeCuisinePreparationCommencee orderPrepStartedEvent = new EvenementCommandeCuisinePreparationCommencee(ref);
+        commandeCuisine.accumulatorFunction().apply(commandeCuisine, orderPrepStartedEvent);
 
-        KitchenOrderBakeStartedEvent orderBakeStartedEvent = new KitchenOrderBakeStartedEvent(ref);
-        kitchenOrder.accumulatorFunction().apply(kitchenOrder, orderBakeStartedEvent);
+        EvenementCommandeCuisineCuissonCommencee orderBakeStartedEvent = new EvenementCommandeCuisineCuissonCommencee(ref);
+        commandeCuisine.accumulatorFunction().apply(commandeCuisine, orderBakeStartedEvent);
 
-        KitchenOrderAssemblyStartedEvent orderAssemblyStartedEvent = new KitchenOrderAssemblyStartedEvent(ref);
-        kitchenOrder.accumulatorFunction().apply(kitchenOrder, orderAssemblyStartedEvent);
+        EvenementCommandeCuisineAssemblageCommence orderAssemblyStartedEvent = new EvenementCommandeCuisineAssemblageCommence(ref);
+        commandeCuisine.accumulatorFunction().apply(commandeCuisine, orderAssemblyStartedEvent);
 
-        KitchenOrderAssemblyFinishedEvent orderAssemblyFinishedEvent = new KitchenOrderAssemblyFinishedEvent(ref);
-        assertThat(kitchenOrder.accumulatorFunction().apply(kitchenOrder, orderAssemblyFinishedEvent)).isEqualTo(expectedKitchenOrder);
+        EvenementCommandeCuisineAssemblageFini orderAssemblyFinishedEvent = new EvenementCommandeCuisineAssemblageFini(ref);
+        assertThat(commandeCuisine.accumulatorFunction().apply(commandeCuisine, orderAssemblyFinishedEvent)).isEqualTo(commandeCuisineAttendue);
     }
 }

@@ -1,6 +1,6 @@
 package com.pizzeria.cuisine;
 
-import com.pizzeria.commandes.OnlineOrderReference;
+import com.pizzeria.commandes.ReferenceCommandeEnLigne;
 
 import java.util.Set;
 
@@ -8,13 +8,13 @@ import java.util.Set;
  * @author Matt Stine
  */
 public interface ServiceCuisine {
-	void startOrderPrep(ReferenceCommandeCuisine kitchenOrderRef);
+	void commencerPreparationCommande(ReferenceCommandeCuisine kitchenOrderRef);
 
-	void finishPizzaPrep(ReferencePizza ref);
+	void terminerPreparationPizza(ReferencePizza ref);
 
-	void removePizzaFromOven(ReferencePizza ref);
+	void retirerPizzaDuFour(ReferencePizza ref);
 
-	CommandeCuisine findKitchenOrderByOnlineOrderRef(OnlineOrderReference onlineOrderRef);
+	CommandeCuisine findKitchenOrderByOnlineOrderRef(ReferenceCommandeEnLigne onlineOrderRef);
 
 	CommandeCuisine findKitchenOrderByRef(ReferenceCommandeCuisine kitchenOrderRef);
 

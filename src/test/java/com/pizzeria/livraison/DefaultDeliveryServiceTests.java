@@ -1,12 +1,12 @@
 package com.pizzeria.livraison;
 
-import com.pizzeria.infrastructure.events.ports.EventHandler;
-import com.pizzeria.infrastructure.events.ports.EventLog;
-import com.pizzeria.infrastructure.events.ports.Topic;
+import com.pizzeria.infrastructure.evenements.ports.GestionnaireEvenements;
+import com.pizzeria.infrastructure.evenements.ports.JournalDesEvenements;
+import com.pizzeria.infrastructure.evenements.ports.Theme;
 import com.pizzeria.cuisine.ReferenceCommandeCuisine;
 import com.pizzeria.cuisine.ServiceCuisine;
-import com.pizzeria.commandes.OnlineOrderReference;
-import com.pizzeria.commandes.OrderingService;
+import com.pizzeria.commandes.ReferenceCommandeEnLigne;
+import com.pizzeria.commandes.ServiceCommandes;
 import org.junit.jupiter.api.*;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -22,23 +22,23 @@ import static org.mockito.Mockito.*;
 @IndicativeSentencesGeneration(separator = " ", generator = DisplayNameGenerator.ReplaceUnderscores.class)
 public class DefaultDeliveryServiceTests {
 
-	private DeliveryService service;
-	private EventLog eventLog;
-	private DeliveryOrderRepository deliveryOrderRepository;
+	private ServiceLivraison service;
+	private JournalDesEvenements journalDesEvenements;
+	private DepotCommandeLivraison depotCommandeLivraison;
 
 	@BeforeEach
 	public void setUp() {
-		eventLog = mock(EventLog.class);
-		deliveryOrderRepository = mock(DeliveryOrderRepository.class);
-		OrderingService orderingService = mock(OrderingService.class);
+		journalDesEvenements = mock(JournalDesEvenements.class);
+		depotCommandeLivraison = mock(DepotCommandeLivraison.class);
+		ServiceCommandes serviceCommandes = mock(ServiceCommandes.class);
 		ServiceCuisine serviceCuisine = mock(ServiceCuisine.class);
-		service = new DeliveryService(eventLog, deliveryOrderRepository, orderingService, serviceCuisine);
+		service = new ServiceLivraison(journalDesEvenements, depotCommandeLivraison, serviceCommandes, serviceCuisine);
 	}
 
 	@Test
 	@Tag("Lab7Tests")
 	public void should_subscribe_to_the_kitchen_orders_topic() {
-		verify(eventLog).subscribe(eq(new Topic("kitchen_orders")), isA(EventHandler.class));
+		verify(journalDesEvenements).souscrire(eq(new Theme("kitchen_orders")), isA(GestionnaireEvenements.class));
 	}
 
 	@Test
@@ -46,16 +46,16 @@ public class DefaultDeliveryServiceTests {
 	public void should_return_a_delivery_order_by_its_kitchen_order_reference() {
 		ReferenceCommandeCuisine kitchenOrderRef = new ReferenceCommandeCuisine();
 
-		DeliveryOrder deliveryOrder = DeliveryOrder.builder()
-				.ref(new DeliveryOrderReference())
+		CommandeLivraison commandeLivraison = CommandeLivraison.builder()
+				.ref(new ReferenceCommandeLivraison())
 				.kitchenOrderRef(new ReferenceCommandeCuisine())
-				.onlineOrderRef(new OnlineOrderReference())
-				.pizza(DeliveryOrder.Pizza.builder().size(DeliveryOrder.Pizza.Size.MEDIUM).build())
-				.eventLog(eventLog)
+				.onlineOrderRef(new ReferenceCommandeEnLigne())
+				.pizza(CommandeLivraison.Pizza.builder().size(CommandeLivraison.Pizza.Size.MEDIUM).build())
+				.journalDesEvenements(journalDesEvenements)
 				.build();
 
-		when(deliveryOrderRepository.findByKitchenOrderRef(eq(kitchenOrderRef))).thenReturn(deliveryOrder);
+		when(depotCommandeLivraison.findByKitchenOrderRef(eq(kitchenOrderRef))).thenReturn(commandeLivraison);
 
-		assertThat(service.findDeliveryOrderByKitchenOrderRef(kitchenOrderRef)).isEqualTo(deliveryOrder);
+		assertThat(service.findDeliveryOrderByKitchenOrderRef(kitchenOrderRef)).isEqualTo(commandeLivraison);
 	}
 }

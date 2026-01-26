@@ -1,7 +1,5 @@
 package com.pizzeria.suites;
 
-import com.mattstine.dddworkshop.pizzashop.delivery.*;
-import com.mattstine.dddworkshop.pizzashop.cuisine.*;
 import com.pizzeria.cuisine.*;
 import com.pizzeria.livraison.*;
 import org.junit.platform.suite.api.IncludeTags;
@@ -15,12 +13,12 @@ import org.junit.platform.suite.api.Suite;
 @SelectClasses({
 		CommandeCuisineTests.class,
 		PizzaTests.class,
-		InProcessEventSourcedKitchenOrderRepositoryTests.class,
-		InProcessEventSourcedPizzaRepositoryTests.class,
-		DefaultServiceCuisineTests.class,
-		DefaultServiceCuisineIntegrationTests.class,
-		InProcessEventSourcedKitchenOrderRepositoryIntegrationTests.class,
-		InProcessEventSourcedPizzaRepositoryIntegrationTests.class,
+		DepotEvenementsCommandeCuisineEnCoursDeTraitementTests.class,
+		DepotEvenementPizzaEnCoursDeTraitementTests.class,
+		ServiceCuisineDefautTests.class,
+		ServiceCuisineDefautIntegrationTests.class,
+		DepotEvenementsCommandeCuisineEnCoursDeTraitementIntegrationTests.class,
+		DepotEvenementPizzaEnCoursDeTraitementIntegrationTests.class,
 		DeliveryOrderTests.class,
 		DefaultDeliveryServiceIntegrationTests.class,
 		DefaultDeliveryServiceTests.class,

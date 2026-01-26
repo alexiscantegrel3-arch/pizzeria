@@ -5,9 +5,9 @@ import java.util.function.BiFunction;
 /**
  * @author Matt Stine
  */
-public interface Aggregat<E extends AggregateEvent> {
+public interface Aggregat<E extends EvenementAggregat> {
 
-    Aggregat identity();
+    Aggregat identite();
 
     BiFunction<Aggregat, E, Aggregat> accumulatorFunction();
 

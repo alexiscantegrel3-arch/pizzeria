@@ -1,9 +1,9 @@
 package com.pizzeria.cuisine;
 
-import com.pizzeria.infrastructure.events.ports.EventLog;
+import com.pizzeria.infrastructure.evenements.ports.JournalDesEvenements;
 import com.pizzeria.infrastructure.repository.ports.Aggregat;
 import com.pizzeria.infrastructure.repository.ports.EtatAggregat;
-import com.pizzeria.commandes.OnlineOrderReference;
+import com.pizzeria.commandes.ReferenceCommandeEnLigne;
 import lombok.Builder;
 import lombok.NonNull;
 import lombok.Singular;
@@ -16,18 +16,18 @@ import java.util.function.BiFunction;
 @Value
 public final class CommandeCuisine implements Aggregat {
     ReferenceCommandeCuisine ref;
-    OnlineOrderReference onlineOrderRef;
+    ReferenceCommandeEnLigne onlineOrderRef;
     List<Pizza> pizzas;
-    EventLog $eventLog;
+    JournalDesEvenements journalDesEvenements;
     @NonFinal
     Etat etat;
 
     @Builder
-    private CommandeCuisine(@NonNull ReferenceCommandeCuisine ref, @NonNull OnlineOrderReference onlineOrderRef, @Singular List<Pizza> pizzas, @NonNull EventLog eventLog) {
+    private CommandeCuisine(@NonNull ReferenceCommandeCuisine ref, @NonNull ReferenceCommandeEnLigne onlineOrderRef, @Singular List<Pizza> pizzas, @NonNull JournalDesEvenements journalDesEvenements) {
         this.ref = ref;
         this.onlineOrderRef = onlineOrderRef;
         this.pizzas = pizzas;
-        this.$eventLog = eventLog;
+        this.journalDesEvenements = journalDesEvenements;
 
         this.etat = Etat.NOUVELLE;
     }
@@ -40,53 +40,53 @@ public final class CommandeCuisine implements Aggregat {
         this.ref = null;
         this.onlineOrderRef = null;
         this.pizzas = null;
-        this.$eventLog = null;
+        this.journalDesEvenements = null;
     }
 
-    public boolean isNew() {
+    public boolean estNouvelle() {
         return false;
     }
 
-    void startPrep() {
+    void commencerPreparation() {
     }
 
-    boolean isPrepping() {
+    boolean estEnPreparation() {
         return false;
     }
 
-    void startBake() {
+    void commencerCuisson() {
     }
 
-    boolean isBaking() {
+    boolean estEnCuisson() {
         return false;
     }
 
-    void startAssembly() {
+    void commencerAssemblage() {
     }
 
     boolean hasStartedAssembly() {
         return false;
     }
 
-    void finishAssembly() {
+    void terminerAssemblage() {
     }
 
-    boolean hasFinishedAssembly() {
+    boolean aTermineAssemblage() {
         return false;
     }
 
     @Override
-    public CommandeCuisine identity() {
+    public CommandeCuisine identite() {
         return null;
     }
 
     @Override
-    public BiFunction<CommandeCuisine, KitchenOrderEvent, CommandeCuisine> accumulatorFunction() {
+    public BiFunction<CommandeCuisine, EvenementCommandeCuisine, CommandeCuisine> accumulatorFunction() {
         return new Accumulator();
     }
 
     @Override
-    public OrderState etat() {
+    public EtatCommande etat() {
         return null;
     }
 
@@ -98,10 +98,10 @@ public final class CommandeCuisine implements Aggregat {
         ASSEMBLEE
     }
 
-    private static class Accumulator implements BiFunction<CommandeCuisine, KitchenOrderEvent, CommandeCuisine> {
+    private static class Accumulator implements BiFunction<CommandeCuisine, EvenementCommandeCuisine, CommandeCuisine> {
 
         @Override
-        public CommandeCuisine apply(CommandeCuisine commandeCuisine, KitchenOrderEvent kitchenOrderEvent) {
+        public CommandeCuisine apply(CommandeCuisine commandeCuisine, EvenementCommandeCuisine evenementCommandeCuisine) {
             return null;
         }
 
@@ -125,6 +125,6 @@ public final class CommandeCuisine implements Aggregat {
     }
 
     @Value
-    static class OrderState implements EtatAggregat {
+    static class EtatCommande implements EtatAggregat {
     }
 }

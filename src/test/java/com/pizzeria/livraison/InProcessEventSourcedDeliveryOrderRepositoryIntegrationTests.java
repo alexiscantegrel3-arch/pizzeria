@@ -1,9 +1,9 @@
 package com.pizzeria.livraison;
 
-import com.pizzeria.infrastructure.events.adapters.InProcessEventLog;
-import com.pizzeria.infrastructure.events.ports.Topic;
+import com.pizzeria.infrastructure.evenements.adaptateurs.JounalDesEvenementsEnCours;
+import com.pizzeria.infrastructure.evenements.ports.Theme;
 import com.pizzeria.cuisine.ReferenceCommandeCuisine;
-import com.pizzeria.commandes.OnlineOrderReference;
+import com.pizzeria.commandes.ReferenceCommandeEnLigne;
 import org.junit.jupiter.api.*;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -16,24 +16,24 @@ import static org.assertj.core.api.Assertions.assertThat;
 @IndicativeSentencesGeneration(separator = " ", generator = DisplayNameGenerator.ReplaceUnderscores.class)
 public class InProcessEventSourcedDeliveryOrderRepositoryIntegrationTests {
 
-	private DeliveryOrderRepository repository;
-	private InProcessEventLog eventLog;
-	private DeliveryOrder deliveryOrder;
+	private DepotCommandeLivraison repository;
+	private JounalDesEvenementsEnCours eventLog;
+	private CommandeLivraison commandeLivraison;
 	private ReferenceCommandeCuisine kitchenOrderRef;
 
 	@BeforeEach
 	public void setUp() {
-		eventLog = InProcessEventLog.instance();
+		eventLog = JounalDesEvenementsEnCours.instance();
 		repository = new InProcessEventSourcedDeliveryOrderRepository(eventLog,
-				new Topic("delivery_orders"));
-		DeliveryOrderReference ref = repository.nextIdentity();
+				new Theme("delivery_orders"));
+		ReferenceCommandeLivraison ref = repository.nextIdentity();
 		kitchenOrderRef = new ReferenceCommandeCuisine();
-		deliveryOrder = DeliveryOrder.builder()
+		commandeLivraison = CommandeLivraison.builder()
 				.ref(ref)
 				.kitchenOrderRef(kitchenOrderRef)
-				.onlineOrderRef(new OnlineOrderReference())
-				.pizza(DeliveryOrder.Pizza.builder().size(DeliveryOrder.Pizza.Size.MEDIUM).build())
-				.eventLog(eventLog)
+				.onlineOrderRef(new ReferenceCommandeEnLigne())
+				.pizza(CommandeLivraison.Pizza.builder().size(CommandeLivraison.Pizza.Size.MEDIUM).build())
+				.journalDesEvenements(eventLog)
 				.build();
 	}
 
@@ -46,8 +46,8 @@ public class InProcessEventSourcedDeliveryOrderRepositoryIntegrationTests {
 	@Test
 	@Tag("Lab7Tests")
 	public void should_hydrate_a_delivery_order_when_found_by_its_kitchen_order_reference() {
-		repository.add(deliveryOrder);
+		repository.add(commandeLivraison);
 
-		assertThat(repository.findByKitchenOrderRef(kitchenOrderRef)).isEqualTo(deliveryOrder);
+		assertThat(repository.findByKitchenOrderRef(kitchenOrderRef)).isEqualTo(commandeLivraison);
 	}
 }

@@ -1,6 +1,6 @@
 package com.pizzeria.cuisine;
 
-import com.pizzeria.infrastructure.repository.ports.AggregateEvent;
+import com.pizzeria.infrastructure.repository.ports.EvenementAggregat;
 
-interface EvenementPizza extends AggregateEvent {
+interface EvenementPizza extends EvenementAggregat {
 }

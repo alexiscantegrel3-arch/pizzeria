@@ -6,6 +6,6 @@ import lombok.Value;
  * @author Matt Stine
  */
 @Value
-public final class PaymentSuccessfulEvent implements PaymentEvent {
-    PaymentReference ref;
+public final class PaymentSuccessfulEvent implements EvenementPaiement {
+    ReferencePaiement ref;
 }

@@ -1,8 +1,8 @@
 package com.pizzeria.commandes;
 
-import com.pizzeria.infrastructure.events.adapters.InProcessEventLog;
-import com.pizzeria.infrastructure.events.ports.Topic;
-import com.pizzeria.paiements.PaymentReference;
+import com.pizzeria.infrastructure.evenements.adaptateurs.JounalDesEvenementsEnCours;
+import com.pizzeria.infrastructure.evenements.ports.Theme;
+import com.pizzeria.paiements.ReferencePaiement;
 import org.junit.jupiter.api.*;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -15,21 +15,21 @@ import static org.assertj.core.api.Assertions.assertThat;
 @IndicativeSentencesGeneration(separator = " ", generator = DisplayNameGenerator.ReplaceUnderscores.class)
 public class InProcessEventSourcedOnlineOrderRepositoryIntegrationTests {
 
-    private OnlineOrderRepository repository;
-    private OnlineOrder onlineOrder;
+    private DepotCommandeEnLigne repository;
+    private CommandeEnLigne commandeEnLigne;
     private Pizza pizza;
-    private InProcessEventLog eventLog;
+    private JounalDesEvenementsEnCours eventLog;
 
     @BeforeEach
     public void setUp() {
-        eventLog = InProcessEventLog.instance();
+        eventLog = JounalDesEvenementsEnCours.instance();
         repository = new InProcessEventSourcedOnlineOrderRepository(eventLog,
-                new Topic("ordering"));
-        OnlineOrderReference ref = repository.nextIdentity();
-        onlineOrder = OnlineOrder.builder()
+                new Theme("ordering"));
+        ReferenceCommandeEnLigne ref = repository.nextIdentity();
+        commandeEnLigne = CommandeEnLigne.builder()
                 .ref(ref)
-                .type(OnlineOrder.Type.PICKUP)
-                .eventLog(eventLog)
+                .type(CommandeEnLigne.Type.RETRAIT)
+                .journalDesEvenements(eventLog)
                 .build();
         pizza = Pizza.builder().size(Pizza.Size.MEDIUM).build();
     }
@@ -42,13 +42,13 @@ public class InProcessEventSourcedOnlineOrderRepositoryIntegrationTests {
 
     @Test
     public void should_hydrate_an_online_order_when_found_by_its_payment_reference() {
-        repository.add(onlineOrder);
-        onlineOrder.addPizza(pizza);
-        onlineOrder.submit();
+        repository.add(commandeEnLigne);
+        commandeEnLigne.addPizza(pizza);
+        commandeEnLigne.submit();
 
-        PaymentReference paymentRef = new PaymentReference();
-        onlineOrder.assignPaymentRef(paymentRef);
+        ReferencePaiement paymentRef = new ReferencePaiement();
+        commandeEnLigne.assignPaymentRef(paymentRef);
 
-        assertThat(repository.findByPaymentRef(paymentRef)).isEqualTo(onlineOrder);
+        assertThat(repository.findByPaymentRef(paymentRef)).isEqualTo(commandeEnLigne);
     }
 }

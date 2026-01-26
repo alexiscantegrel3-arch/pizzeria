@@ -1,6 +1,6 @@
 package com.pizzeria.cuisine;
 
-import com.pizzeria.infrastructure.events.ports.EventLog;
+import com.pizzeria.infrastructure.evenements.ports.JournalDesEvenements;
 import com.pizzeria.infrastructure.repository.ports.Aggregat;
 import com.pizzeria.infrastructure.repository.ports.EtatAggregat;
 import lombok.Builder;
@@ -13,21 +13,21 @@ import java.util.function.BiFunction;
 @Value
 public final class Pizza implements Aggregat {
     ReferencePizza ref;
-    ReferenceCommandeCuisine kitchenOrderRef;
+    ReferenceCommandeCuisine referenceCommandeCuisine;
     Size size;
-    EventLog $eventLog;
+    JournalDesEvenements journalDesEvenements;
     @NonFinal
     Etat etat;
 
     @Builder
     private Pizza(@NonNull ReferencePizza ref,
-                  @NonNull ReferenceCommandeCuisine kitchenOrderRef,
+                  @NonNull ReferenceCommandeCuisine referenceCommandeCuisine,
                   @NonNull Size size,
-                  @NonNull EventLog eventLog) {
+                  @NonNull JournalDesEvenements journalDesEvenements) {
         this.ref = ref;
-        this.kitchenOrderRef = kitchenOrderRef;
+        this.referenceCommandeCuisine = referenceCommandeCuisine;
         this.size = size;
-        this.$eventLog = eventLog;
+        this.journalDesEvenements = journalDesEvenements;
 
         this.etat = Etat.NOUVELLE;
     }
@@ -38,26 +38,26 @@ public final class Pizza implements Aggregat {
     @SuppressWarnings("unused")
     private Pizza() {
         this.ref = null;
-        this.kitchenOrderRef = null;
+        this.referenceCommandeCuisine = null;
         this.size = null;
-        this.$eventLog = null;
+        this.journalDesEvenements = null;
     }
 
-    public boolean isNew() {
+    public boolean estNouvelle() {
         return false;
     }
 
-    void startPrep() {
+    void commencerPreparation() {
     }
 
     boolean estEnPreparation() {
         return false;
     }
 
-    void finishPrep() {
+    void terminerPreparation() {
     }
 
-    boolean hasFinishedPrep() {
+    boolean aFiniPreparation() {
         return false;
     }
 
@@ -76,7 +76,7 @@ public final class Pizza implements Aggregat {
     }
 
     @Override
-    public Pizza identity() {
+    public Pizza identite() {
         return null;
     }
 

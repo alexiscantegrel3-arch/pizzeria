@@ -1,6 +1,6 @@
 package com.pizzeria.commandes;
 
-import com.pizzeria.infrastructure.domain.valuetypes.Amount;
+import com.pizzeria.infrastructure.domain.valuetypes.Montant;
 import lombok.Builder;
 import lombok.NonNull;
 import lombok.Value;
@@ -19,20 +19,20 @@ public final class Pizza {
         this.size = size;
     }
 
-    Amount calculatePrice() {
+    Montant calculatePrice() {
         return size.getPrice();
     }
 
     public enum Size {
-        MEDIUM(Amount.of(6, 0));
+        MEDIUM(Montant.of(6, 0));
 
-        final Amount price;
+        final Montant price;
 
-        Size(Amount price) {
+        Size(Montant price) {
             this.price = price;
         }
 
-        public Amount getPrice() {
+        public Montant getPrice() {
             return price;
         }
     }

@@ -1,8 +1,8 @@
 package com.pizzeria.paiements;
 
-import com.pizzeria.infrastructure.domain.valuetypes.Amount;
-import com.pizzeria.infrastructure.events.adapters.InProcessEventLog;
-import com.pizzeria.infrastructure.events.ports.Topic;
+import com.pizzeria.infrastructure.domain.valuetypes.Montant;
+import com.pizzeria.infrastructure.evenements.adaptateurs.JounalDesEvenementsEnCours;
+import com.pizzeria.infrastructure.evenements.ports.Theme;
 import org.junit.jupiter.api.*;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -16,60 +16,60 @@ import static org.mockito.Mockito.mock;
 @IndicativeSentencesGeneration(separator = " ", generator = DisplayNameGenerator.ReplaceUnderscores.class)
 public class DefaultPaymentServiceIntegrationTests {
 
-    private InProcessEventLog eventLog;
-    private PaymentRepository repository;
-    private PaymentProcessor processor;
+    private JounalDesEvenementsEnCours journal;
+    private DepotPaiement depot;
+    private ProcesseurDePaiement processor;
 
     @BeforeEach
     public void setUp() {
-        eventLog = InProcessEventLog.instance();
-        repository = new InProcessEventSourcedPaymentRepository(eventLog,
-                new Topic("payments"));
-        processor = mock(PaymentProcessor.class);
+        journal = JounalDesEvenementsEnCours.instance();
+        depot = new InProcessEventSourcedPaymentRepository(journal,
+                new Theme("payments"));
+        processor = mock(ProcesseurDePaiement.class);
         new DefaultPaymentService(processor,
-                repository,
-                eventLog);
+                depot,
+                journal);
     }
 
     @AfterEach
     public void tearDown() {
-        this.eventLog.purgeSubscribers();
-        this.eventLog.purgeEvents();
+        this.journal.purgeSubscribers();
+        this.journal.purgeEvents();
     }
 
     @Test
     public void should_mark_a_payment_as_successful_when_it_receives_the_PaymentProcessedEvent_with_successful_status() {
-        PaymentReference ref = new PaymentReference();
-        Payment payment = Payment.builder()
-                .eventLog(eventLog)
-                .paymentProcessor(processor)
-                .amount(Amount.of(10, 0))
+        ReferencePaiement ref = new ReferencePaiement();
+        Paiement paiement = Paiement.builder()
+                .journalDesEvenements(journal)
+                .processeurDePaiement(processor)
+                .montant(Montant.of(10, 0))
                 .ref(ref)
                 .build();
-        repository.add(payment);
-        payment.request();
+        depot.add(paiement);
+        paiement.request();
 
-        eventLog.publish(new Topic("payment_processor"), new PaymentProcessedEvent(ref, PaymentProcessedEvent.Status.SUCCESSFUL));
+        journal.publier(new Theme("payment_processor"), new PaymentProcessedEvent(ref, PaymentProcessedEvent.Status.SUCCESSFUL));
 
-        payment = repository.findByRef(ref);
-        assertThat(payment.isSuccessful()).isTrue();
+        paiement = depot.findByRef(ref);
+        assertThat(paiement.isSuccessful()).isTrue();
     }
 
     @Test
     public void should_mark_a_payment_as_failed_when_it_receives_the_PaymentProcessedEvent_with_failed_status() {
-        PaymentReference ref = new PaymentReference();
-        Payment payment = Payment.builder()
-                .eventLog(eventLog)
-                .paymentProcessor(processor)
-                .amount(Amount.of(10, 0))
+        ReferencePaiement ref = new ReferencePaiement();
+        Paiement paiement = Paiement.builder()
+                .journalDesEvenements(journal)
+                .processeurDePaiement(processor)
+                .montant(Montant.of(10, 0))
                 .ref(ref)
                 .build();
-        repository.add(payment);
-        payment.request();
+        depot.add(paiement);
+        paiement.request();
 
-        eventLog.publish(new Topic("payment_processor"), new PaymentProcessedEvent(ref, PaymentProcessedEvent.Status.FAILED));
+        journal.publier(new Theme("payment_processor"), new PaymentProcessedEvent(ref, PaymentProcessedEvent.Status.FAILED));
 
-        payment = repository.findByRef(ref);
-        assertThat(payment.isFailed()).isTrue();
+        paiement = depot.findByRef(ref);
+        assertThat(paiement.isFailed()).isTrue();
     }
 }

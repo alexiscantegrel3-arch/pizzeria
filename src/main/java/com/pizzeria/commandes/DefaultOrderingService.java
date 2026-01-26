@@ -1,26 +1,26 @@
 package com.pizzeria.commandes;
 
-import com.pizzeria.infrastructure.domain.valuetypes.Amount;
-import com.pizzeria.infrastructure.events.ports.EventLog;
-import com.pizzeria.infrastructure.events.ports.Topic;
-import com.pizzeria.paiements.PaymentReference;
+import com.pizzeria.infrastructure.domain.valuetypes.Montant;
+import com.pizzeria.infrastructure.evenements.ports.JournalDesEvenements;
+import com.pizzeria.infrastructure.evenements.ports.Theme;
+import com.pizzeria.paiements.ReferencePaiement;
 import com.pizzeria.paiements.ServicePaiement;
 import com.pizzeria.paiements.PaymentSuccessfulEvent;
 
 /**
  * @author Matt Stine
  */
-final class DefaultOrderingService implements OrderingService {
-    private final EventLog eventLog;
-    private final OnlineOrderRepository repository;
+final class DefaultOrderingService implements ServiceCommandes {
+    private final JournalDesEvenements journalDesEvenements;
+    private final DepotCommandeEnLigne repository;
     private final ServicePaiement servicePaiement;
 
-    DefaultOrderingService(EventLog eventLog, OnlineOrderRepository repository, ServicePaiement servicePaiement) {
-        this.eventLog = eventLog;
+    DefaultOrderingService(JournalDesEvenements journalDesEvenements, DepotCommandeEnLigne repository, ServicePaiement servicePaiement) {
+        this.journalDesEvenements = journalDesEvenements;
         this.repository = repository;
         this.servicePaiement = servicePaiement;
 
-        eventLog.subscribe(new Topic("payments"), e -> {
+        journalDesEvenements.souscrire(new Theme("payments"), e -> {
             if (e instanceof PaymentSuccessfulEvent) {
                 PaymentSuccessfulEvent pse = (PaymentSuccessfulEvent) e;
                 this.markOrderPaid(pse.getRef());
@@ -29,11 +29,11 @@ final class DefaultOrderingService implements OrderingService {
     }
 
     @Override
-    public OnlineOrderReference createOrder(OnlineOrder.Type type) {
-        OnlineOrderReference ref = repository.nextIdentity();
+    public ReferenceCommandeEnLigne createOrder(CommandeEnLigne.Type type) {
+        ReferenceCommandeEnLigne ref = repository.nextIdentity();
 
-        OnlineOrder order = OnlineOrder.builder().type(type)
-                .eventLog(eventLog)
+        CommandeEnLigne order = CommandeEnLigne.builder().type(type)
+                .journalDesEvenements(journalDesEvenements)
                 .ref(ref)
                 .build();
 
@@ -43,26 +43,26 @@ final class DefaultOrderingService implements OrderingService {
     }
 
     @Override
-    public void addPizza(OnlineOrderReference ref, Pizza pizza) {
-        OnlineOrder onlineOrder = repository.findByRef(ref);
-        onlineOrder.addPizza(pizza);
+    public void ajouterPizza(ReferenceCommandeEnLigne ref, Pizza pizza) {
+        CommandeEnLigne commandeEnLigne = repository.findByRef(ref);
+        commandeEnLigne.addPizza(pizza);
     }
 
     @Override
-    public void requestPayment(OnlineOrderReference ref) {
-        PaymentReference paymentRef = servicePaiement.createPaymentOf(Amount.of(10, 0));
+    public void requestPayment(ReferenceCommandeEnLigne ref) {
+        ReferencePaiement paymentRef = servicePaiement.createPaymentOf(Montant.of(10, 0));
         servicePaiement.requestPaymentFor(paymentRef);
-        OnlineOrder onlineOrder = repository.findByRef(ref);
-        onlineOrder.assignPaymentRef(paymentRef);
+        CommandeEnLigne commandeEnLigne = repository.findByRef(ref);
+        commandeEnLigne.assignPaymentRef(paymentRef);
     }
 
     @Override
-    public OnlineOrder findByRef(OnlineOrderReference ref) {
+    public CommandeEnLigne findByRef(ReferenceCommandeEnLigne ref) {
         return repository.findByRef(ref);
     }
 
-    private void markOrderPaid(PaymentReference paymentRef) {
-        OnlineOrder onlineOrder = repository.findByPaymentRef(paymentRef);
-        onlineOrder.markPaid();
+    private void markOrderPaid(ReferencePaiement paymentRef) {
+        CommandeEnLigne commandeEnLigne = repository.findByPaymentRef(paymentRef);
+        commandeEnLigne.markPaid();
     }
 }

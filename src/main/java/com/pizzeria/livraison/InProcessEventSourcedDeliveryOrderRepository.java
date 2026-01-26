@@ -1,26 +1,26 @@
 package com.pizzeria.livraison;
 
-import com.pizzeria.infrastructure.events.ports.EventLog;
-import com.pizzeria.infrastructure.events.ports.Topic;
-import com.pizzeria.infrastructure.repository.adapters.InProcessEventSourcedRepository;
+import com.pizzeria.infrastructure.evenements.ports.JournalDesEvenements;
+import com.pizzeria.infrastructure.evenements.ports.Theme;
+import com.pizzeria.infrastructure.repository.adapters.DepotEvenementsEnCoursDeTraitement;
 import com.pizzeria.cuisine.ReferenceCommandeCuisine;
 
 /**
  * @author Matt Stine
  */
-final class InProcessEventSourcedDeliveryOrderRepository extends InProcessEventSourcedRepository<DeliveryOrderReference, DeliveryOrder, DeliveryOrder.OrderState, DeliveryOrderEvent, DeliveryOrderAddedEvent> implements DeliveryOrderRepository {
+final class InProcessEventSourcedDeliveryOrderRepository extends DepotEvenementsEnCoursDeTraitement<ReferenceCommandeLivraison, CommandeLivraison, CommandeLivraison.OrderState, EvenementCommandeLivraison, EvenementCommandeLivraisonAjoutee> implements DepotCommandeLivraison {
 
-	InProcessEventSourcedDeliveryOrderRepository(EventLog eventLog, Topic topic) {
-		super(eventLog,
-				DeliveryOrderReference.class,
-				DeliveryOrder.class,
-				DeliveryOrder.OrderState.class,
-				DeliveryOrderAddedEvent.class,
-				topic);
+	InProcessEventSourcedDeliveryOrderRepository(JournalDesEvenements journalDesEvenements, Theme theme) {
+		super(journalDesEvenements,
+				ReferenceCommandeLivraison.class,
+				CommandeLivraison.class,
+				CommandeLivraison.OrderState.class,
+				EvenementCommandeLivraisonAjoutee.class,
+				theme);
 	}
 
 	@Override
-	public DeliveryOrder findByKitchenOrderRef(ReferenceCommandeCuisine kitchenOrderRef) {
+	public CommandeLivraison findByKitchenOrderRef(ReferenceCommandeCuisine kitchenOrderRef) {
 		return null;
 	}
 }

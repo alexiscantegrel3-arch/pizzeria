@@ -1,13 +1,13 @@
 package com.pizzeria.paiements;
 
-import com.pizzeria.infrastructure.repository.ports.RepositoryAddEvent;
+import com.pizzeria.infrastructure.repository.ports.DepotAjouterEvenement;
 import lombok.Value;
 
 /**
  * @author Matt Stine
  */
 @Value
-final class PaymentAddedEvent implements PaymentEvent, RepositoryAddEvent {
-    PaymentReference ref;
-    Payment.PaymentState paymentState;
+final class PaymentAddedEvent implements EvenementPaiement, DepotAjouterEvenement {
+    ReferencePaiement ref;
+    Paiement.PaymentState paymentState;
 }

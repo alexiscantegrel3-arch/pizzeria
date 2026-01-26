@@ -1,8 +1,8 @@
 package com.pizzeria.commandes;
-import com.pizzeria.infrastructure.events.ports.EventHandler;
-import com.pizzeria.infrastructure.events.ports.EventLog;
-import com.pizzeria.infrastructure.events.ports.Topic;
-import com.pizzeria.paiements.PaymentReference;
+import com.pizzeria.infrastructure.evenements.ports.GestionnaireEvenements;
+import com.pizzeria.infrastructure.evenements.ports.JournalDesEvenements;
+import com.pizzeria.infrastructure.evenements.ports.Theme;
+import com.pizzeria.paiements.ReferencePaiement;
 import org.junit.jupiter.api.*;
 
 import java.util.Arrays;
@@ -19,22 +19,22 @@ import static org.mockito.Mockito.*;
 @IndicativeSentencesGeneration(separator = " ", generator = DisplayNameGenerator.ReplaceUnderscores.class)
 public class InProcessEventSourcedOnlineOrderRepositoryTests {
 
-    private OnlineOrderRepository repository;
-    private EventLog eventLog;
-    private OnlineOrderReference ref;
-    private OnlineOrder onlineOrder;
+    private DepotCommandeEnLigne repository;
+    private JournalDesEvenements journalDesEvenements;
+    private ReferenceCommandeEnLigne ref;
+    private CommandeEnLigne commandeEnLigne;
     private Pizza pizza;
 
     @BeforeEach
     public void setUp() {
-        eventLog = mock(EventLog.class);
-        repository = new InProcessEventSourcedOnlineOrderRepository(eventLog,
-                new Topic("ordering"));
+        journalDesEvenements = mock(JournalDesEvenements.class);
+        repository = new InProcessEventSourcedOnlineOrderRepository(journalDesEvenements,
+                new Theme("ordering"));
         ref = repository.nextIdentity();
-        onlineOrder = OnlineOrder.builder()
+        commandeEnLigne = CommandeEnLigne.builder()
                 .ref(ref)
-                .type(OnlineOrder.Type.PICKUP)
-                .eventLog(eventLog)
+                .type(CommandeEnLigne.Type.RETRAIT)
+                .journalDesEvenements(journalDesEvenements)
                 .build();
         pizza = Pizza.builder().size(Pizza.Size.MEDIUM).build();
     }
@@ -46,89 +46,89 @@ public class InProcessEventSourcedOnlineOrderRepositoryTests {
 
     @Test
     public void should_publish_an_event_when_an_online_order_is_added() {
-        repository.add(onlineOrder);
-        OnlineOrderAddedEvent event = new OnlineOrderAddedEvent(onlineOrder.getRef(), onlineOrder.etat());
-        verify(eventLog).publish(eq(new Topic("ordering")), eq(event));
+        repository.add(commandeEnLigne);
+        EvenementCommandeEnLigneAjoutee event = new EvenementCommandeEnLigneAjoutee(commandeEnLigne.getRef(), commandeEnLigne.etat());
+        verify(journalDesEvenements).publier(eq(new Theme("ordering")), eq(event));
     }
 
     @Test
     public void should_hydrate_an_online_order_when_found_by_its_reference() {
-        repository.add(onlineOrder);
+        repository.add(commandeEnLigne);
 
-        when(eventLog.eventsBy(new Topic("ordering")))
-                .thenReturn(Collections.singletonList(new OnlineOrderAddedEvent(ref, onlineOrder.etat())));
+        when(journalDesEvenements.eventsBy(new Theme("ordering")))
+                .thenReturn(Collections.singletonList(new EvenementCommandeEnLigneAjoutee(ref, commandeEnLigne.etat())));
 
-        assertThat(repository.findByRef(ref)).isEqualTo(onlineOrder);
+        assertThat(repository.findByRef(ref)).isEqualTo(commandeEnLigne);
     }
 
     @Test
     public void should_hydrate_an_online_order_with_a_pizza_when_found_by_its_reference() {
-        repository.add(onlineOrder);
-        onlineOrder.addPizza(pizza);
+        repository.add(commandeEnLigne);
+        commandeEnLigne.addPizza(pizza);
 
-        when(eventLog.eventsBy(new Topic("ordering")))
-                .thenReturn(Arrays.asList(new OnlineOrderAddedEvent(ref, onlineOrder.etat()),
-                        new PizzaAddedEvent(ref, pizza)));
+        when(journalDesEvenements.eventsBy(new Theme("ordering")))
+                .thenReturn(Arrays.asList(new EvenementCommandeEnLigneAjoutee(ref, commandeEnLigne.etat()),
+                        new EvenementPizzaAjoutee(ref, pizza)));
 
-        assertThat(repository.findByRef(ref)).isEqualTo(onlineOrder);
+        assertThat(repository.findByRef(ref)).isEqualTo(commandeEnLigne);
     }
 
     @Test
     public void should_hydrate_a_submitted_online_order_when_found_by_its_reference() {
-        repository.add(onlineOrder);
-        onlineOrder.addPizza(pizza);
-        onlineOrder.submit();
+        repository.add(commandeEnLigne);
+        commandeEnLigne.addPizza(pizza);
+        commandeEnLigne.submit();
 
-        when(eventLog.eventsBy(new Topic("ordering")))
-                .thenReturn(Arrays.asList(new OnlineOrderAddedEvent(ref, onlineOrder.etat()),
-                        new PizzaAddedEvent(ref, pizza),
-                        new OnlineOrderSubmittedEvent(ref)));
+        when(journalDesEvenements.eventsBy(new Theme("ordering")))
+                .thenReturn(Arrays.asList(new EvenementCommandeEnLigneAjoutee(ref, commandeEnLigne.etat()),
+                        new EvenementPizzaAjoutee(ref, pizza),
+                        new EvenementCommandeEnLigneSoumise(ref)));
 
-        assertThat(repository.findByRef(ref)).isEqualTo(onlineOrder);
+        assertThat(repository.findByRef(ref)).isEqualTo(commandeEnLigne);
     }
 
     @Test
     public void should_hydrate_an_online_order_with_an_assigned_payment_reference_when_found_by_its_reference() {
-        repository.add(onlineOrder);
-        onlineOrder.addPizza(pizza);
-        onlineOrder.submit();
+        repository.add(commandeEnLigne);
+        commandeEnLigne.addPizza(pizza);
+        commandeEnLigne.submit();
 
-        PaymentReference paymentRef = new PaymentReference();
-        onlineOrder.assignPaymentRef(paymentRef);
+        ReferencePaiement paymentRef = new ReferencePaiement();
+        commandeEnLigne.assignPaymentRef(paymentRef);
 
-        when(eventLog.eventsBy(new Topic("ordering")))
-                .thenReturn(Arrays.asList(new OnlineOrderAddedEvent(ref, onlineOrder.etat()),
-                        new PizzaAddedEvent(ref, pizza),
-                        new OnlineOrderSubmittedEvent(ref),
-                        new PaymentRefAssignedEvent(ref, paymentRef)));
+        when(journalDesEvenements.eventsBy(new Theme("ordering")))
+                .thenReturn(Arrays.asList(new EvenementCommandeEnLigneAjoutee(ref, commandeEnLigne.etat()),
+                        new EvenementPizzaAjoutee(ref, pizza),
+                        new EvenementCommandeEnLigneSoumise(ref),
+                        new EvenementReferencePaiementAffectee(ref, paymentRef)));
 
-        assertThat(repository.findByRef(ref)).isEqualTo(onlineOrder);
+        assertThat(repository.findByRef(ref)).isEqualTo(commandeEnLigne);
     }
 
     @Test
     public void should_hydrate_a_paid_online_order_when_found_by_its_reference() {
-        repository.add(onlineOrder);
-        onlineOrder.addPizza(pizza);
-        onlineOrder.submit();
+        repository.add(commandeEnLigne);
+        commandeEnLigne.addPizza(pizza);
+        commandeEnLigne.submit();
 
-        PaymentReference paymentRef = new PaymentReference();
-        onlineOrder.assignPaymentRef(paymentRef);
+        ReferencePaiement paymentRef = new ReferencePaiement();
+        commandeEnLigne.assignPaymentRef(paymentRef);
 
-        onlineOrder.markPaid();
+        commandeEnLigne.markPaid();
 
-        when(eventLog.eventsBy(new Topic("ordering")))
-                .thenReturn(Arrays.asList(new OnlineOrderAddedEvent(ref, onlineOrder.etat()),
-                        new PizzaAddedEvent(ref, pizza),
-                        new OnlineOrderSubmittedEvent(ref),
-                        new PaymentRefAssignedEvent(ref, paymentRef),
-                        new OnlineOrderPaidEvent(ref)));
+        when(journalDesEvenements.eventsBy(new Theme("ordering")))
+                .thenReturn(Arrays.asList(new EvenementCommandeEnLigneAjoutee(ref, commandeEnLigne.etat()),
+                        new EvenementPizzaAjoutee(ref, pizza),
+                        new EvenementCommandeEnLigneSoumise(ref),
+                        new EvenementReferencePaiementAffectee(ref, paymentRef),
+                        new EvenementCommandeEnLignePayee(ref)));
 
-        assertThat(repository.findByRef(ref)).isEqualTo(onlineOrder);
+        assertThat(repository.findByRef(ref)).isEqualTo(commandeEnLigne);
     }
 
     @Test
     public void should_subscribe_to_the_ordering_topic() {
-        verify(eventLog).subscribe(eq(new Topic("ordering")), isA(EventHandler.class));
+        verify(journalDesEvenements).souscrire(eq(new Theme("ordering")), isA(GestionnaireEvenements.class));
     }
 
 }

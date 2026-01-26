@@ -1,10 +1,10 @@
 package com.pizzeria.commandes;
 
-import com.pizzeria.infrastructure.domain.valuetypes.Amount;
-import com.pizzeria.infrastructure.events.ports.EventHandler;
-import com.pizzeria.infrastructure.events.ports.EventLog;
-import com.pizzeria.infrastructure.events.ports.Topic;
-import com.pizzeria.paiements.PaymentReference;
+import com.pizzeria.infrastructure.domain.valuetypes.Montant;
+import com.pizzeria.infrastructure.evenements.ports.GestionnaireEvenements;
+import com.pizzeria.infrastructure.evenements.ports.JournalDesEvenements;
+import com.pizzeria.infrastructure.evenements.ports.Theme;
+import com.pizzeria.paiements.ReferencePaiement;
 import com.pizzeria.paiements.ServicePaiement;
 import org.junit.jupiter.api.*;
 
@@ -19,86 +19,86 @@ import static org.mockito.Mockito.*;
 @IndicativeSentencesGeneration(separator = " ", generator = DisplayNameGenerator.ReplaceUnderscores.class)
 public class DefaultOrderingServiceTests {
 
-    private EventLog eventLog;
-    private OnlineOrderRepository repository;
-    private OrderingService orderingService;
+    private JournalDesEvenements journalDesEvenements;
+    private DepotCommandeEnLigne repository;
+    private ServiceCommandes serviceCommandes;
     private ServicePaiement servicePaiement;
 
     @BeforeEach
     public void setUp() {
-        eventLog = mock(EventLog.class);
-        repository = mock(OnlineOrderRepository.class);
+        journalDesEvenements = mock(JournalDesEvenements.class);
+        repository = mock(DepotCommandeEnLigne.class);
         servicePaiement = mock(ServicePaiement.class);
-        orderingService = new DefaultOrderingService(eventLog, repository, servicePaiement);
+        serviceCommandes = new DefaultOrderingService(journalDesEvenements, repository, servicePaiement);
     }
 
     @Test
     public void should_subscribe_to_payments_topic() {
-        verify(eventLog).subscribe(eq(new Topic("payments")), isA(EventHandler.class));
+        verify(journalDesEvenements).souscrire(eq(new Theme("payments")), isA(GestionnaireEvenements.class));
     }
 
     @Test
     public void should_add_an_online_order_to_the_repository_when_it_receives_the_create_order_command() {
-        when(repository.nextIdentity()).thenReturn(new OnlineOrderReference());
-        orderingService.createOrder(OnlineOrder.Type.PICKUP);
-        verify(repository).add(isA(OnlineOrder.class));
+        when(repository.nextIdentity()).thenReturn(new ReferenceCommandeEnLigne());
+        serviceCommandes.createOrder(CommandeEnLigne.Type.RETRAIT);
+        verify(repository).add(isA(CommandeEnLigne.class));
     }
 
     @Test
     public void should_return_the_online_order_reference_when_it_receives_the_create_order_command() {
-        OnlineOrderReference ref = new OnlineOrderReference();
+        ReferenceCommandeEnLigne ref = new ReferenceCommandeEnLigne();
         when(repository.nextIdentity()).thenReturn(ref);
-        OnlineOrderReference onlineOrderRef = orderingService.createOrder(OnlineOrder.Type.PICKUP);
+        ReferenceCommandeEnLigne onlineOrderRef = serviceCommandes.createOrder(CommandeEnLigne.Type.RETRAIT);
         assertThat(onlineOrderRef).isEqualTo(onlineOrderRef);
     }
 
     @Test
     public void should_add_a_pizza_to_an_online_order_when_it_receives_the_add_pizza_command() {
-        OnlineOrderReference onlineOrderRef = new OnlineOrderReference();
-        OnlineOrder onlineOrder = OnlineOrder.builder()
-                .type(OnlineOrder.Type.PICKUP)
-                .eventLog(eventLog)
+        ReferenceCommandeEnLigne onlineOrderRef = new ReferenceCommandeEnLigne();
+        CommandeEnLigne commandeEnLigne = CommandeEnLigne.builder()
+                .type(CommandeEnLigne.Type.RETRAIT)
+                .journalDesEvenements(journalDesEvenements)
                 .ref(onlineOrderRef)
                 .build();
 
-        when(repository.findByRef(onlineOrderRef)).thenReturn(onlineOrder);
+        when(repository.findByRef(onlineOrderRef)).thenReturn(commandeEnLigne);
 
         Pizza pizza = Pizza.builder().size(Pizza.Size.MEDIUM).build();
-        orderingService.addPizza(onlineOrderRef, pizza);
+        serviceCommandes.ajouterPizza(onlineOrderRef, pizza);
 
-        assertThat(onlineOrder.getPizzas()).contains(pizza);
+        assertThat(commandeEnLigne.getPizzas()).contains(pizza);
     }
 
     @Test
     public void should_request_payment_for_an_order_when_it_receives_the_request_payment_command() {
-        OnlineOrderReference onlineOrderRef = new OnlineOrderReference();
-        OnlineOrder onlineOrder = OnlineOrder.builder()
-                .type(OnlineOrder.Type.PICKUP)
-                .eventLog(eventLog)
+        ReferenceCommandeEnLigne onlineOrderRef = new ReferenceCommandeEnLigne();
+        CommandeEnLigne commandeEnLigne = CommandeEnLigne.builder()
+                .type(CommandeEnLigne.Type.RETRAIT)
+                .journalDesEvenements(journalDesEvenements)
                 .ref(onlineOrderRef)
                 .build();
-        when(repository.findByRef(onlineOrderRef)).thenReturn(onlineOrder);
+        when(repository.findByRef(onlineOrderRef)).thenReturn(commandeEnLigne);
 
-        PaymentReference paymentRef = new PaymentReference();
-        when(servicePaiement.createPaymentOf(Amount.of(10, 0))).thenReturn(paymentRef);
+        ReferencePaiement paymentRef = new ReferencePaiement();
+        when(servicePaiement.createPaymentOf(Montant.of(10, 0))).thenReturn(paymentRef);
 
-        orderingService.requestPayment(onlineOrderRef);
-        assertThat(onlineOrder.getPaymentRef()).isEqualTo(paymentRef);
+        serviceCommandes.requestPayment(onlineOrderRef);
+        assertThat(commandeEnLigne.getPaymentRef()).isEqualTo(paymentRef);
 
         verify(servicePaiement).requestPaymentFor(eq(paymentRef));
     }
 
     @Test
     public void should_return_an_online_order_when_found_by_its_reference() {
-        OnlineOrderReference onlineOrderRef = new OnlineOrderReference();
-        OnlineOrder onlineOrder = OnlineOrder.builder()
-                .type(OnlineOrder.Type.PICKUP)
-                .eventLog(eventLog)
+        ReferenceCommandeEnLigne onlineOrderRef = new ReferenceCommandeEnLigne();
+        CommandeEnLigne commandeEnLigne = CommandeEnLigne.builder()
+                .type(CommandeEnLigne.Type.RETRAIT)
+                .journalDesEvenements(journalDesEvenements)
                 .ref(onlineOrderRef)
                 .build();
-        when(repository.findByRef(onlineOrderRef)).thenReturn(onlineOrder);
+        when(repository.findByRef(onlineOrderRef)).thenReturn(commandeEnLigne);
 
-        assertThat(orderingService.findByRef(onlineOrderRef)).isEqualTo(onlineOrder);
+        assertThat(serviceCommandes.findByRef(onlineOrderRef)).isEqualTo(commandeEnLigne);
     }
 
 }

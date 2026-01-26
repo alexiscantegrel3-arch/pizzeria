@@ -1,23 +1,23 @@
 package com.pizzeria.paiements;
 
-import com.pizzeria.infrastructure.domain.valuetypes.Amount;
-import com.pizzeria.infrastructure.events.ports.EventLog;
-import com.pizzeria.infrastructure.events.ports.Topic;
+import com.pizzeria.infrastructure.domain.valuetypes.Montant;
+import com.pizzeria.infrastructure.evenements.ports.JournalDesEvenements;
+import com.pizzeria.infrastructure.evenements.ports.Theme;
 
 /**
  * @author Matt Stine
  */
 final class DefaultPaymentService implements ServicePaiement {
-    private final PaymentProcessor processor;
-    private final PaymentRepository repository;
-    private final EventLog eventLog;
+    private final ProcesseurDePaiement processor;
+    private final DepotPaiement repository;
+    private final JournalDesEvenements journalDesEvenements;
 
-    DefaultPaymentService(PaymentProcessor processor, PaymentRepository repository, EventLog eventLog) {
+    DefaultPaymentService(ProcesseurDePaiement processor, DepotPaiement repository, JournalDesEvenements journalDesEvenements) {
         this.processor = processor;
         this.repository = repository;
-        this.eventLog = eventLog;
+        this.journalDesEvenements = journalDesEvenements;
 
-        eventLog.subscribe(new Topic("payment_processor"), (e) -> {
+        journalDesEvenements.souscrire(new Theme("payment_processor"), (e) -> {
             if (e instanceof PaymentProcessedEvent) {
                 PaymentProcessedEvent ppe = (PaymentProcessedEvent) e;
                 if (ppe.isSuccessful()) {
@@ -30,34 +30,34 @@ final class DefaultPaymentService implements ServicePaiement {
     }
 
     @Override
-    public PaymentReference createPaymentOf(Amount amount) {
-        PaymentReference ref = repository.nextIdentity();
+    public ReferencePaiement createPaymentOf(Montant montant) {
+        ReferencePaiement ref = repository.nextIdentity();
 
-        Payment payment = Payment.builder()
-                .amount(amount)
+        Paiement paiement = Paiement.builder()
+                .montant(montant)
                 .ref(ref)
-                .paymentProcessor(processor)
-                .eventLog(eventLog)
+                .processeurDePaiement(processor)
+                .journalDesEvenements(journalDesEvenements)
                 .build();
 
-        repository.add(payment);
+        repository.add(paiement);
 
         return ref;
     }
 
     @Override
-    public void requestPaymentFor(PaymentReference ref) {
-        Payment payment = repository.findByRef(ref);
-        payment.request();
+    public void requestPaymentFor(ReferencePaiement ref) {
+        Paiement paiement = repository.findByRef(ref);
+        paiement.request();
     }
 
-    private void markPaymentSuccessful(PaymentReference ref) {
-        Payment payment = repository.findByRef(ref);
-        payment.markSuccessful();
+    private void markPaymentSuccessful(ReferencePaiement ref) {
+        Paiement paiement = repository.findByRef(ref);
+        paiement.markSuccessful();
     }
 
-    private void markPaymentFailed(PaymentReference ref) {
-        Payment payment = repository.findByRef(ref);
-        payment.markFailed();
+    private void markPaymentFailed(ReferencePaiement ref) {
+        Paiement paiement = repository.findByRef(ref);
+        paiement.markFailed();
     }
 }

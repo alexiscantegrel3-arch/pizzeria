@@ -1,8 +1,8 @@
 package com.pizzeria.paiements;
 
-import com.pizzeria.infrastructure.domain.valuetypes.Amount;
-import com.pizzeria.infrastructure.events.ports.EventLog;
-import com.pizzeria.infrastructure.events.ports.Topic;
+import com.pizzeria.infrastructure.domain.valuetypes.Montant;
+import com.pizzeria.infrastructure.evenements.ports.JournalDesEvenements;
+import com.pizzeria.infrastructure.evenements.ports.Theme;
 import org.junit.jupiter.api.*;
 
 import java.util.Arrays;
@@ -19,22 +19,22 @@ import static org.mockito.Mockito.*;
 @IndicativeSentencesGeneration(separator = " ", generator = DisplayNameGenerator.ReplaceUnderscores.class)
 public class InProcessEventSourcedPaymentRepositoryTests {
 
-    private PaymentRepository repository;
-    private EventLog eventLog;
-    private PaymentReference ref;
-    private Payment payment;
+    private DepotPaiement repository;
+    private JournalDesEvenements journalDesEvenements;
+    private ReferencePaiement ref;
+    private Paiement paiement;
 
     @BeforeEach
     public void setUp() {
-        eventLog = mock(EventLog.class);
-        repository = new InProcessEventSourcedPaymentRepository(eventLog,
-                new Topic("payments"));
+        journalDesEvenements = mock(JournalDesEvenements.class);
+        repository = new InProcessEventSourcedPaymentRepository(journalDesEvenements,
+                new Theme("payments"));
         ref = repository.nextIdentity();
-        payment = Payment.builder()
+        paiement = Paiement.builder()
                 .ref(ref)
-                .amount(Amount.of(10, 0))
-                .paymentProcessor(mock(PaymentProcessor.class))
-                .eventLog(eventLog)
+                .montant(Montant.of(10, 0))
+                .processeurDePaiement(mock(ProcesseurDePaiement.class))
+                .journalDesEvenements(journalDesEvenements)
                 .build();
     }
 
@@ -45,59 +45,59 @@ public class InProcessEventSourcedPaymentRepositoryTests {
 
     @Test
     public void should_publish_an_event_when_a_payment_is_added() {
-        repository.add(payment);
-        PaymentAddedEvent event = new PaymentAddedEvent(payment.getRef(), payment.etat());
-        verify(eventLog).publish(eq(new Topic("payments")), eq(event));
+        repository.add(paiement);
+        PaymentAddedEvent event = new PaymentAddedEvent(paiement.getRef(), paiement.etat());
+        verify(journalDesEvenements).publier(eq(new Theme("payments")), eq(event));
     }
 
     @Test
     public void should_hydrate_an_added_payment_when_found_by_its_reference() {
-        repository.add(payment);
+        repository.add(paiement);
 
-        when(eventLog.eventsBy(new Topic("payments")))
-                .thenReturn(Collections.singletonList(new PaymentAddedEvent(ref, payment.etat())));
+        when(journalDesEvenements.eventsBy(new Theme("payments")))
+                .thenReturn(Collections.singletonList(new PaymentAddedEvent(ref, paiement.etat())));
 
 
-        assertThat(repository.findByRef(ref)).isEqualTo(payment);
+        assertThat(repository.findByRef(ref)).isEqualTo(paiement);
     }
 
     @Test
     public void should_hydrate_a_requested_payment_when_found_by_its_reference() {
-        repository.add(payment);
-        payment.request();
+        repository.add(paiement);
+        paiement.request();
 
-        when(eventLog.eventsBy(new Topic("payments")))
-                .thenReturn(Arrays.asList(new PaymentAddedEvent(ref, payment.etat()),
+        when(journalDesEvenements.eventsBy(new Theme("payments")))
+                .thenReturn(Arrays.asList(new PaymentAddedEvent(ref, paiement.etat()),
                         new PaymentRequestedEvent(ref)));
 
-        assertThat(repository.findByRef(ref)).isEqualTo(payment);
+        assertThat(repository.findByRef(ref)).isEqualTo(paiement);
     }
 
     @Test
     public void should_hydrate_a_successful_payment_when_found_by_its_reference() {
-        repository.add(payment);
-        payment.request();
-        payment.markSuccessful();
+        repository.add(paiement);
+        paiement.request();
+        paiement.markSuccessful();
 
-        when(eventLog.eventsBy(new Topic("payments")))
-                .thenReturn(Arrays.asList(new PaymentAddedEvent(ref, payment.etat()),
+        when(journalDesEvenements.eventsBy(new Theme("payments")))
+                .thenReturn(Arrays.asList(new PaymentAddedEvent(ref, paiement.etat()),
                         new PaymentRequestedEvent(ref),
                         new PaymentSuccessfulEvent(ref)));
 
-        assertThat(repository.findByRef(ref)).isEqualTo(payment);
+        assertThat(repository.findByRef(ref)).isEqualTo(paiement);
     }
 
     @Test
     public void should_hydrate_a_failed_payment_when_found_by_its_reference() {
-        repository.add(payment);
-        payment.request();
-        payment.markFailed();
+        repository.add(paiement);
+        paiement.request();
+        paiement.markFailed();
 
-        when(eventLog.eventsBy(new Topic("payments")))
-                .thenReturn(Arrays.asList(new PaymentAddedEvent(ref, payment.etat()),
+        when(journalDesEvenements.eventsBy(new Theme("payments")))
+                .thenReturn(Arrays.asList(new PaymentAddedEvent(ref, paiement.etat()),
                         new PaymentRequestedEvent(ref),
                         new PaymentFailedEvent(ref)));
 
-        assertThat(repository.findByRef(ref)).isEqualTo(payment);
+        assertThat(repository.findByRef(ref)).isEqualTo(paiement);
     }
 }

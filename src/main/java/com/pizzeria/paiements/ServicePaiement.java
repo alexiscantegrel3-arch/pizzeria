@@ -1,12 +1,12 @@
 package com.pizzeria.paiements;
 
-import com.pizzeria.infrastructure.domain.valuetypes.Amount;
+import com.pizzeria.infrastructure.domain.valuetypes.Montant;
 
 /**
  * @author Matt Stine
  */
 public interface ServicePaiement {
-    PaymentReference createPaymentOf(Amount of);
+    ReferencePaiement createPaymentOf(Montant of);
 
-    void requestPaymentFor(PaymentReference ref);
+    void requestPaymentFor(ReferencePaiement ref);
 }

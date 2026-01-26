@@ -1,14 +1,14 @@
 package com.pizzeria.livraison;
 
-import com.pizzeria.infrastructure.events.adapters.InProcessEventLog;
-import com.pizzeria.infrastructure.events.ports.Topic;
+import com.pizzeria.infrastructure.evenements.adaptateurs.JounalDesEvenementsEnCours;
+import com.pizzeria.infrastructure.evenements.ports.Theme;
 import com.pizzeria.cuisine.CommandeCuisine;
-import com.pizzeria.cuisine.KitchenOrderAssemblyFinishedEvent;
+import com.pizzeria.cuisine.EvenementCommandeCuisineAssemblageFini;
 import com.pizzeria.cuisine.ReferenceCommandeCuisine;
 import com.pizzeria.cuisine.ServiceCuisine;
-import com.pizzeria.commandes.OnlineOrder;
-import com.pizzeria.commandes.OnlineOrderReference;
-import com.pizzeria.commandes.OrderingService;
+import com.pizzeria.commandes.CommandeEnLigne;
+import com.pizzeria.commandes.ReferenceCommandeEnLigne;
+import com.pizzeria.commandes.ServiceCommandes;
 import org.junit.jupiter.api.*;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -23,19 +23,19 @@ import static org.mockito.Mockito.when;
 @IndicativeSentencesGeneration(separator = " ", generator = DisplayNameGenerator.ReplaceUnderscores.class)
 public class DefaultDeliveryServiceIntegrationTests {
 
-	private InProcessEventLog eventLog;
-	private DeliveryService deliveryService;
-	private OrderingService orderingService;
+	private JounalDesEvenementsEnCours eventLog;
+	private ServiceLivraison serviceLivraison;
+	private ServiceCommandes serviceCommandes;
 	private ServiceCuisine serviceCuisine;
 
 	@BeforeEach
 	public void setUp() {
-		eventLog = InProcessEventLog.instance();
-		DeliveryOrderRepository deliveryOrderRepository = new InProcessEventSourcedDeliveryOrderRepository(eventLog,
-				new Topic("delivery_orders"));
-		orderingService = mock(OrderingService.class);
+		eventLog = JounalDesEvenementsEnCours.instance();
+		DepotCommandeLivraison depotCommandeLivraison = new InProcessEventSourcedDeliveryOrderRepository(eventLog,
+				new Theme("delivery_orders"));
+		serviceCommandes = mock(ServiceCommandes.class);
 		serviceCuisine = mock(ServiceCuisine.class);
-		deliveryService = new DeliveryService(eventLog, deliveryOrderRepository, orderingService, serviceCuisine);
+		serviceLivraison = new ServiceLivraison(eventLog, depotCommandeLivraison, serviceCommandes, serviceCuisine);
 	}
 
 	@AfterEach
@@ -48,12 +48,12 @@ public class DefaultDeliveryServiceIntegrationTests {
 	@Tag("Lab7Tests")
 	public void should_add_a_delivery_order_to_the_queue_when_it_receives_KitchenOrderAssemblyFinishedEvent() {
 		ReferenceCommandeCuisine kitchenOrderRef = new ReferenceCommandeCuisine();
-		KitchenOrderAssemblyFinishedEvent kitchenOrderAssemblyFinishedEvent = new KitchenOrderAssemblyFinishedEvent(kitchenOrderRef);
+		EvenementCommandeCuisineAssemblageFini evenementCommandeCuisineAssemblageFini = new EvenementCommandeCuisineAssemblageFini(kitchenOrderRef);
 
-		OnlineOrderReference onlineOrderRef = new OnlineOrderReference();
-		OnlineOrder onlineOrder = OnlineOrder.builder()
-				.type(OnlineOrder.Type.DELIVERY)
-				.eventLog(eventLog)
+		ReferenceCommandeEnLigne onlineOrderRef = new ReferenceCommandeEnLigne();
+		CommandeEnLigne commandeEnLigne = CommandeEnLigne.builder()
+				.type(CommandeEnLigne.Type.LIVRAISON)
+				.journalDesEvenements(eventLog)
 				.ref(onlineOrderRef)
 				.build();
 
@@ -62,15 +62,15 @@ public class DefaultDeliveryServiceIntegrationTests {
 				.onlineOrderRef(onlineOrderRef)
 				.pizza(CommandeCuisine.Pizza.builder().taille(CommandeCuisine.Pizza.Taille.MOYENNE).build())
 				.pizza(CommandeCuisine.Pizza.builder().taille(CommandeCuisine.Pizza.Taille.GRANDE).build())
-				.eventLog(eventLog)
+				.journalDesEvenements(eventLog)
 				.build();
 
-		when(orderingService.findByRef(onlineOrderRef)).thenReturn(onlineOrder);
+		when(serviceCommandes.findByRef(onlineOrderRef)).thenReturn(commandeEnLigne);
 		when(serviceCuisine.findKitchenOrderByRef(kitchenOrderRef)).thenReturn(commandeCuisine);
 
-		eventLog.publish(new Topic("kitchen_orders"), kitchenOrderAssemblyFinishedEvent);
+		eventLog.publier(new Theme("kitchen_orders"), evenementCommandeCuisineAssemblageFini);
 
-		DeliveryOrder deliveryOrder = deliveryService.findDeliveryOrderByKitchenOrderRef(kitchenOrderRef);
-		assertThat(deliveryOrder).isNotNull();
+		CommandeLivraison commandeLivraison = serviceLivraison.findDeliveryOrderByKitchenOrderRef(kitchenOrderRef);
+		assertThat(commandeLivraison).isNotNull();
 	}
 }
