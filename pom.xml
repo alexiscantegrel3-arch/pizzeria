@@ -4,8 +4,8 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
-    <groupId>com.mattstine.dddworkshop</groupId>
-    <artifactId>pizza-shop-example</artifactId>
+    <groupId>fr.universite.nantes</groupId>
+    <artifactId>pizzeria</artifactId>
     <version>1.0-SNAPSHOT</version>
 
     <properties>
@@ -18,23 +18,40 @@
     </properties>
 
     <build>
+        <pluginManagement>
+            <plugins>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-compiler-plugin</artifactId>
+                    <version>3.14.1</version>
+                </plugin>
+
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-surefire-plugin</artifactId>
+                    <version>3.5.4</version>
+                </plugin>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-enforcer-plugin</artifactId>
+                    <version>3.6.2</version>
+                </plugin>
+            </plugins>
+        </pluginManagement>
         <plugins>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
-                <version>3.13.0</version>
             </plugin>
 
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
-                <version>3.5.2</version>
             </plugin>
 
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-enforcer-plugin</artifactId>
-                <version>3.5.0</version>
                 <executions>
                     <execution>
                         <id>enforce-java</id>
@@ -130,7 +147,7 @@
                     <plugin>
                         <artifactId>maven-surefire-plugin</artifactId>
                         <configuration>
-                            <test>com.mattstine.dddworkshop.pizzashop.suites.SetupSuite</test>
+                            <test>suites.com.pizzeria.SetupSuite</test>
                         </configuration>
                     </plugin>
                 </plugins>
@@ -144,7 +161,7 @@
                     <plugin>
                         <artifactId>maven-surefire-plugin</artifactId>
                         <configuration>
-                            <test>com.mattstine.dddworkshop.pizzashop.suites.Lab1Suite</test>
+                            <test>suites.com.pizzeria.Lab1Suite</test>
                         </configuration>
                     </plugin>
                 </plugins>
@@ -158,7 +175,7 @@
                     <plugin>
                         <artifactId>maven-surefire-plugin</artifactId>
                         <configuration>
-                            <test>com.mattstine.dddworkshop.pizzashop.suites.Lab2Suite</test>
+                            <test>suites.com.pizzeria.Lab2Suite</test>
                         </configuration>
                     </plugin>
                 </plugins>
@@ -172,7 +189,7 @@
                     <plugin>
                         <artifactId>maven-surefire-plugin</artifactId>
                         <configuration>
-                            <test>com.mattstine.dddworkshop.pizzashop.suites.Lab3Suite</test>
+                            <test>suites.com.pizzeria.Lab3Suite</test>
                         </configuration>
                     </plugin>
                 </plugins>
@@ -187,7 +204,7 @@
                         <artifactId>maven-surefire-plugin</artifactId>
                         <configuration>
                             <includes>
-                                <test>com.mattstine.dddworkshop.pizzashop.suites.Lab4Suite</test>
+                                <test>suites.com.pizzeria.Lab4Suite</test>
                             </includes>
                         </configuration>
                     </plugin>
@@ -203,7 +220,7 @@
                         <artifactId>maven-surefire-plugin</artifactId>
                         <configuration>
                             <includes>
-                                <test>com.mattstine.dddworkshop.pizzashop.suites.Lab5Suite</test>
+                                <test>suites.com.pizzeria.Lab5Suite</test>
                             </includes>
                         </configuration>
                     </plugin>
@@ -219,7 +236,7 @@
                         <artifactId>maven-surefire-plugin</artifactId>
                         <configuration>
                             <includes>
-                                <test>com.mattstine.dddworkshop.pizzashop.suites.Lab6Suite</test>
+                                <test>suites.com.pizzeria.Lab6Suite</test>
                             </includes>
                         </configuration>
                     </plugin>
@@ -235,7 +252,7 @@
                         <artifactId>maven-surefire-plugin</artifactId>
                         <configuration>
                             <includes>
-                                <test>com.mattstine.dddworkshop.pizzashop.suites.Lab7Suite</test>
+                                <test>suites.com.pizzeria.Lab7Suite</test>
                             </includes>
                         </configuration>
                     </plugin>

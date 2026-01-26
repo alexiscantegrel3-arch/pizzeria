@@ -4,7 +4,7 @@ import com.pizzeria.infrastructure.domain.valuetypes.Amount;
 import com.pizzeria.infrastructure.events.ports.EventLog;
 import com.pizzeria.infrastructure.events.ports.Topic;
 import com.pizzeria.paiements.PaymentReference;
-import com.pizzeria.paiements.PaymentService;
+import com.pizzeria.paiements.ServicePaiement;
 import com.pizzeria.paiements.PaymentSuccessfulEvent;
 
 /**
@@ -13,12 +13,12 @@ import com.pizzeria.paiements.PaymentSuccessfulEvent;
 final class DefaultOrderingService implements OrderingService {
     private final EventLog eventLog;
     private final OnlineOrderRepository repository;
-    private final PaymentService paymentService;
+    private final ServicePaiement servicePaiement;
 
-    DefaultOrderingService(EventLog eventLog, OnlineOrderRepository repository, PaymentService paymentService) {
+    DefaultOrderingService(EventLog eventLog, OnlineOrderRepository repository, ServicePaiement servicePaiement) {
         this.eventLog = eventLog;
         this.repository = repository;
-        this.paymentService = paymentService;
+        this.servicePaiement = servicePaiement;
 
         eventLog.subscribe(new Topic("payments"), e -> {
             if (e instanceof PaymentSuccessfulEvent) {
@@ -50,8 +50,8 @@ final class DefaultOrderingService implements OrderingService {
 
     @Override
     public void requestPayment(OnlineOrderReference ref) {
-        PaymentReference paymentRef = paymentService.createPaymentOf(Amount.of(10, 0));
-        paymentService.requestPaymentFor(paymentRef);
+        PaymentReference paymentRef = servicePaiement.createPaymentOf(Amount.of(10, 0));
+        servicePaiement.requestPaymentFor(paymentRef);
         OnlineOrder onlineOrder = repository.findByRef(ref);
         onlineOrder.assignPaymentRef(paymentRef);
     }

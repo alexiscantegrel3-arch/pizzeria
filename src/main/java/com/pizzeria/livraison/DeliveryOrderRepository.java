@@ -1,4 +1,4 @@
-package com.pizzeria.delivery;
+package com.pizzeria.livraison;
 
 import com.pizzeria.infrastructure.repository.ports.Depot;
 import com.pizzeria.cuisine.ReferenceCommandeCuisine;

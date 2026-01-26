@@ -3,7 +3,7 @@ package com.pizzeria.commandes;
 import com.pizzeria.infrastructure.events.adapters.InProcessEventLog;
 import com.pizzeria.infrastructure.events.ports.Topic;
 import com.pizzeria.paiements.PaymentReference;
-import com.pizzeria.paiements.PaymentService;
+import com.pizzeria.paiements.ServicePaiement;
 import com.pizzeria.paiements.PaymentSuccessfulEvent;
 import org.junit.jupiter.api.*;
 
@@ -26,7 +26,7 @@ public class DefaultOrderingServiceIntegrationTests {
         eventLog = InProcessEventLog.instance();
         repository = new InProcessEventSourcedOnlineOrderRepository(eventLog,
                 new Topic("ordering"));
-        new DefaultOrderingService(eventLog, repository, mock(PaymentService.class));
+        new DefaultOrderingService(eventLog, repository, mock(ServicePaiement.class));
     }
 
     @AfterEach

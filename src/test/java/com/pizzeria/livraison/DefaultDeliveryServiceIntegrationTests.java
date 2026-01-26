@@ -1,4 +1,4 @@
-package com.pizzeria.delivery;
+package com.pizzeria.livraison;
 
 import com.pizzeria.infrastructure.events.adapters.InProcessEventLog;
 import com.pizzeria.infrastructure.events.ports.Topic;

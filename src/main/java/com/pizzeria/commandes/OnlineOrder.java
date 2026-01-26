@@ -4,8 +4,8 @@ import com.pizzeria.infrastructure.domain.valuetypes.Amount;
 import com.pizzeria.infrastructure.events.adapters.InProcessEventLog;
 import com.pizzeria.infrastructure.events.ports.EventLog;
 import com.pizzeria.infrastructure.events.ports.Topic;
-import com.pizzeria.infrastructure.repository.ports.Aggregate;
-import com.pizzeria.infrastructure.repository.ports.AggregateState;
+import com.pizzeria.infrastructure.repository.ports.Aggregat;
+import com.pizzeria.infrastructure.repository.ports.EtatAggregat;
 import com.pizzeria.paiements.PaymentReference;
 import lombok.Builder;
 import lombok.EqualsAndHashCode;
@@ -23,7 +23,7 @@ import java.util.function.BiFunction;
 @SuppressWarnings("DefaultAnnotationParam")
 @Value
 @EqualsAndHashCode(callSuper = false)
-public final class OnlineOrder implements Aggregate {
+public final class OnlineOrder implements Aggregat {
     Type type;
     EventLog $eventLog;
     OnlineOrderReference ref;
@@ -222,7 +222,7 @@ public final class OnlineOrder implements Aggregate {
     }
 
     @Value
-    static class OrderState implements AggregateState {
+    static class OrderState implements EtatAggregat {
         OnlineOrderReference onlineOrderRef;
         State state;
         Type type;

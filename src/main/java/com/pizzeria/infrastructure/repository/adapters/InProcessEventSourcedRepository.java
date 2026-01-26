@@ -14,7 +14,7 @@ import java.util.function.BiFunction;
  * @author Matt Stine
  */
 @SuppressWarnings({"unchecked", "unused"})
-public abstract class InProcessEventSourcedRepository<K extends Reference, T extends Aggregate, S extends AggregateState, U extends AggregateEvent, V extends RepositoryAddEvent> implements Depot<K, T, S, U, V> {
+public abstract class InProcessEventSourcedRepository<K extends Reference, T extends Aggregat, S extends EtatAggregat, U extends AggregateEvent, V extends RepositoryAddEvent> implements Depot<K, T, S, U, V> {
     private final EventLog eventLog;
     private final Class<K> refClass;
     private final Class<T> aggregateClass;

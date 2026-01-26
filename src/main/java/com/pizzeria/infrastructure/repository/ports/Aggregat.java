@@ -5,14 +5,14 @@ import java.util.function.BiFunction;
 /**
  * @author Matt Stine
  */
-public interface Aggregate<E extends AggregateEvent> {
+public interface Aggregat<E extends AggregateEvent> {
 
-    Aggregate identity();
+    Aggregat identity();
 
-    BiFunction<Aggregate, E, Aggregate> accumulatorFunction();
+    BiFunction<Aggregat, E, Aggregat> accumulatorFunction();
 
     Reference getRef();
 
-    AggregateState etat();
+    EtatAggregat etat();
 
 }

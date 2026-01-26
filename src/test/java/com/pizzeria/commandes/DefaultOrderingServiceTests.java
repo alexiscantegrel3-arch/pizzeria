@@ -5,7 +5,7 @@ import com.pizzeria.infrastructure.events.ports.EventHandler;
 import com.pizzeria.infrastructure.events.ports.EventLog;
 import com.pizzeria.infrastructure.events.ports.Topic;
 import com.pizzeria.paiements.PaymentReference;
-import com.pizzeria.paiements.PaymentService;
+import com.pizzeria.paiements.ServicePaiement;
 import org.junit.jupiter.api.*;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -22,14 +22,14 @@ public class DefaultOrderingServiceTests {
     private EventLog eventLog;
     private OnlineOrderRepository repository;
     private OrderingService orderingService;
-    private PaymentService paymentService;
+    private ServicePaiement servicePaiement;
 
     @BeforeEach
     public void setUp() {
         eventLog = mock(EventLog.class);
         repository = mock(OnlineOrderRepository.class);
-        paymentService = mock(PaymentService.class);
-        orderingService = new DefaultOrderingService(eventLog, repository, paymentService);
+        servicePaiement = mock(ServicePaiement.class);
+        orderingService = new DefaultOrderingService(eventLog, repository, servicePaiement);
     }
 
     @Test
@@ -80,12 +80,12 @@ public class DefaultOrderingServiceTests {
         when(repository.findByRef(onlineOrderRef)).thenReturn(onlineOrder);
 
         PaymentReference paymentRef = new PaymentReference();
-        when(paymentService.createPaymentOf(Amount.of(10, 0))).thenReturn(paymentRef);
+        when(servicePaiement.createPaymentOf(Amount.of(10, 0))).thenReturn(paymentRef);
 
         orderingService.requestPayment(onlineOrderRef);
         assertThat(onlineOrder.getPaymentRef()).isEqualTo(paymentRef);
 
-        verify(paymentService).requestPaymentFor(eq(paymentRef));
+        verify(servicePaiement).requestPaymentFor(eq(paymentRef));
     }
 
     @Test

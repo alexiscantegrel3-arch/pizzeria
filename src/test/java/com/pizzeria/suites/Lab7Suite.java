@@ -3,7 +3,7 @@ package com.pizzeria.suites;
 import com.mattstine.dddworkshop.pizzashop.delivery.*;
 import com.mattstine.dddworkshop.pizzashop.cuisine.*;
 import com.pizzeria.cuisine.*;
-import com.pizzeria.delivery.*;
+import com.pizzeria.livraison.*;
 import org.junit.platform.suite.api.IncludeTags;
 import org.junit.platform.suite.api.SelectClasses;
 import org.junit.platform.suite.api.Suite;

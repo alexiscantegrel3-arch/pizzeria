@@ -7,7 +7,7 @@ import com.pizzeria.infrastructure.events.ports.Topic;
 /**
  * @author Matt Stine
  */
-final class DefaultPaymentService implements PaymentService {
+final class DefaultPaymentService implements ServicePaiement {
     private final PaymentProcessor processor;
     private final PaymentRepository repository;
     private final EventLog eventLog;

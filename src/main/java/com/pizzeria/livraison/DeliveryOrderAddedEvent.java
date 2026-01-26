@@ -1,4 +1,4 @@
-package com.pizzeria.delivery;
+package com.pizzeria.livraison;
 
 import com.pizzeria.infrastructure.repository.ports.RepositoryAddEvent;
 import lombok.Value;

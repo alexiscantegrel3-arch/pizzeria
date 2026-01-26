@@ -1,8 +1,8 @@
 package com.pizzeria.cuisine;
 
 import com.pizzeria.infrastructure.events.ports.EventLog;
-import com.pizzeria.infrastructure.repository.ports.Aggregate;
-import com.pizzeria.infrastructure.repository.ports.AggregateState;
+import com.pizzeria.infrastructure.repository.ports.Aggregat;
+import com.pizzeria.infrastructure.repository.ports.EtatAggregat;
 import com.pizzeria.commandes.OnlineOrderReference;
 import lombok.Builder;
 import lombok.NonNull;
@@ -14,7 +14,7 @@ import java.util.List;
 import java.util.function.BiFunction;
 
 @Value
-public final class CommandeCuisine implements Aggregate {
+public final class CommandeCuisine implements Aggregat {
     ReferenceCommandeCuisine ref;
     OnlineOrderReference onlineOrderRef;
     List<Pizza> pizzas;
@@ -125,6 +125,6 @@ public final class CommandeCuisine implements Aggregate {
     }
 
     @Value
-    static class OrderState implements AggregateState {
+    static class OrderState implements EtatAggregat {
     }
 }

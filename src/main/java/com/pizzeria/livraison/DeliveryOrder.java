@@ -1,8 +1,8 @@
-package com.pizzeria.delivery;
+package com.pizzeria.livraison;
 
 import com.pizzeria.infrastructure.events.ports.EventLog;
-import com.pizzeria.infrastructure.repository.ports.Aggregate;
-import com.pizzeria.infrastructure.repository.ports.AggregateState;
+import com.pizzeria.infrastructure.repository.ports.Aggregat;
+import com.pizzeria.infrastructure.repository.ports.EtatAggregat;
 import com.pizzeria.infrastructure.repository.ports.Reference;
 import com.pizzeria.cuisine.ReferenceCommandeCuisine;
 import com.pizzeria.commandes.OnlineOrderReference;
@@ -18,7 +18,7 @@ import java.util.function.BiFunction;
  * @author Matt Stine
  */
 @Value
-public final class DeliveryOrder implements Aggregate {
+public final class DeliveryOrder implements Aggregat {
 
 	@Builder
 	private DeliveryOrder(@NonNull DeliveryOrderReference ref,
@@ -89,6 +89,6 @@ public final class DeliveryOrder implements Aggregate {
 	}
 
 	@Value
-	static class OrderState implements AggregateState {
+	static class OrderState implements EtatAggregat {
 	}
 }
