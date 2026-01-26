@@ -2,7 +2,7 @@ package com.mattstine.dddworkshop.pizzashop.delivery;
 
 import com.mattstine.dddworkshop.pizzashop.infrastructure.events.adapters.InProcessEventLog;
 import com.mattstine.dddworkshop.pizzashop.infrastructure.events.ports.Topic;
-import com.mattstine.dddworkshop.pizzashop.kitchen.KitchenOrder;
+import com.mattstine.dddworkshop.pizzashop.kitchen.CommandeCuisine;
 import com.mattstine.dddworkshop.pizzashop.kitchen.KitchenOrderAssemblyFinishedEvent;
 import com.mattstine.dddworkshop.pizzashop.kitchen.KitchenOrderRef;
 import com.mattstine.dddworkshop.pizzashop.kitchen.KitchenService;
@@ -57,16 +57,16 @@ public class DefaultDeliveryServiceIntegrationTests {
 				.ref(onlineOrderRef)
 				.build();
 
-		KitchenOrder kitchenOrder = KitchenOrder.builder()
+		CommandeCuisine commandeCuisine = CommandeCuisine.builder()
 				.ref(kitchenOrderRef)
 				.onlineOrderRef(onlineOrderRef)
-				.pizza(KitchenOrder.Pizza.builder().size(KitchenOrder.Pizza.Size.MEDIUM).build())
-				.pizza(KitchenOrder.Pizza.builder().size(KitchenOrder.Pizza.Size.LARGE).build())
+				.pizza(CommandeCuisine.Pizza.builder().size(CommandeCuisine.Pizza.Taille.MOYENNE).build())
+				.pizza(CommandeCuisine.Pizza.builder().size(CommandeCuisine.Pizza.Taille.GRANDE).build())
 				.eventLog(eventLog)
 				.build();
 
 		when(orderingService.findByRef(onlineOrderRef)).thenReturn(onlineOrder);
-		when(kitchenService.findKitchenOrderByRef(kitchenOrderRef)).thenReturn(kitchenOrder);
+		when(kitchenService.findKitchenOrderByRef(kitchenOrderRef)).thenReturn(commandeCuisine);
 
 		eventLog.publish(new Topic("kitchen_orders"), kitchenOrderAssemblyFinishedEvent);
 

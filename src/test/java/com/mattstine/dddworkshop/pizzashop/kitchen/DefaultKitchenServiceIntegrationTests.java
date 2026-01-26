@@ -26,7 +26,7 @@ public class DefaultKitchenServiceIntegrationTests {
 	private KitchenOrderRepository kitchenOrderRepository;
 	private PizzaRepository pizzaRepository;
 	private KitchenOrderRef kitchenOrderRef;
-	private KitchenOrder kitchenOrder;
+	private CommandeCuisine kitchenOrder;
 
 	@BeforeEach
 	public void setUp() {
@@ -38,12 +38,12 @@ public class DefaultKitchenServiceIntegrationTests {
 		orderingService = mock(OrderingService.class);
 		kitchenService = new DefaultKitchenService(eventLog, kitchenOrderRepository, pizzaRepository, orderingService);
 		kitchenOrderRef = kitchenOrderRepository.nextIdentity();
-		kitchenOrder = KitchenOrder.builder()
+		kitchenOrder = CommandeCuisine.builder()
 				.ref(kitchenOrderRef)
 				.onlineOrderRef(new OnlineOrderRef())
 				.eventLog(eventLog)
-				.pizza(KitchenOrder.Pizza.builder().size(KitchenOrder.Pizza.Size.MEDIUM).build())
-				.pizza(KitchenOrder.Pizza.builder().size(KitchenOrder.Pizza.Size.LARGE).build())
+				.pizza(CommandeCuisine.Pizza.builder().size(CommandeCuisine.Pizza.Taille.MOYENNE).build())
+				.pizza(CommandeCuisine.Pizza.builder().size(CommandeCuisine.Pizza.Taille.GRANDE).build())
 				.build();
 		kitchenOrderRepository.add(kitchenOrder);
 	}
@@ -74,8 +74,8 @@ public class DefaultKitchenServiceIntegrationTests {
 
 		eventLog.publish(new Topic("ordering"), orderPaidEvent);
 
-		KitchenOrder kitchenOrder = kitchenService.findKitchenOrderByOnlineOrderRef(ref);
-		assertThat(kitchenOrder).isNotNull();
+		CommandeCuisine commandeCuisine = kitchenService.findKitchenOrderByOnlineOrderRef(ref);
+		assertThat(commandeCuisine).isNotNull();
 	}
 
 	@Test
@@ -211,11 +211,11 @@ public class DefaultKitchenServiceIntegrationTests {
 	public void should_successfully_process_an_order_with_only_one_pizza() {
 		kitchenOrderRef = kitchenOrderRepository.nextIdentity();
 
-		kitchenOrder = KitchenOrder.builder()
+		kitchenOrder = CommandeCuisine.builder()
 				.ref(kitchenOrderRef)
 				.onlineOrderRef(new OnlineOrderRef())
 				.eventLog(eventLog)
-				.pizza(KitchenOrder.Pizza.builder().size(KitchenOrder.Pizza.Size.MEDIUM).build())
+				.pizza(CommandeCuisine.Pizza.builder().size(CommandeCuisine.Pizza.Taille.MOYENNE).build())
 				.build();
 		kitchenOrderRepository.add(kitchenOrder);
 

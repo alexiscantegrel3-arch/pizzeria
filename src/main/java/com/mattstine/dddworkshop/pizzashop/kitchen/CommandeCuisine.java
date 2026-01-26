@@ -14,7 +14,7 @@ import java.util.List;
 import java.util.function.BiFunction;
 
 @Value
-public final class KitchenOrder implements Aggregate {
+public final class CommandeCuisine implements Aggregate {
     KitchenOrderRef ref;
     OnlineOrderRef onlineOrderRef;
     List<Pizza> pizzas;
@@ -23,20 +23,20 @@ public final class KitchenOrder implements Aggregate {
     State state;
 
     @Builder
-    private KitchenOrder(@NonNull KitchenOrderRef ref, @NonNull OnlineOrderRef onlineOrderRef, @Singular List<Pizza> pizzas, @NonNull EventLog eventLog) {
+    private CommandeCuisine(@NonNull KitchenOrderRef ref, @NonNull OnlineOrderRef onlineOrderRef, @Singular List<Pizza> pizzas, @NonNull EventLog eventLog) {
         this.ref = ref;
         this.onlineOrderRef = onlineOrderRef;
         this.pizzas = pizzas;
         this.$eventLog = eventLog;
 
-        this.state = State.NEW;
+        this.state = State.NOUVELLE;
     }
 
     /**
      * Private no-args ctor to support reflection ONLY.
      */
     @SuppressWarnings("unused")
-    private KitchenOrder() {
+    private CommandeCuisine() {
         this.ref = null;
         this.onlineOrderRef = null;
         this.pizzas = null;
@@ -76,12 +76,12 @@ public final class KitchenOrder implements Aggregate {
     }
 
     @Override
-    public KitchenOrder identity() {
+    public CommandeCuisine identity() {
         return null;
     }
 
     @Override
-    public BiFunction<KitchenOrder, KitchenOrderEvent, KitchenOrder> accumulatorFunction() {
+    public BiFunction<CommandeCuisine, KitchenOrderEvent, CommandeCuisine> accumulatorFunction() {
         return new Accumulator();
     }
 
@@ -91,17 +91,17 @@ public final class KitchenOrder implements Aggregate {
     }
 
     enum State {
-        NEW,
+        NOUVELLE,
         PREPPING,
         BAKING,
         ASSEMBLING,
         ASSEMBLED
     }
 
-    private static class Accumulator implements BiFunction<KitchenOrder, KitchenOrderEvent, KitchenOrder> {
+    private static class Accumulator implements BiFunction<CommandeCuisine, KitchenOrderEvent, CommandeCuisine> {
 
         @Override
-        public KitchenOrder apply(KitchenOrder kitchenOrder, KitchenOrderEvent kitchenOrderEvent) {
+        public CommandeCuisine apply(CommandeCuisine commandeCuisine, KitchenOrderEvent kitchenOrderEvent) {
             return null;
         }
 
@@ -112,15 +112,15 @@ public final class KitchenOrder implements Aggregate {
      */
     @Value
     public static final class Pizza {
-        Size size;
+        Taille taille;
 
         @Builder
-        private Pizza(@NonNull Size size) {
-            this.size = size;
+        private Pizza(@NonNull CommandeCuisine.Pizza.Taille taille) {
+            this.taille = taille;
         }
 
-        public enum Size {
-            SMALL, MEDIUM, LARGE
+        public enum Taille {
+            PETITE, MOYENNE, GRANDE
         }
     }
 

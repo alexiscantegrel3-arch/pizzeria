@@ -1,6 +1,6 @@
 package com.mattstine.dddworkshop.pizzashop.suites;
 
-import com.mattstine.dddworkshop.pizzashop.kitchen.KitchenOrderTests;
+import com.mattstine.dddworkshop.pizzashop.kitchen.CommandeCuisineTests;
 import com.mattstine.dddworkshop.pizzashop.kitchen.PizzaTests;
 import org.junit.platform.suite.api.IncludeTags;
 import org.junit.platform.suite.api.SelectClasses;
@@ -11,7 +11,7 @@ import org.junit.platform.suite.api.Suite;
  */
 @Suite
 @SelectClasses({
-		KitchenOrderTests.class,
+		CommandeCuisineTests.class,
 		PizzaTests.class
 })
 @IncludeTags({

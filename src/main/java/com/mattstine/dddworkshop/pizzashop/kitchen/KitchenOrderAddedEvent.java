@@ -6,5 +6,5 @@ import lombok.Value;
 @Value
 final class KitchenOrderAddedEvent implements KitchenOrderEvent, RepositoryAddEvent {
     KitchenOrderRef ref;
-    KitchenOrder.OrderState state;
+    CommandeCuisine.OrderState state;
 }

@@ -19,7 +19,7 @@ public class InProcessEventSourcedKitchenOrderRepositoryTests {
     private KitchenOrderRepository repository;
     private EventLog eventLog;
     private KitchenOrderRef ref;
-    private KitchenOrder kitchenOrder;
+    private CommandeCuisine kitchenOrder;
 
     @BeforeEach
     public void setUp() {
@@ -27,10 +27,10 @@ public class InProcessEventSourcedKitchenOrderRepositoryTests {
         repository = new InProcessEventSourcedKitchenOrderRepository(eventLog,
                 new Topic("kitchen_orders"));
         ref = repository.nextIdentity();
-        kitchenOrder = KitchenOrder.builder()
+        kitchenOrder = CommandeCuisine.builder()
                 .ref(ref)
                 .onlineOrderRef(new OnlineOrderRef())
-                .pizza(KitchenOrder.Pizza.builder().size(KitchenOrder.Pizza.Size.MEDIUM).build())
+                .pizza(CommandeCuisine.Pizza.builder().size(CommandeCuisine.Pizza.Taille.MOYENNE).build())
                 .eventLog(eventLog)
                 .build();
     }

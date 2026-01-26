@@ -34,12 +34,12 @@ final class DefaultKitchenService implements KitchenService {
 	}
 
 	@Override
-	public KitchenOrder findKitchenOrderByRef(KitchenOrderRef kitchenOrderRef) {
+	public CommandeCuisine findKitchenOrderByRef(KitchenOrderRef kitchenOrderRef) {
 		return null;
 	}
 
 	@Override
-	public KitchenOrder findKitchenOrderByOnlineOrderRef(OnlineOrderRef onlineOrderRef) {
+	public CommandeCuisine findKitchenOrderByOnlineOrderRef(OnlineOrderRef onlineOrderRef) {
 		return null;
 	}
 

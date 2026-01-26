@@ -39,15 +39,15 @@ public class DefaultKitchenServiceTests {
 	public void should_return_a_kitchen_order_by_its_online_order_reference() {
 		OnlineOrderRef onlineOrderRef = new OnlineOrderRef();
 
-		KitchenOrder kitchenOrder = KitchenOrder.builder()
+		CommandeCuisine commandeCuisine = CommandeCuisine.builder()
 				.eventLog(eventLog)
 				.onlineOrderRef(onlineOrderRef)
 				.ref(new KitchenOrderRef())
 				.build();
 
-		when(kitchenOrderRepository.findByOnlineOrderRef(eq(onlineOrderRef))).thenReturn(kitchenOrder);
+		when(kitchenOrderRepository.findByOnlineOrderRef(eq(onlineOrderRef))).thenReturn(commandeCuisine);
 
-		assertThat(service.findKitchenOrderByOnlineOrderRef(onlineOrderRef)).isEqualTo(kitchenOrder);
+		assertThat(service.findKitchenOrderByOnlineOrderRef(onlineOrderRef)).isEqualTo(commandeCuisine);
 	}
 
 	@Test

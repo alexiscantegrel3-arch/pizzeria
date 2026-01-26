@@ -10,7 +10,7 @@ import org.junit.platform.suite.api.Suite;
  */
 @Suite
 @SelectClasses({
-		KitchenOrderTests.class,
+		CommandeCuisineTests.class,
 		PizzaTests.class,
 		InProcessEventSourcedKitchenOrderRepositoryTests.class,
 		InProcessEventSourcedPizzaRepositoryTests.class,

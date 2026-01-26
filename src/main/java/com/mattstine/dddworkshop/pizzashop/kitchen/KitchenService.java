@@ -14,9 +14,9 @@ public interface KitchenService {
 
 	void removePizzaFromOven(PizzaRef ref);
 
-	KitchenOrder findKitchenOrderByOnlineOrderRef(OnlineOrderRef onlineOrderRef);
+	CommandeCuisine findKitchenOrderByOnlineOrderRef(OnlineOrderRef onlineOrderRef);
 
-	KitchenOrder findKitchenOrderByRef(KitchenOrderRef kitchenOrderRef);
+	CommandeCuisine findKitchenOrderByRef(KitchenOrderRef kitchenOrderRef);
 
 	Pizza findPizzaByRef(PizzaRef ref);
 

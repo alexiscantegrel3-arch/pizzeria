@@ -15,9 +15,9 @@ import static org.mockito.Mockito.verify;
 @DisplayName("A kitchen order")
 @DisplayNameGeneration(DisplayNameGenerator.IndicativeSentences.class)
 @IndicativeSentencesGeneration(separator = " ", generator = DisplayNameGenerator.ReplaceUnderscores.class)
-public class KitchenOrderTests {
+public class CommandeCuisineTests {
 
-    private KitchenOrder kitchenOrder;
+    private CommandeCuisine kitchenOrder;
     private EventLog eventLog;
     private KitchenOrderRef ref;
     private OnlineOrderRef onlineOrderRef;
@@ -27,12 +27,12 @@ public class KitchenOrderTests {
         eventLog = mock(EventLog.class);
         ref = new KitchenOrderRef();
         onlineOrderRef = new OnlineOrderRef();
-        kitchenOrder = KitchenOrder.builder()
+        kitchenOrder = CommandeCuisine.builder()
                 .ref(ref)
                 .onlineOrderRef(onlineOrderRef)
                 .eventLog(eventLog)
-                .pizza(KitchenOrder.Pizza.builder().size(KitchenOrder.Pizza.Size.SMALL).build())
-                .pizza(KitchenOrder.Pizza.builder().size(KitchenOrder.Pizza.Size.MEDIUM).build())
+                .pizza(CommandeCuisine.Pizza.builder().size(CommandeCuisine.Pizza.Taille.PETITE).build())
+                .pizza(CommandeCuisine.Pizza.builder().size(CommandeCuisine.Pizza.Taille.MOYENNE).build())
                 .build();
     }
 
@@ -157,12 +157,12 @@ public class KitchenOrderTests {
     @Test
     @Tag("Lab4Tests")
     public void accumulator_function_should_return_a_prepping_kitchen_order() {
-        KitchenOrder expectedKitchenOrder = KitchenOrder.builder()
+        CommandeCuisine expectedKitchenOrder = CommandeCuisine.builder()
                 .ref(ref)
                 .onlineOrderRef(onlineOrderRef)
                 .eventLog(eventLog)
-                .pizza(KitchenOrder.Pizza.builder().size(KitchenOrder.Pizza.Size.SMALL).build())
-                .pizza(KitchenOrder.Pizza.builder().size(KitchenOrder.Pizza.Size.MEDIUM).build())
+                .pizza(CommandeCuisine.Pizza.builder().size(CommandeCuisine.Pizza.Taille.PETITE).build())
+                .pizza(CommandeCuisine.Pizza.builder().size(CommandeCuisine.Pizza.Taille.MOYENNE).build())
                 .build();
         expectedKitchenOrder.startPrep();
 
@@ -176,12 +176,12 @@ public class KitchenOrderTests {
     @Test
     @Tag("Lab4Tests")
     public void accumulator_function_should_return_a_baking_kitchen_order() {
-        KitchenOrder expectedKitchenOrder = KitchenOrder.builder()
+        CommandeCuisine expectedKitchenOrder = CommandeCuisine.builder()
                 .ref(ref)
                 .onlineOrderRef(onlineOrderRef)
                 .eventLog(eventLog)
-                .pizza(KitchenOrder.Pizza.builder().size(KitchenOrder.Pizza.Size.SMALL).build())
-                .pizza(KitchenOrder.Pizza.builder().size(KitchenOrder.Pizza.Size.MEDIUM).build())
+                .pizza(CommandeCuisine.Pizza.builder().size(CommandeCuisine.Pizza.Taille.PETITE).build())
+                .pizza(CommandeCuisine.Pizza.builder().size(CommandeCuisine.Pizza.Taille.MOYENNE).build())
                 .build();
         expectedKitchenOrder.startPrep();
         expectedKitchenOrder.startBake();
@@ -199,12 +199,12 @@ public class KitchenOrderTests {
     @Test
     @Tag("Lab4Tests")
     public void accumulator_function_should_return_an_assembling_kitchen_order() {
-        KitchenOrder expectedKitchenOrder = KitchenOrder.builder()
+        CommandeCuisine expectedKitchenOrder = CommandeCuisine.builder()
                 .ref(ref)
                 .onlineOrderRef(onlineOrderRef)
                 .eventLog(eventLog)
-                .pizza(KitchenOrder.Pizza.builder().size(KitchenOrder.Pizza.Size.SMALL).build())
-                .pizza(KitchenOrder.Pizza.builder().size(KitchenOrder.Pizza.Size.MEDIUM).build())
+                .pizza(CommandeCuisine.Pizza.builder().size(CommandeCuisine.Pizza.Taille.PETITE).build())
+                .pizza(CommandeCuisine.Pizza.builder().size(CommandeCuisine.Pizza.Taille.MOYENNE).build())
                 .build();
         expectedKitchenOrder.startPrep();
         expectedKitchenOrder.startBake();
@@ -226,12 +226,12 @@ public class KitchenOrderTests {
     @Test
     @Tag("Lab4Tests")
     public void accumulator_function_should_return_an_assembled_kitchen_order() {
-        KitchenOrder expectedKitchenOrder = KitchenOrder.builder()
+        CommandeCuisine expectedKitchenOrder = CommandeCuisine.builder()
                 .ref(ref)
                 .onlineOrderRef(onlineOrderRef)
                 .eventLog(eventLog)
-                .pizza(KitchenOrder.Pizza.builder().size(KitchenOrder.Pizza.Size.SMALL).build())
-                .pizza(KitchenOrder.Pizza.builder().size(KitchenOrder.Pizza.Size.MEDIUM).build())
+                .pizza(CommandeCuisine.Pizza.builder().size(CommandeCuisine.Pizza.Taille.PETITE).build())
+                .pizza(CommandeCuisine.Pizza.builder().size(CommandeCuisine.Pizza.Taille.MOYENNE).build())
                 .build();
         expectedKitchenOrder.startPrep();
         expectedKitchenOrder.startBake();
