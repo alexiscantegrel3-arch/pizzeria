@@ -52,7 +52,7 @@ public final class DeliveryOrder implements Aggregate {
 	}
 
 	@Override
-	public OrderState state() {
+	public OrderState etat() {
 		return null;
 	}
 

@@ -50,7 +50,7 @@ public class PizzaTests {
 	@Tag("Lab1Tests")
     public void should_update_its_state_when_it_starts_prepping() {
         pizza.startPrep();
-        assertThat(pizza.isPrepping()).isTrue();
+        assertThat(pizza.estEnPreparation()).isTrue();
     }
 
     @Test
@@ -79,14 +79,14 @@ public class PizzaTests {
     public void should_update_its_state_when_it_starts_baking() {
         pizza.startPrep();
         pizza.finishPrep();
-        pizza.startBake();
-        assertThat(pizza.isBaking()).isTrue();
+        pizza.commencerCuisson();
+        assertThat(pizza.estEnCuisson()).isTrue();
     }
 
     @Test
 	@Tag("Lab1Tests")
     public void should_only_start_baking_if_it_is_prepped() {
-        assertThatIllegalStateException().isThrownBy(pizza::startBake);
+        assertThatIllegalStateException().isThrownBy(pizza::commencerCuisson);
     }
 
     @SuppressWarnings("Duplicates")
@@ -95,15 +95,15 @@ public class PizzaTests {
     public void should_update_its_state_when_it_finishes_baking() {
         pizza.startPrep();
         pizza.finishPrep();
-        pizza.startBake();
-        pizza.finishBake();
-        assertThat(pizza.hasFinishedBaking()).isTrue();
+        pizza.commencerCuisson();
+        pizza.terminerCuisson();
+        assertThat(pizza.estCuite()).isTrue();
     }
 
     @Test
 	@Tag("Lab1Tests")
     public void should_only_finish_baking_if_it_is_currently_baking() {
-        assertThatIllegalStateException().isThrownBy(pizza::finishBake);
+        assertThatIllegalStateException().isThrownBy(pizza::terminerCuisson);
     }
 
     @Test
@@ -128,7 +128,7 @@ public class PizzaTests {
     public void should_publish_an_event_when_it_starts_baking() {
         pizza.startPrep();
         pizza.finishPrep();
-        pizza.startBake();
+        pizza.commencerCuisson();
 
         verify(eventLog).publish(eq(new Topic("pizzas")), isA(PizzaPrepStartedEvent.class));
         verify(eventLog).publish(eq(new Topic("pizzas")), isA(PizzaPrepFinishedEvent.class));
@@ -140,8 +140,8 @@ public class PizzaTests {
     public void should_publish_an_event_when_it_finishes_baking() {
         pizza.startPrep();
         pizza.finishPrep();
-        pizza.startBake();
-        pizza.finishBake();
+        pizza.commencerCuisson();
+        pizza.terminerCuisson();
 
         verify(eventLog).publish(eq(new Topic("pizzas")), isA(PizzaPrepStartedEvent.class));
         verify(eventLog).publish(eq(new Topic("pizzas")), isA(PizzaPrepFinishedEvent.class));
@@ -152,7 +152,7 @@ public class PizzaTests {
     @Test
 	@Tag("Lab4Tests")
     public void accumulator_function_should_return_an_added_pizza() {
-        PizzaAddedEvent pizzaAddedEvent = new PizzaAddedEvent(ref, pizza.state());
+        PizzaAddedEvent pizzaAddedEvent = new PizzaAddedEvent(ref, pizza.etat());
         assertThat(pizza.accumulatorFunction().apply(pizza.identity(), pizzaAddedEvent)).isEqualTo(pizza);
     }
 
@@ -167,7 +167,7 @@ public class PizzaTests {
                 .build();
         expectedPizza.startPrep();
 
-        PizzaAddedEvent pizzaAddedEvent = new PizzaAddedEvent(ref, pizza.state());
+        PizzaAddedEvent pizzaAddedEvent = new PizzaAddedEvent(ref, pizza.etat());
         pizza.accumulatorFunction().apply(pizza.identity(), pizzaAddedEvent);
 
         PizzaPrepStartedEvent pizzaPrepStartedEvent = new PizzaPrepStartedEvent(ref);
@@ -186,7 +186,7 @@ public class PizzaTests {
         expectedPizza.startPrep();
         expectedPizza.finishPrep();
 
-        PizzaAddedEvent pizzaAddedEvent = new PizzaAddedEvent(ref, pizza.state());
+        PizzaAddedEvent pizzaAddedEvent = new PizzaAddedEvent(ref, pizza.etat());
         pizza.accumulatorFunction().apply(pizza.identity(), pizzaAddedEvent);
 
         PizzaPrepStartedEvent pizzaPrepStartedEvent = new PizzaPrepStartedEvent(ref);
@@ -207,9 +207,9 @@ public class PizzaTests {
                 .build();
         expectedPizza.startPrep();
         expectedPizza.finishPrep();
-        expectedPizza.startBake();
+        expectedPizza.commencerCuisson();
 
-        PizzaAddedEvent pizzaAddedEvent = new PizzaAddedEvent(ref, pizza.state());
+        PizzaAddedEvent pizzaAddedEvent = new PizzaAddedEvent(ref, pizza.etat());
         pizza.accumulatorFunction().apply(pizza.identity(), pizzaAddedEvent);
 
         PizzaPrepStartedEvent pizzaPrepStartedEvent = new PizzaPrepStartedEvent(ref);
@@ -233,10 +233,10 @@ public class PizzaTests {
                 .build();
         expectedPizza.startPrep();
         expectedPizza.finishPrep();
-        expectedPizza.startBake();
-        expectedPizza.finishBake();
+        expectedPizza.commencerCuisson();
+        expectedPizza.terminerCuisson();
 
-        PizzaAddedEvent pizzaAddedEvent = new PizzaAddedEvent(ref, pizza.state());
+        PizzaAddedEvent pizzaAddedEvent = new PizzaAddedEvent(ref, pizza.etat());
         pizza.accumulatorFunction().apply(pizza.identity(), pizzaAddedEvent);
 
         PizzaPrepStartedEvent pizzaPrepStartedEvent = new PizzaPrepStartedEvent(ref);

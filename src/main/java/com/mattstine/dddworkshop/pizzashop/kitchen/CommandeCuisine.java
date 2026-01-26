@@ -20,7 +20,7 @@ public final class CommandeCuisine implements Aggregate {
     List<Pizza> pizzas;
     EventLog $eventLog;
     @NonFinal
-    State state;
+    Etat etat;
 
     @Builder
     private CommandeCuisine(@NonNull KitchenOrderRef ref, @NonNull OnlineOrderRef onlineOrderRef, @Singular List<Pizza> pizzas, @NonNull EventLog eventLog) {
@@ -29,7 +29,7 @@ public final class CommandeCuisine implements Aggregate {
         this.pizzas = pizzas;
         this.$eventLog = eventLog;
 
-        this.state = State.NOUVELLE;
+        this.etat = Etat.NOUVELLE;
     }
 
     /**
@@ -86,16 +86,16 @@ public final class CommandeCuisine implements Aggregate {
     }
 
     @Override
-    public OrderState state() {
+    public OrderState etat() {
         return null;
     }
 
-    enum State {
+    enum Etat {
         NOUVELLE,
-        PREPPING,
-        BAKING,
-        ASSEMBLING,
-        ASSEMBLED
+        EN_PREPARATION,
+        EN_CUISSON,
+        EN_ASSEMBLAGE,
+        ASSEMBLEE
     }
 
     private static class Accumulator implements BiFunction<CommandeCuisine, KitchenOrderEvent, CommandeCuisine> {

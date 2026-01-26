@@ -136,7 +136,7 @@ public final class Payment implements Aggregate {
     }
 
     @Override
-    public PaymentState state() {
+    public PaymentState etat() {
         return new PaymentState(state, amount, ref);
     }
 

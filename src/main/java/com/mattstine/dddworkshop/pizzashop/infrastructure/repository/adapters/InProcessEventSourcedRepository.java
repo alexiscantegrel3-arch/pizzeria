@@ -52,7 +52,7 @@ public abstract class InProcessEventSourcedRepository<K extends Ref, T extends A
         try {
             Constructor<V> constructor = addEventClass.getDeclaredConstructor(refClass, aggregateStateClass);
             constructor.setAccessible(true);
-            addEvent = constructor.newInstance(aggregateInstance.getRef(), aggregateInstance.state());
+            addEvent = constructor.newInstance(aggregateInstance.getRef(), aggregateInstance.etat());
         } catch (NoSuchMethodException | IllegalAccessException | InstantiationException | InvocationTargetException e) {
             throw new IllegalStateException("Cannot instantiate add event of type: " + addEventClass.getName());
         }

@@ -105,7 +105,7 @@ public class PaymentTests {
 
     @Test
     public void accumulator_function_should_return_an_added_payment() {
-        PaymentAddedEvent paymentAddedEvent = new PaymentAddedEvent(ref, payment.state());
+        PaymentAddedEvent paymentAddedEvent = new PaymentAddedEvent(ref, payment.etat());
 
         assertThat(payment.accumulatorFunction().apply(payment.identity(), paymentAddedEvent)).isEqualTo(payment);
     }

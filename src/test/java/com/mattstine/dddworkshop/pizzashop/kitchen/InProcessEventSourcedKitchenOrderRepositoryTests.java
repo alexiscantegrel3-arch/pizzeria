@@ -45,8 +45,8 @@ public class InProcessEventSourcedKitchenOrderRepositoryTests {
     @Tag("Lab3Tests")
     public void should_publish_an_event_when_a_kitchen_order_is_added() {
         repository.add(kitchenOrder);
-        assertThat(kitchenOrder.state()).isNotNull();
-        KitchenOrderAddedEvent event = new KitchenOrderAddedEvent(ref, kitchenOrder.state());
+        assertThat(kitchenOrder.etat()).isNotNull();
+        KitchenOrderAddedEvent event = new KitchenOrderAddedEvent(ref, kitchenOrder.etat());
         verify(eventLog).publish(eq(new Topic("kitchen_orders")), eq(event));
     }
 
@@ -57,7 +57,7 @@ public class InProcessEventSourcedKitchenOrderRepositoryTests {
         repository.add(kitchenOrder);
 
         when(eventLog.eventsBy(new Topic("kitchen_orders")))
-                .thenReturn(Collections.singletonList(new KitchenOrderAddedEvent(ref, kitchenOrder.state())));
+                .thenReturn(Collections.singletonList(new KitchenOrderAddedEvent(ref, kitchenOrder.etat())));
 
         assertThat(repository.findByRef(ref)).isEqualTo(kitchenOrder);
     }
@@ -69,7 +69,7 @@ public class InProcessEventSourcedKitchenOrderRepositoryTests {
         kitchenOrder.startPrep();
 
         when(eventLog.eventsBy(new Topic("kitchen_orders")))
-                .thenReturn(Arrays.asList(new KitchenOrderAddedEvent(ref, kitchenOrder.state()),
+                .thenReturn(Arrays.asList(new KitchenOrderAddedEvent(ref, kitchenOrder.etat()),
                         new KitchenOrderPrepStartedEvent(ref)));
 
         assertThat(repository.findByRef(ref)).isEqualTo(kitchenOrder);
@@ -83,7 +83,7 @@ public class InProcessEventSourcedKitchenOrderRepositoryTests {
         kitchenOrder.startBake();
 
         when(eventLog.eventsBy(new Topic("kitchen_orders")))
-                .thenReturn(Arrays.asList(new KitchenOrderAddedEvent(ref, kitchenOrder.state()),
+                .thenReturn(Arrays.asList(new KitchenOrderAddedEvent(ref, kitchenOrder.etat()),
                         new KitchenOrderPrepStartedEvent(ref),
                         new KitchenOrderBakeStartedEvent(ref)));
 
@@ -99,7 +99,7 @@ public class InProcessEventSourcedKitchenOrderRepositoryTests {
         kitchenOrder.startAssembly();
 
         when(eventLog.eventsBy(new Topic("kitchen_orders")))
-                .thenReturn(Arrays.asList(new KitchenOrderAddedEvent(ref, kitchenOrder.state()),
+                .thenReturn(Arrays.asList(new KitchenOrderAddedEvent(ref, kitchenOrder.etat()),
                         new KitchenOrderPrepStartedEvent(ref),
                         new KitchenOrderBakeStartedEvent(ref),
                         new KitchenOrderAssemblyStartedEvent(ref)));
@@ -117,7 +117,7 @@ public class InProcessEventSourcedKitchenOrderRepositoryTests {
         kitchenOrder.finishAssembly();
 
         when(eventLog.eventsBy(new Topic("kitchen_orders")))
-                .thenReturn(Arrays.asList(new KitchenOrderAddedEvent(ref, kitchenOrder.state()),
+                .thenReturn(Arrays.asList(new KitchenOrderAddedEvent(ref, kitchenOrder.etat()),
                         new KitchenOrderPrepStartedEvent(ref),
                         new KitchenOrderBakeStartedEvent(ref),
                         new KitchenOrderAssemblyStartedEvent(ref),

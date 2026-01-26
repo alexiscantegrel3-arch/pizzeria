@@ -96,7 +96,7 @@ public class DefaultKitchenServiceIntegrationTests {
 				.count()).isEqualTo(1);
 
 		assertThat(pizzas.stream()
-				.filter(pizza -> pizza.getState() == Pizza.State.PREPPING)
+				.filter(pizza -> pizza.getEtat() == Pizza.Etat.EN_PREPARATION)
 				.count()).isEqualTo(2);
 	}
 
@@ -114,7 +114,7 @@ public class DefaultKitchenServiceIntegrationTests {
 		pizza.finishPrep();
 
 		pizza = pizzaRepository.findByRef(pizza.getRef());
-		assertThat(pizza.isBaking()).isTrue();
+		assertThat(pizza.estEnCuisson()).isTrue();
 	}
 
 	@Test
@@ -143,7 +143,7 @@ public class DefaultKitchenServiceIntegrationTests {
 		pizzasByKitchenOrderRef = kitchenService.findPizzasByKitchenOrderRef(kitchenOrderRef);
 		pizzasByKitchenOrderRef.stream()
 				.findFirst()
-				.ifPresent(Pizza::finishBake);
+				.ifPresent(Pizza::terminerCuisson);
 
 		// Ensure order has started assembly...
 		kitchenOrder = kitchenOrderRepository.findByRef(kitchenOrderRef);
@@ -170,7 +170,7 @@ public class DefaultKitchenServiceIntegrationTests {
 		kitchenService.finishPizzaPrep(ref);
 		pizza = kitchenService.findPizzaByRef(ref);
 
-		assertThat(pizza.isBaking()).isTrue();
+		assertThat(pizza.estEnCuisson()).isTrue();
 	}
 
 	@Test
@@ -187,7 +187,7 @@ public class DefaultKitchenServiceIntegrationTests {
 
 		pizza = kitchenService.findPizzaByRef(pizza.getRef());
 
-		assertThat(pizza.hasFinishedBaking()).isTrue();
+		assertThat(pizza.estCuite()).isTrue();
 	}
 
 	@Test

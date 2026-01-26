@@ -170,7 +170,7 @@ public final class OnlineOrder implements Aggregate {
     }
 
     @Override
-    public OrderState state() {
+    public OrderState etat() {
         return new OrderState(ref, state, type);
     }
 

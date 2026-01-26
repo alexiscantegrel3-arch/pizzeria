@@ -13,6 +13,6 @@ public interface Aggregate<E extends AggregateEvent> {
 
     Ref getRef();
 
-    AggregateState state();
+    AggregateState etat();
 
 }

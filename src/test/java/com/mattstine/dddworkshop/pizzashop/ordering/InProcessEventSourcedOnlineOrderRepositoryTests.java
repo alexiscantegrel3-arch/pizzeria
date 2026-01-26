@@ -47,7 +47,7 @@ public class InProcessEventSourcedOnlineOrderRepositoryTests {
     @Test
     public void should_publish_an_event_when_an_online_order_is_added() {
         repository.add(onlineOrder);
-        OnlineOrderAddedEvent event = new OnlineOrderAddedEvent(onlineOrder.getRef(), onlineOrder.state());
+        OnlineOrderAddedEvent event = new OnlineOrderAddedEvent(onlineOrder.getRef(), onlineOrder.etat());
         verify(eventLog).publish(eq(new Topic("ordering")), eq(event));
     }
 
@@ -56,7 +56,7 @@ public class InProcessEventSourcedOnlineOrderRepositoryTests {
         repository.add(onlineOrder);
 
         when(eventLog.eventsBy(new Topic("ordering")))
-                .thenReturn(Collections.singletonList(new OnlineOrderAddedEvent(ref, onlineOrder.state())));
+                .thenReturn(Collections.singletonList(new OnlineOrderAddedEvent(ref, onlineOrder.etat())));
 
         assertThat(repository.findByRef(ref)).isEqualTo(onlineOrder);
     }
@@ -67,7 +67,7 @@ public class InProcessEventSourcedOnlineOrderRepositoryTests {
         onlineOrder.addPizza(pizza);
 
         when(eventLog.eventsBy(new Topic("ordering")))
-                .thenReturn(Arrays.asList(new OnlineOrderAddedEvent(ref, onlineOrder.state()),
+                .thenReturn(Arrays.asList(new OnlineOrderAddedEvent(ref, onlineOrder.etat()),
                         new PizzaAddedEvent(ref, pizza)));
 
         assertThat(repository.findByRef(ref)).isEqualTo(onlineOrder);
@@ -80,7 +80,7 @@ public class InProcessEventSourcedOnlineOrderRepositoryTests {
         onlineOrder.submit();
 
         when(eventLog.eventsBy(new Topic("ordering")))
-                .thenReturn(Arrays.asList(new OnlineOrderAddedEvent(ref, onlineOrder.state()),
+                .thenReturn(Arrays.asList(new OnlineOrderAddedEvent(ref, onlineOrder.etat()),
                         new PizzaAddedEvent(ref, pizza),
                         new OnlineOrderSubmittedEvent(ref)));
 
@@ -97,7 +97,7 @@ public class InProcessEventSourcedOnlineOrderRepositoryTests {
         onlineOrder.assignPaymentRef(paymentRef);
 
         when(eventLog.eventsBy(new Topic("ordering")))
-                .thenReturn(Arrays.asList(new OnlineOrderAddedEvent(ref, onlineOrder.state()),
+                .thenReturn(Arrays.asList(new OnlineOrderAddedEvent(ref, onlineOrder.etat()),
                         new PizzaAddedEvent(ref, pizza),
                         new OnlineOrderSubmittedEvent(ref),
                         new PaymentRefAssignedEvent(ref, paymentRef)));
@@ -117,7 +117,7 @@ public class InProcessEventSourcedOnlineOrderRepositoryTests {
         onlineOrder.markPaid();
 
         when(eventLog.eventsBy(new Topic("ordering")))
-                .thenReturn(Arrays.asList(new OnlineOrderAddedEvent(ref, onlineOrder.state()),
+                .thenReturn(Arrays.asList(new OnlineOrderAddedEvent(ref, onlineOrder.etat()),
                         new PizzaAddedEvent(ref, pizza),
                         new OnlineOrderSubmittedEvent(ref),
                         new PaymentRefAssignedEvent(ref, paymentRef),

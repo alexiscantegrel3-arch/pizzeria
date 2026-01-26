@@ -46,7 +46,7 @@ public class InProcessEventSourcedPaymentRepositoryTests {
     @Test
     public void should_publish_an_event_when_a_payment_is_added() {
         repository.add(payment);
-        PaymentAddedEvent event = new PaymentAddedEvent(payment.getRef(), payment.state());
+        PaymentAddedEvent event = new PaymentAddedEvent(payment.getRef(), payment.etat());
         verify(eventLog).publish(eq(new Topic("payments")), eq(event));
     }
 
@@ -55,7 +55,7 @@ public class InProcessEventSourcedPaymentRepositoryTests {
         repository.add(payment);
 
         when(eventLog.eventsBy(new Topic("payments")))
-                .thenReturn(Collections.singletonList(new PaymentAddedEvent(ref, payment.state())));
+                .thenReturn(Collections.singletonList(new PaymentAddedEvent(ref, payment.etat())));
 
 
         assertThat(repository.findByRef(ref)).isEqualTo(payment);
@@ -67,7 +67,7 @@ public class InProcessEventSourcedPaymentRepositoryTests {
         payment.request();
 
         when(eventLog.eventsBy(new Topic("payments")))
-                .thenReturn(Arrays.asList(new PaymentAddedEvent(ref, payment.state()),
+                .thenReturn(Arrays.asList(new PaymentAddedEvent(ref, payment.etat()),
                         new PaymentRequestedEvent(ref)));
 
         assertThat(repository.findByRef(ref)).isEqualTo(payment);
@@ -80,7 +80,7 @@ public class InProcessEventSourcedPaymentRepositoryTests {
         payment.markSuccessful();
 
         when(eventLog.eventsBy(new Topic("payments")))
-                .thenReturn(Arrays.asList(new PaymentAddedEvent(ref, payment.state()),
+                .thenReturn(Arrays.asList(new PaymentAddedEvent(ref, payment.etat()),
                         new PaymentRequestedEvent(ref),
                         new PaymentSuccessfulEvent(ref)));
 
@@ -94,7 +94,7 @@ public class InProcessEventSourcedPaymentRepositoryTests {
         payment.markFailed();
 
         when(eventLog.eventsBy(new Topic("payments")))
-                .thenReturn(Arrays.asList(new PaymentAddedEvent(ref, payment.state()),
+                .thenReturn(Arrays.asList(new PaymentAddedEvent(ref, payment.etat()),
                         new PaymentRequestedEvent(ref),
                         new PaymentFailedEvent(ref)));
 

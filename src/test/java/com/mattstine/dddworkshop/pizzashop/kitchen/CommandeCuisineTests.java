@@ -150,7 +150,7 @@ public class CommandeCuisineTests {
     @Test
     @Tag("Lab4Tests")
     public void accumulator_function_should_return_an_added_kitchen_order() {
-        KitchenOrderAddedEvent orderAddedEvent = new KitchenOrderAddedEvent(ref, kitchenOrder.state());
+        KitchenOrderAddedEvent orderAddedEvent = new KitchenOrderAddedEvent(ref, kitchenOrder.etat());
         assertThat(kitchenOrder.accumulatorFunction().apply(kitchenOrder.identity(), orderAddedEvent)).isEqualTo(kitchenOrder);
     }
 
@@ -166,7 +166,7 @@ public class CommandeCuisineTests {
                 .build();
         expectedKitchenOrder.startPrep();
 
-        KitchenOrderAddedEvent orderAddedEvent = new KitchenOrderAddedEvent(ref, kitchenOrder.state());
+        KitchenOrderAddedEvent orderAddedEvent = new KitchenOrderAddedEvent(ref, kitchenOrder.etat());
         kitchenOrder.accumulatorFunction().apply(kitchenOrder.identity(), orderAddedEvent);
 
         KitchenOrderPrepStartedEvent orderPrepStartedEvent = new KitchenOrderPrepStartedEvent(ref);
@@ -186,7 +186,7 @@ public class CommandeCuisineTests {
         expectedKitchenOrder.startPrep();
         expectedKitchenOrder.startBake();
 
-        KitchenOrderAddedEvent orderAddedEvent = new KitchenOrderAddedEvent(ref, kitchenOrder.state());
+        KitchenOrderAddedEvent orderAddedEvent = new KitchenOrderAddedEvent(ref, kitchenOrder.etat());
         kitchenOrder.accumulatorFunction().apply(kitchenOrder.identity(), orderAddedEvent);
 
         KitchenOrderPrepStartedEvent orderPrepStartedEvent = new KitchenOrderPrepStartedEvent(ref);
@@ -210,7 +210,7 @@ public class CommandeCuisineTests {
         expectedKitchenOrder.startBake();
         expectedKitchenOrder.startAssembly();
 
-        KitchenOrderAddedEvent orderAddedEvent = new KitchenOrderAddedEvent(ref, kitchenOrder.state());
+        KitchenOrderAddedEvent orderAddedEvent = new KitchenOrderAddedEvent(ref, kitchenOrder.etat());
         kitchenOrder.accumulatorFunction().apply(kitchenOrder.identity(), orderAddedEvent);
 
         KitchenOrderPrepStartedEvent orderPrepStartedEvent = new KitchenOrderPrepStartedEvent(ref);
@@ -238,7 +238,7 @@ public class CommandeCuisineTests {
         expectedKitchenOrder.startAssembly();
         expectedKitchenOrder.finishAssembly();
 
-        KitchenOrderAddedEvent orderAddedEvent = new KitchenOrderAddedEvent(ref, kitchenOrder.state());
+        KitchenOrderAddedEvent orderAddedEvent = new KitchenOrderAddedEvent(ref, kitchenOrder.etat());
         kitchenOrder.accumulatorFunction().apply(kitchenOrder.identity(), orderAddedEvent);
 
         KitchenOrderPrepStartedEvent orderPrepStartedEvent = new KitchenOrderPrepStartedEvent(ref);

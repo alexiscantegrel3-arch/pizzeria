@@ -146,7 +146,7 @@ public class OnlineOrderTests {
 //accumulator_function_should_return_an_assembled_kitchen_order
     @Test
     public void accumulator_function_should_return_an_added_online_order() {
-        OnlineOrderAddedEvent orderAddedEvent = new OnlineOrderAddedEvent(ref, onlineOrder.state());
+        OnlineOrderAddedEvent orderAddedEvent = new OnlineOrderAddedEvent(ref, onlineOrder.etat());
         assertThat(onlineOrder.accumulatorFunction().apply(onlineOrder.identity(), orderAddedEvent)).isEqualTo(onlineOrder);
     }
 

@@ -47,7 +47,7 @@ public class DeliveryOrderTests {
 	@Test
 	@Tag("Lab7Tests")
 	public void accumulator_function_should_return_an_added_delivery_order() {
-		DeliveryOrderAddedEvent deliveryOrderAddedEvent = new DeliveryOrderAddedEvent(ref, deliveryOrder.state());
+		DeliveryOrderAddedEvent deliveryOrderAddedEvent = new DeliveryOrderAddedEvent(ref, deliveryOrder.etat());
 		assertThat(deliveryOrder.accumulatorFunction().apply(deliveryOrder.identity(), deliveryOrderAddedEvent)).isEqualTo(deliveryOrder);
 	}
 }

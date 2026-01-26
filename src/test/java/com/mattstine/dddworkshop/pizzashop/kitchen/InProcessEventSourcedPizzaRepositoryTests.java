@@ -45,8 +45,8 @@ public class InProcessEventSourcedPizzaRepositoryTests {
     @Tag("Lab3Tests")
     public void should_publish_an_event_when_a_pizza_is_added() {
         repository.add(pizza);
-        assertThat(pizza.state()).isNotNull();
-        PizzaAddedEvent event = new PizzaAddedEvent(ref, pizza.state());
+        assertThat(pizza.etat()).isNotNull();
+        PizzaAddedEvent event = new PizzaAddedEvent(ref, pizza.etat());
         verify(eventLog).publish(eq(new Topic("pizzas")), eq(event));
     }
 
@@ -56,7 +56,7 @@ public class InProcessEventSourcedPizzaRepositoryTests {
         repository.add(pizza);
 
         when(eventLog.eventsBy(new Topic("pizzas")))
-                .thenReturn(Collections.singletonList(new PizzaAddedEvent(ref, pizza.state())));
+                .thenReturn(Collections.singletonList(new PizzaAddedEvent(ref, pizza.etat())));
 
         assertThat(repository.findByRef(ref)).isEqualTo(pizza);
     }
@@ -68,7 +68,7 @@ public class InProcessEventSourcedPizzaRepositoryTests {
         pizza.startPrep();
 
         when(eventLog.eventsBy(new Topic("pizzas")))
-                .thenReturn(Arrays.asList(new PizzaAddedEvent(ref, pizza.state()),
+                .thenReturn(Arrays.asList(new PizzaAddedEvent(ref, pizza.etat()),
                         new PizzaPrepStartedEvent(ref)));
 
         assertThat(repository.findByRef(ref)).isEqualTo(pizza);
@@ -82,7 +82,7 @@ public class InProcessEventSourcedPizzaRepositoryTests {
         pizza.finishPrep();
 
         when(eventLog.eventsBy(new Topic("pizzas")))
-                .thenReturn(Arrays.asList(new PizzaAddedEvent(ref, pizza.state()),
+                .thenReturn(Arrays.asList(new PizzaAddedEvent(ref, pizza.etat()),
                         new PizzaPrepStartedEvent(ref),
                         new PizzaPrepFinishedEvent(ref)));
 
@@ -95,10 +95,10 @@ public class InProcessEventSourcedPizzaRepositoryTests {
         repository.add(pizza);
         pizza.startPrep();
         pizza.finishPrep();
-        pizza.startBake();
+        pizza.commencerCuisson();
 
         when(eventLog.eventsBy(new Topic("pizzas")))
-                .thenReturn(Arrays.asList(new PizzaAddedEvent(ref, pizza.state()),
+                .thenReturn(Arrays.asList(new PizzaAddedEvent(ref, pizza.etat()),
                         new PizzaPrepStartedEvent(ref),
                         new PizzaPrepFinishedEvent(ref),
                         new PizzaBakeStartedEvent(ref)));
@@ -112,11 +112,11 @@ public class InProcessEventSourcedPizzaRepositoryTests {
         repository.add(pizza);
         pizza.startPrep();
         pizza.finishPrep();
-        pizza.startBake();
-        pizza.finishBake();
+        pizza.commencerCuisson();
+        pizza.terminerCuisson();
 
         when(eventLog.eventsBy(new Topic("pizzas")))
-                .thenReturn(Arrays.asList(new PizzaAddedEvent(ref, pizza.state()),
+                .thenReturn(Arrays.asList(new PizzaAddedEvent(ref, pizza.etat()),
                         new PizzaPrepStartedEvent(ref),
                         new PizzaPrepFinishedEvent(ref),
                         new PizzaBakeStartedEvent(ref),

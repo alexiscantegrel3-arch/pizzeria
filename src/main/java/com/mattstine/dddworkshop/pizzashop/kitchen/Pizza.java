@@ -17,7 +17,7 @@ public final class Pizza implements Aggregate {
     Size size;
     EventLog $eventLog;
     @NonFinal
-    State state;
+    Etat etat;
 
     @Builder
     private Pizza(@NonNull PizzaRef ref,
@@ -29,7 +29,7 @@ public final class Pizza implements Aggregate {
         this.size = size;
         this.$eventLog = eventLog;
 
-        this.state = State.NEW;
+        this.etat = Etat.NOUVELLE;
     }
 
     /**
@@ -50,7 +50,7 @@ public final class Pizza implements Aggregate {
     void startPrep() {
     }
 
-    boolean isPrepping() {
+    boolean estEnPreparation() {
         return false;
     }
 
@@ -61,17 +61,17 @@ public final class Pizza implements Aggregate {
         return false;
     }
 
-    void startBake() {
+    void commencerCuisson() {
     }
 
-    boolean isBaking() {
+    boolean estEnCuisson() {
         return false;
     }
 
-    void finishBake() {
+    void terminerCuisson() {
     }
 
-    boolean hasFinishedBaking() {
+    boolean estCuite() {
         return false;
     }
 
@@ -91,7 +91,7 @@ public final class Pizza implements Aggregate {
     }
 
     @Override
-    public PizzaState state() {
+    public PizzaState etat() {
         return null;
     }
 
@@ -99,12 +99,12 @@ public final class Pizza implements Aggregate {
         IDENTITY, SMALL, MEDIUM, LARGE
     }
 
-    enum State {
-        NEW,
-        PREPPING,
-        PREPPED,
-        BAKING,
-        BAKED
+    enum Etat {
+        NOUVELLE,
+        EN_PREPARATION,
+        DRESSEE,
+        EN_CUISSON,
+        CUITE
     }
 
     private static class Accumulator implements BiFunction<Pizza, PizzaEvent, Pizza> {

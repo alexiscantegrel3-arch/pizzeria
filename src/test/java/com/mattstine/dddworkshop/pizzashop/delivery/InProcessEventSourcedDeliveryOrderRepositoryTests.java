@@ -50,7 +50,7 @@ public class InProcessEventSourcedDeliveryOrderRepositoryTests {
 	@Tag("Lab7Tests")
 	public void should_publish_an_event_when_a_delivery_order_is_added() {
 		repository.add(deliveryOrder);
-		DeliveryOrderAddedEvent event = new DeliveryOrderAddedEvent(ref, deliveryOrder.state());
+		DeliveryOrderAddedEvent event = new DeliveryOrderAddedEvent(ref, deliveryOrder.etat());
 		verify(eventLog).publish(eq(new Topic("delivery_orders")), eq(event));
 	}
 
@@ -60,7 +60,7 @@ public class InProcessEventSourcedDeliveryOrderRepositoryTests {
 		repository.add(deliveryOrder);
 
 		when(eventLog.eventsBy(new Topic("delivery_orders")))
-				.thenReturn(Collections.singletonList(new DeliveryOrderAddedEvent(ref, deliveryOrder.state())));
+				.thenReturn(Collections.singletonList(new DeliveryOrderAddedEvent(ref, deliveryOrder.etat())));
 
 		assertThat(repository.findByRef(ref)).isEqualTo(deliveryOrder);
 	}
