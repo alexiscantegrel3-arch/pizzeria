@@ -42,8 +42,8 @@ public class DefaultKitchenServiceIntegrationTests {
 				.ref(kitchenOrderRef)
 				.onlineOrderRef(new OnlineOrderRef())
 				.eventLog(eventLog)
-				.pizza(CommandeCuisine.Pizza.builder().size(CommandeCuisine.Pizza.Taille.MOYENNE).build())
-				.pizza(CommandeCuisine.Pizza.builder().size(CommandeCuisine.Pizza.Taille.GRANDE).build())
+				.pizza(CommandeCuisine.Pizza.builder().taille(CommandeCuisine.Pizza.Taille.MOYENNE).build())
+				.pizza(CommandeCuisine.Pizza.builder().taille(CommandeCuisine.Pizza.Taille.GRANDE).build())
 				.build();
 		kitchenOrderRepository.add(kitchenOrder);
 	}
@@ -215,7 +215,7 @@ public class DefaultKitchenServiceIntegrationTests {
 				.ref(kitchenOrderRef)
 				.onlineOrderRef(new OnlineOrderRef())
 				.eventLog(eventLog)
-				.pizza(CommandeCuisine.Pizza.builder().size(CommandeCuisine.Pizza.Taille.MOYENNE).build())
+				.pizza(CommandeCuisine.Pizza.builder().taille(CommandeCuisine.Pizza.Taille.MOYENNE).build())
 				.build();
 		kitchenOrderRepository.add(kitchenOrder);
 

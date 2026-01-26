@@ -31,8 +31,8 @@ public class CommandeCuisineTests {
                 .ref(ref)
                 .onlineOrderRef(onlineOrderRef)
                 .eventLog(eventLog)
-                .pizza(CommandeCuisine.Pizza.builder().size(CommandeCuisine.Pizza.Taille.PETITE).build())
-                .pizza(CommandeCuisine.Pizza.builder().size(CommandeCuisine.Pizza.Taille.MOYENNE).build())
+                .pizza(CommandeCuisine.Pizza.builder().taille(CommandeCuisine.Pizza.Taille.PETITE).build())
+                .pizza(CommandeCuisine.Pizza.builder().taille(CommandeCuisine.Pizza.Taille.MOYENNE).build())
                 .build();
     }
 
@@ -161,8 +161,8 @@ public class CommandeCuisineTests {
                 .ref(ref)
                 .onlineOrderRef(onlineOrderRef)
                 .eventLog(eventLog)
-                .pizza(CommandeCuisine.Pizza.builder().size(CommandeCuisine.Pizza.Taille.PETITE).build())
-                .pizza(CommandeCuisine.Pizza.builder().size(CommandeCuisine.Pizza.Taille.MOYENNE).build())
+                .pizza(CommandeCuisine.Pizza.builder().taille(CommandeCuisine.Pizza.Taille.PETITE).build())
+                .pizza(CommandeCuisine.Pizza.builder().taille(CommandeCuisine.Pizza.Taille.MOYENNE).build())
                 .build();
         expectedKitchenOrder.startPrep();
 
@@ -180,8 +180,8 @@ public class CommandeCuisineTests {
                 .ref(ref)
                 .onlineOrderRef(onlineOrderRef)
                 .eventLog(eventLog)
-                .pizza(CommandeCuisine.Pizza.builder().size(CommandeCuisine.Pizza.Taille.PETITE).build())
-                .pizza(CommandeCuisine.Pizza.builder().size(CommandeCuisine.Pizza.Taille.MOYENNE).build())
+                .pizza(CommandeCuisine.Pizza.builder().taille(CommandeCuisine.Pizza.Taille.PETITE).build())
+                .pizza(CommandeCuisine.Pizza.builder().taille(CommandeCuisine.Pizza.Taille.MOYENNE).build())
                 .build();
         expectedKitchenOrder.startPrep();
         expectedKitchenOrder.startBake();
@@ -203,8 +203,8 @@ public class CommandeCuisineTests {
                 .ref(ref)
                 .onlineOrderRef(onlineOrderRef)
                 .eventLog(eventLog)
-                .pizza(CommandeCuisine.Pizza.builder().size(CommandeCuisine.Pizza.Taille.PETITE).build())
-                .pizza(CommandeCuisine.Pizza.builder().size(CommandeCuisine.Pizza.Taille.MOYENNE).build())
+                .pizza(CommandeCuisine.Pizza.builder().taille(CommandeCuisine.Pizza.Taille.PETITE).build())
+                .pizza(CommandeCuisine.Pizza.builder().taille(CommandeCuisine.Pizza.Taille.MOYENNE).build())
                 .build();
         expectedKitchenOrder.startPrep();
         expectedKitchenOrder.startBake();
@@ -230,8 +230,8 @@ public class CommandeCuisineTests {
                 .ref(ref)
                 .onlineOrderRef(onlineOrderRef)
                 .eventLog(eventLog)
-                .pizza(CommandeCuisine.Pizza.builder().size(CommandeCuisine.Pizza.Taille.PETITE).build())
-                .pizza(CommandeCuisine.Pizza.builder().size(CommandeCuisine.Pizza.Taille.MOYENNE).build())
+                .pizza(CommandeCuisine.Pizza.builder().taille(CommandeCuisine.Pizza.Taille.PETITE).build())
+                .pizza(CommandeCuisine.Pizza.builder().taille(CommandeCuisine.Pizza.Taille.MOYENNE).build())
                 .build();
         expectedKitchenOrder.startPrep();
         expectedKitchenOrder.startBake();

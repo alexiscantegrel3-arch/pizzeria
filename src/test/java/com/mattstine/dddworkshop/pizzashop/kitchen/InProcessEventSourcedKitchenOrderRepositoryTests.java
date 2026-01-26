@@ -30,7 +30,7 @@ public class InProcessEventSourcedKitchenOrderRepositoryTests {
         kitchenOrder = CommandeCuisine.builder()
                 .ref(ref)
                 .onlineOrderRef(new OnlineOrderRef())
-                .pizza(CommandeCuisine.Pizza.builder().size(CommandeCuisine.Pizza.Taille.MOYENNE).build())
+                .pizza(CommandeCuisine.Pizza.builder().taille(CommandeCuisine.Pizza.Taille.MOYENNE).build())
                 .eventLog(eventLog)
                 .build();
     }

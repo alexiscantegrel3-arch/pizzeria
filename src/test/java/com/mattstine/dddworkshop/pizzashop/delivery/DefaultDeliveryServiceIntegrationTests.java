@@ -60,8 +60,8 @@ public class DefaultDeliveryServiceIntegrationTests {
 		CommandeCuisine commandeCuisine = CommandeCuisine.builder()
 				.ref(kitchenOrderRef)
 				.onlineOrderRef(onlineOrderRef)
-				.pizza(CommandeCuisine.Pizza.builder().size(CommandeCuisine.Pizza.Taille.MOYENNE).build())
-				.pizza(CommandeCuisine.Pizza.builder().size(CommandeCuisine.Pizza.Taille.GRANDE).build())
+				.pizza(CommandeCuisine.Pizza.builder().taille(CommandeCuisine.Pizza.Taille.MOYENNE).build())
+				.pizza(CommandeCuisine.Pizza.builder().taille(CommandeCuisine.Pizza.Taille.GRANDE).build())
 				.eventLog(eventLog)
 				.build();
 
