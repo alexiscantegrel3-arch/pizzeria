@@ -1,0 +1,13 @@
+= Contributors
+
+== Participant 1
+- Prénom : Cheikh
+- Nom : Ali Cheikh
+- Numéro étudiant : E21C692Z
+- Email : ali.cheikh@etu.univ-nantes.fr
+
+== Participant 2
+- Prénom : Alexis Cantegrel
+- Nom : Nteneau  Simo
+- Numéro étudiant : E213748K
+- Email : alexis.nteneau-simo@etu.univ-nantes.fr

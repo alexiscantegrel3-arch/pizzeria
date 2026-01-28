@@ -1,9 +1,12 @@
 package com.pizzeria.cuisine;
 
+
 import com.pizzeria.infrastructure.evenements.ports.JournalDesEvenements;
 import com.pizzeria.infrastructure.repository.ports.Agregat;
 import com.pizzeria.infrastructure.repository.ports.EtatAgregat;
+import com.pizzeria.infrastructure.evenements.ports.Theme;
 import com.pizzeria.commandes.ReferenceCommandeEnLigne;
+import com.pizzeria.paiements.PaymentSuccessfulEvent;
 import lombok.Builder;
 import lombok.NonNull;
 import lombok.Singular;
@@ -44,35 +47,53 @@ public final class CommandeCuisine implements Agregat {
     }
 
     public boolean estNouvelle() {
-        return false;
+        return this.getEtat() == Etat.NOUVELLE;
     }
 
     void commencerPreparation() {
+        if(!this.estNouvelle()){
+            throw new IllegalStateException("Une commande non crée ne peut pas commencer à être préparée");
+        }
+        this.etat = Etat.EN_PREPARATION;
+        assert journalDesEvenements != null;
+        journalDesEvenements.publier(new Theme("kitchen_orders"), new EvenementCommandeCuisinePreparationCommencee(ref));
     }
 
     boolean estEnPreparation() {
-        return false;
+        return this.getEtat() == Etat.EN_PREPARATION;
     }
 
     void commencerCuisson() {
+        if(!this.estEnPreparation()){
+            throw new IllegalStateException("Une commande ne peut pas commencer à être cuite si elle est pas encore en prépration");
+        }
+        this.etat = Etat.EN_CUISSON;
     }
 
     boolean estEnCuisson() {
-        return false;
+        return this.getEtat() == Etat.EN_CUISSON;
     }
 
     void commencerAssemblage() {
+        if(!this.estEnCuisson()){
+            throw new IllegalStateException("Une commande ne peut pas commencer à être assemblée si elle est pas encore en cuisson");
+        }
+        this.etat = Etat.EN_ASSEMBLAGE;
     }
 
     boolean hasStartedAssembly() {
-        return false;
+        return this.getEtat() == Etat.EN_ASSEMBLAGE;
     }
 
     void terminerAssemblage() {
+        if(!this.hasStartedAssembly()){
+            throw new IllegalStateException("Une commande ne peut pas commencer avoir ete fini d'etre assemblée si elle est encore en cours d'assemblage");
+        }
+        this.etat = Etat.ASSEMBLEE;
     }
 
     boolean aTermineAssemblage() {
-        return false;
+        return this.getEtat() == Etat.ASSEMBLEE;
     }
 
     @Override

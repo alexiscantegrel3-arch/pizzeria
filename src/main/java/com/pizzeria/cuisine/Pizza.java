@@ -44,35 +44,52 @@ public final class Pizza implements Agregat {
     }
 
     public boolean estNouvelle() {
-        return false;
+        return this.getEtat() == Etat.NOUVELLE;
     }
 
     void commencerPreparation() {
+        if(!this.estNouvelle()){
+            throw new IllegalStateException("Une pizza qui n'existe pas ne peut pas être en prépration");
+        }
+
+        this.etat = Etat.EN_PREPARATION;
     }
 
     boolean estEnPreparation() {
-        return false;
+        return this.getEtat() == Etat.EN_PREPARATION;
     }
 
     void terminerPreparation() {
+        if(!this.estEnPreparation()){
+            throw new IllegalStateException("Une pizza qui n'est pas en préparation ne peut pas être terminée");
+        }
+        this.etat = Etat.DRESSEE;
     }
 
     boolean aFiniPreparation() {
-        return false;
+        return this.getEtat() == Etat.DRESSEE ;
     }
 
     void commencerCuisson() {
+        if(!this.aFiniPreparation()){
+            throw new IllegalStateException("Une pizza qui n'a pas fini d'être préparée ne peut pas être cuite");
+        }
+        this.etat = Etat.EN_CUISSON;
     }
 
     boolean estEnCuisson() {
-        return false;
+        return this.getEtat() == Etat.EN_CUISSON;
     }
 
     void terminerCuisson() {
+        if(!this.estEnCuisson()){
+            throw new IllegalStateException("Une pizza qui n'est pas en cuisson ne peut pas terminer sa cuisson");
+        }
+        this.etat = Etat.CUITE;
     }
 
     boolean estCuite() {
-        return false;
+        return this.getEtat() == Etat.CUITE;
     }
 
     @Override
