@@ -22,7 +22,7 @@ import java.util.function.BiFunction;
  */
 @SuppressWarnings("DefaultAnnotationParam")
 @Value
-@EqualsAndHashCode(callSuper = false)
+@EqualsAndHashCode(callSuper = false, of = {"type", "pizzas", "etat", "paymentRef"})
 public final class CommandeEnLigne implements Aggregat {
     Type type;
     JournalDesEvenements journalDesEvenements;

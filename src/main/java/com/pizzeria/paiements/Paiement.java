@@ -19,7 +19,7 @@ import java.util.function.BiFunction;
  */
 @SuppressWarnings("DefaultAnnotationParam")
 @Value
-@EqualsAndHashCode(callSuper = false)
+@EqualsAndHashCode(callSuper = false, of = {"montant", "etat", "ref"})
 public final class Paiement implements Aggregat {
     Montant montant;
     ProcesseurDePaiement processeurDePaiement;

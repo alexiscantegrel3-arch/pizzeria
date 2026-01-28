@@ -85,28 +85,21 @@
         <dependency>
             <groupId>org.junit.platform</groupId>
             <artifactId>junit-platform-suite-api</artifactId>
-            <version>1.11.4</version>
-            <scope>test</scope>
         </dependency>
 
         <dependency>
             <groupId>org.junit.platform</groupId>
             <artifactId>junit-platform-suite</artifactId>
-            <scope>test</scope>
         </dependency>
 
         <dependency>
             <groupId>org.junit.jupiter</groupId>
             <artifactId>junit-jupiter-api</artifactId>
-            <version>5.11.4</version>
-            <scope>test</scope>
         </dependency>
 
         <dependency>
             <groupId>org.junit.jupiter</groupId>
             <artifactId>junit-jupiter-engine</artifactId>
-            <version>5.11.4</version>
-            <scope>test</scope>
         </dependency>
 
         <dependency>
@@ -147,7 +140,7 @@
                     <plugin>
                         <artifactId>maven-surefire-plugin</artifactId>
                         <configuration>
-                            <test>suites.com.pizzeria.SetupSuite</test>
+                            <test>com.pizzeria.suites.SetupSuite</test>
                         </configuration>
                     </plugin>
                 </plugins>
@@ -161,7 +154,7 @@
                     <plugin>
                         <artifactId>maven-surefire-plugin</artifactId>
                         <configuration>
-                            <test>suites.com.pizzeria.Lab1Suite</test>
+                            <test>com.pizzeria.suites.Lab1Suite</test>
                         </configuration>
                     </plugin>
                 </plugins>
@@ -175,7 +168,7 @@
                     <plugin>
                         <artifactId>maven-surefire-plugin</artifactId>
                         <configuration>
-                            <test>suites.com.pizzeria.Lab2Suite</test>
+                            <test>com.pizzeria.suites.Lab2Suite</test>
                         </configuration>
                     </plugin>
                 </plugins>
@@ -189,7 +182,7 @@
                     <plugin>
                         <artifactId>maven-surefire-plugin</artifactId>
                         <configuration>
-                            <test>suites.com.pizzeria.Lab3Suite</test>
+                            <test>com.pizzeria.suites.Lab3Suite</test>
                         </configuration>
                     </plugin>
                 </plugins>
@@ -204,7 +197,7 @@
                         <artifactId>maven-surefire-plugin</artifactId>
                         <configuration>
                             <includes>
-                                <test>suites.com.pizzeria.Lab4Suite</test>
+                                <test>com.pizzeria.suites.Lab4Suite</test>
                             </includes>
                         </configuration>
                     </plugin>
@@ -220,7 +213,7 @@
                         <artifactId>maven-surefire-plugin</artifactId>
                         <configuration>
                             <includes>
-                                <test>suites.com.pizzeria.Lab5Suite</test>
+                                <test>com.pizzeria.suites.Lab5Suite</test>
                             </includes>
                         </configuration>
                     </plugin>
@@ -236,7 +229,7 @@
                         <artifactId>maven-surefire-plugin</artifactId>
                         <configuration>
                             <includes>
-                                <test>suites.com.pizzeria.Lab6Suite</test>
+                                <test>com.pizzeria.suites.Lab6Suite</test>
                             </includes>
                         </configuration>
                     </plugin>
@@ -252,7 +245,7 @@
                         <artifactId>maven-surefire-plugin</artifactId>
                         <configuration>
                             <includes>
-                                <test>suites.com.pizzeria.Lab7Suite</test>
+                                <test>com.pizzeria.suites.Lab7Suite</test>
                             </includes>
                         </configuration>
                     </plugin>
