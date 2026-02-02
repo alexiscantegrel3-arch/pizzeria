@@ -25,7 +25,7 @@ public class DefaultOrderingServiceIntegrationTests {
     public void setUp() {
         eventLog = JounalDesEvenementsEnCours.instance();
         repository = new InProcessEventSourcedOnlineOrderRepository(eventLog,
-                new Theme("ordering"));
+                new Theme("commandes"));
         new DefaultOrderingService(eventLog, repository, mock(ServicePaiement.class));
     }
 
@@ -49,7 +49,7 @@ public class DefaultOrderingServiceIntegrationTests {
         ReferencePaiement paymentRef = new ReferencePaiement();
         commandeEnLigne.assignPaymentRef(paymentRef);
 
-        eventLog.publier(new Theme("payments"), new PaymentSuccessfulEvent(paymentRef));
+        eventLog.publier(new Theme("paiements"), new PaymentSuccessfulEvent(paymentRef));
 
         commandeEnLigne = repository.findByRef(onlineOrderRef);
         assertThat(commandeEnLigne.isPaid()).isTrue();

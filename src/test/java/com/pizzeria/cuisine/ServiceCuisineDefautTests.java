@@ -31,7 +31,7 @@ public class ServiceCuisineDefautTests {
 	@Test
 	@Tag("Lab6Tests")
 	public void should_subscribe_to_the_ordering_topic() {
-		verify(journalDesEvenements).souscrire(eq(new Theme("ordering")), isA(GestionnaireEvenements.class));
+		verify(journalDesEvenements).souscrire(eq(new Theme("commandes")), isA(GestionnaireEvenements.class));
 	}
 
 	@Test
@@ -53,7 +53,7 @@ public class ServiceCuisineDefautTests {
 	@Test
 	@Tag("Lab6Tests")
 	public void should_subscribe_to_the_kitchen_orders_topic() {
-		verify(journalDesEvenements).souscrire(eq(new Theme("kitchen_orders")), isA(GestionnaireEvenements.class));
+		verify(journalDesEvenements).souscrire(eq(new Theme("commandes-cuisine")), isA(GestionnaireEvenements.class));
 	}
 
 	@Test

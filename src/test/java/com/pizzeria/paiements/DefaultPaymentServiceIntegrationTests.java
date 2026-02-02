@@ -24,7 +24,7 @@ public class DefaultPaymentServiceIntegrationTests {
     public void setUp() {
         journal = JounalDesEvenementsEnCours.instance();
         depot = new InProcessEventSourcedPaymentRepository(journal,
-                new Theme("payments"));
+                new Theme("paiements"));
         processor = mock(ProcesseurDePaiement.class);
         new DefaultPaymentService(processor,
                 depot,

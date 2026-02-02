@@ -34,7 +34,7 @@ public class DefaultOrderingServiceTests {
 
     @Test
     public void should_subscribe_to_payments_topic() {
-        verify(journalDesEvenements).souscrire(eq(new Theme("payments")), isA(GestionnaireEvenements.class));
+        verify(journalDesEvenements).souscrire(eq(new Theme("paiements")), isA(GestionnaireEvenements.class));
     }
 
     @Test

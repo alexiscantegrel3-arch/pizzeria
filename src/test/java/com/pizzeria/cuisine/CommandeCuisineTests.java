@@ -111,7 +111,7 @@ public class CommandeCuisineTests {
     @Tag("Lab2Tests")
     public void should_publish_an_event_when_it_receives_the_start_prep_command() {
         commandeCuisine.commencerPreparation();
-        verify(journalDesEvenements).publier(eq(new Theme("kitchen_orders")), isA(EvenementCommandeCuisinePreparationCommencee.class));
+        verify(journalDesEvenements).publier(eq(new Theme("commandes-cuisine")), isA(EvenementCommandeCuisinePreparationCommencee.class));
     }
 
     @Test
@@ -119,8 +119,8 @@ public class CommandeCuisineTests {
     public void should_publish_an_event_when_it_receives_the_start_bake_command() {
         commandeCuisine.commencerPreparation();
         commandeCuisine.commencerCuisson();
-        verify(journalDesEvenements).publier(eq(new Theme("kitchen_orders")), isA(EvenementCommandeCuisinePreparationCommencee.class));
-        verify(journalDesEvenements).publier(eq(new Theme("kitchen_orders")), isA(EvenementCommandeCuisineCuissonCommencee.class));
+        verify(journalDesEvenements).publier(eq(new Theme("commandes-cuisine")), isA(EvenementCommandeCuisinePreparationCommencee.class));
+        verify(journalDesEvenements).publier(eq(new Theme("commandes-cuisine")), isA(EvenementCommandeCuisineCuissonCommencee.class));
     }
 
     @Test
@@ -129,9 +129,9 @@ public class CommandeCuisineTests {
         commandeCuisine.commencerPreparation();
         commandeCuisine.commencerCuisson();
         commandeCuisine.commencerAssemblage();
-        verify(journalDesEvenements).publier(eq(new Theme("kitchen_orders")), isA(EvenementCommandeCuisinePreparationCommencee.class));
-        verify(journalDesEvenements).publier(eq(new Theme("kitchen_orders")), isA(EvenementCommandeCuisineCuissonCommencee.class));
-        verify(journalDesEvenements).publier(eq(new Theme("kitchen_orders")), isA(EvenementCommandeCuisineAssemblageCommence.class));
+        verify(journalDesEvenements).publier(eq(new Theme("commandes-cuisine")), isA(EvenementCommandeCuisinePreparationCommencee.class));
+        verify(journalDesEvenements).publier(eq(new Theme("commandes-cuisine")), isA(EvenementCommandeCuisineCuissonCommencee.class));
+        verify(journalDesEvenements).publier(eq(new Theme("commandes-cuisine")), isA(EvenementCommandeCuisineAssemblageCommence.class));
     }
 
     @Test
@@ -141,10 +141,10 @@ public class CommandeCuisineTests {
         commandeCuisine.commencerCuisson();
         commandeCuisine.commencerAssemblage();
         commandeCuisine.terminerAssemblage();
-        verify(journalDesEvenements).publier(eq(new Theme("kitchen_orders")), isA(EvenementCommandeCuisinePreparationCommencee.class));
-        verify(journalDesEvenements).publier(eq(new Theme("kitchen_orders")), isA(EvenementCommandeCuisineCuissonCommencee.class));
-        verify(journalDesEvenements).publier(eq(new Theme("kitchen_orders")), isA(EvenementCommandeCuisineAssemblageCommence.class));
-        verify(journalDesEvenements).publier(eq(new Theme("kitchen_orders")), isA(EvenementCommandeCuisineAssemblageFini.class));
+        verify(journalDesEvenements).publier(eq(new Theme("commandes-cuisine")), isA(EvenementCommandeCuisinePreparationCommencee.class));
+        verify(journalDesEvenements).publier(eq(new Theme("commandes-cuisine")), isA(EvenementCommandeCuisineCuissonCommencee.class));
+        verify(journalDesEvenements).publier(eq(new Theme("commandes-cuisine")), isA(EvenementCommandeCuisineAssemblageCommence.class));
+        verify(journalDesEvenements).publier(eq(new Theme("commandes-cuisine")), isA(EvenementCommandeCuisineAssemblageFini.class));
     }
 
     @Test

@@ -21,7 +21,7 @@ public class DepotEvenementsCommandeCuisineEnCoursDeTraitementIntegrationTests {
     public void setUp() {
         eventLog = JounalDesEvenementsEnCours.instance();
         repository = new DepotEvenementsCommandeCuisineEnCoursDeTraitement(eventLog,
-                new Theme("kitchen_orders"));
+                new Theme("commandes-cuisine"));
         ReferenceCommandeCuisine ref = repository.nextIdentity();
         onlineOrderRef = new ReferenceCommandeEnLigne();
         kitchenOrder = CommandeCuisine.builder()

@@ -38,7 +38,7 @@ public class DefaultDeliveryServiceTests {
 	@Test
 	@Tag("Lab7Tests")
 	public void should_subscribe_to_the_kitchen_orders_topic() {
-		verify(journalDesEvenements).souscrire(eq(new Theme("kitchen_orders")), isA(GestionnaireEvenements.class));
+		verify(journalDesEvenements).souscrire(eq(new Theme("commandes-cuisine")), isA(GestionnaireEvenements.class));
 	}
 
 	@Test

@@ -32,7 +32,7 @@ public class DefaultDeliveryServiceIntegrationTests {
 	public void setUp() {
 		eventLog = JounalDesEvenementsEnCours.instance();
 		DepotCommandeLivraison depotCommandeLivraison = new InProcessEventSourcedDeliveryOrderRepository(eventLog,
-				new Theme("delivery_orders"));
+				new Theme("commandes-livraison"));
 		serviceCommandes = mock(ServiceCommandes.class);
 		serviceCuisine = mock(ServiceCuisine.class);
 		serviceLivraison = new ServiceLivraison(eventLog, depotCommandeLivraison, serviceCommandes, serviceCuisine);
@@ -68,7 +68,7 @@ public class DefaultDeliveryServiceIntegrationTests {
 		when(serviceCommandes.findByRef(onlineOrderRef)).thenReturn(commandeEnLigne);
 		when(serviceCuisine.findKitchenOrderByRef(kitchenOrderRef)).thenReturn(commandeCuisine);
 
-		eventLog.publier(new Theme("kitchen_orders"), evenementCommandeCuisineAssemblageFini);
+		eventLog.publier(new Theme("commandes-cuisine"), evenementCommandeCuisineAssemblageFini);
 
 		CommandeLivraison commandeLivraison = serviceLivraison.findDeliveryOrderByKitchenOrderRef(kitchenOrderRef);
 		assertThat(commandeLivraison).isNotNull();

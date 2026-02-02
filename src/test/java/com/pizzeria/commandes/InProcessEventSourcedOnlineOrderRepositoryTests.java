@@ -29,7 +29,7 @@ public class InProcessEventSourcedOnlineOrderRepositoryTests {
     public void setUp() {
         journalDesEvenements = mock(JournalDesEvenements.class);
         repository = new InProcessEventSourcedOnlineOrderRepository(journalDesEvenements,
-                new Theme("ordering"));
+                new Theme("commandes"));
         ref = repository.nextIdentity();
         commandeEnLigne = CommandeEnLigne.builder()
                 .ref(ref)
@@ -48,14 +48,14 @@ public class InProcessEventSourcedOnlineOrderRepositoryTests {
     public void should_publish_an_event_when_an_online_order_is_added() {
         repository.add(commandeEnLigne);
         EvenementCommandeEnLigneAjoutee event = new EvenementCommandeEnLigneAjoutee(commandeEnLigne.getRef(), commandeEnLigne.etat());
-        verify(journalDesEvenements).publier(eq(new Theme("ordering")), eq(event));
+        verify(journalDesEvenements).publier(eq(new Theme("commandes")), eq(event));
     }
 
     @Test
     public void should_hydrate_an_online_order_when_found_by_its_reference() {
         repository.add(commandeEnLigne);
 
-        when(journalDesEvenements.eventsBy(new Theme("ordering")))
+        when(journalDesEvenements.eventsBy(new Theme("commandes")))
                 .thenReturn(Collections.singletonList(new EvenementCommandeEnLigneAjoutee(ref, commandeEnLigne.etat())));
 
         assertThat(repository.findByRef(ref)).isEqualTo(commandeEnLigne);
@@ -66,7 +66,7 @@ public class InProcessEventSourcedOnlineOrderRepositoryTests {
         repository.add(commandeEnLigne);
         commandeEnLigne.addPizza(pizza);
 
-        when(journalDesEvenements.eventsBy(new Theme("ordering")))
+        when(journalDesEvenements.eventsBy(new Theme("commandes")))
                 .thenReturn(Arrays.asList(new EvenementCommandeEnLigneAjoutee(ref, commandeEnLigne.etat()),
                         new EvenementPizzaAjoutee(ref, pizza)));
 
@@ -79,7 +79,7 @@ public class InProcessEventSourcedOnlineOrderRepositoryTests {
         commandeEnLigne.addPizza(pizza);
         commandeEnLigne.submit();
 
-        when(journalDesEvenements.eventsBy(new Theme("ordering")))
+        when(journalDesEvenements.eventsBy(new Theme("commandes")))
                 .thenReturn(Arrays.asList(new EvenementCommandeEnLigneAjoutee(ref, commandeEnLigne.etat()),
                         new EvenementPizzaAjoutee(ref, pizza),
                         new EvenementCommandeEnLigneSoumise(ref)));
@@ -96,7 +96,7 @@ public class InProcessEventSourcedOnlineOrderRepositoryTests {
         ReferencePaiement paymentRef = new ReferencePaiement();
         commandeEnLigne.assignPaymentRef(paymentRef);
 
-        when(journalDesEvenements.eventsBy(new Theme("ordering")))
+        when(journalDesEvenements.eventsBy(new Theme("commandes")))
                 .thenReturn(Arrays.asList(new EvenementCommandeEnLigneAjoutee(ref, commandeEnLigne.etat()),
                         new EvenementPizzaAjoutee(ref, pizza),
                         new EvenementCommandeEnLigneSoumise(ref),
@@ -116,7 +116,7 @@ public class InProcessEventSourcedOnlineOrderRepositoryTests {
 
         commandeEnLigne.markPaid();
 
-        when(journalDesEvenements.eventsBy(new Theme("ordering")))
+        when(journalDesEvenements.eventsBy(new Theme("commandes")))
                 .thenReturn(Arrays.asList(new EvenementCommandeEnLigneAjoutee(ref, commandeEnLigne.etat()),
                         new EvenementPizzaAjoutee(ref, pizza),
                         new EvenementCommandeEnLigneSoumise(ref),
@@ -128,7 +128,7 @@ public class InProcessEventSourcedOnlineOrderRepositoryTests {
 
     @Test
     public void should_subscribe_to_the_ordering_topic() {
-        verify(journalDesEvenements).souscrire(eq(new Theme("ordering")), isA(GestionnaireEvenements.class));
+        verify(journalDesEvenements).souscrire(eq(new Theme("commandes")), isA(GestionnaireEvenements.class));
     }
 
 }

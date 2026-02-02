@@ -29,7 +29,7 @@ public class InProcessEventSourcedDeliveryOrderRepositoryTests {
 	public void setUp() {
 		journalDesEvenements = mock(JournalDesEvenements.class);
 		repository = new InProcessEventSourcedDeliveryOrderRepository(journalDesEvenements,
-				new Theme("delivery_orders"));
+				new Theme("commandes-livraison"));
 		ref = repository.nextIdentity();
 		commandeLivraison = CommandeLivraison.builder()
 				.ref(ref)
@@ -51,7 +51,7 @@ public class InProcessEventSourcedDeliveryOrderRepositoryTests {
 	public void should_publish_an_event_when_a_delivery_order_is_added() {
 		repository.add(commandeLivraison);
 		EvenementCommandeLivraisonAjoutee event = new EvenementCommandeLivraisonAjoutee(ref, commandeLivraison.etat());
-		verify(journalDesEvenements).publier(eq(new Theme("delivery_orders")), eq(event));
+		verify(journalDesEvenements).publier(eq(new Theme("commandes-livraison")), eq(event));
 	}
 
 	@Test
@@ -59,7 +59,7 @@ public class InProcessEventSourcedDeliveryOrderRepositoryTests {
 	public void should_hydrate_a_delivery_order_when_it_is_found_by_its_reference() {
 		repository.add(commandeLivraison);
 
-		when(journalDesEvenements.eventsBy(new Theme("delivery_orders")))
+		when(journalDesEvenements.eventsBy(new Theme("commandes-livraison")))
 				.thenReturn(Collections.singletonList(new EvenementCommandeLivraisonAjoutee(ref, commandeLivraison.etat())));
 
 		assertThat(repository.findByRef(ref)).isEqualTo(commandeLivraison);

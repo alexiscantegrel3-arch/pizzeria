@@ -53,7 +53,7 @@ public class PaiementTests {
     @Test
     public void should_publish_an_event_when_it_requests_a_payment_from_the_payment_processor() {
         paiement.request();
-        verify(journalDesEvenements).publier(eq(new Theme("payments")), isA(PaymentRequestedEvent.class));
+        verify(journalDesEvenements).publier(eq(new Theme("paiements")), isA(PaymentRequestedEvent.class));
     }
 
     @Test
@@ -66,9 +66,9 @@ public class PaiementTests {
     @Test
     public void should_publish_an_event_when_a_payment_request_succeeds() {
         paiement.request();
-        verify(journalDesEvenements).publier(eq(new Theme("payments")), isA(PaymentRequestedEvent.class));
+        verify(journalDesEvenements).publier(eq(new Theme("paiements")), isA(PaymentRequestedEvent.class));
         paiement.markSuccessful();
-        verify(journalDesEvenements).publier(eq(new Theme("payments")), isA(PaymentSuccessfulEvent.class));
+        verify(journalDesEvenements).publier(eq(new Theme("paiements")), isA(PaymentSuccessfulEvent.class));
     }
 
     @Test
@@ -81,9 +81,9 @@ public class PaiementTests {
     @Test
     public void should_publish_an_event_when_a_payment_request_fails() {
         paiement.request();
-        verify(journalDesEvenements).publier(eq(new Theme("payments")), isA(PaymentRequestedEvent.class));
+        verify(journalDesEvenements).publier(eq(new Theme("paiements")), isA(PaymentRequestedEvent.class));
         paiement.markFailed();
-        verify(journalDesEvenements).publier(eq(new Theme("payments")), isA(PaymentFailedEvent.class));
+        verify(journalDesEvenements).publier(eq(new Theme("paiements")), isA(PaymentFailedEvent.class));
     }
 
     @Test

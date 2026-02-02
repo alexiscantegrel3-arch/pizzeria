@@ -32,7 +32,7 @@ public class ServiceCuisineDefautIntegrationTests {
 	public void setUp() {
 		eventLog = JounalDesEvenementsEnCours.instance();
 		depotCommandeCuisine = new DepotEvenementsCommandeCuisineEnCoursDeTraitement(eventLog,
-				new Theme("kitchen_orders"));
+				new Theme("commandes-cuisine"));
 		depotPizza = new DepotEvenementPizzaEnCoursDeTraitement(eventLog,
 				new Theme("pizzas"));
 		serviceCommandes = mock(ServiceCommandes.class);
@@ -72,7 +72,7 @@ public class ServiceCuisineDefautIntegrationTests {
 
 		when(serviceCommandes.findByRef(eq(ref))).thenReturn(commandeEnLigne);
 
-		eventLog.publier(new Theme("ordering"), orderPaidEvent);
+		eventLog.publier(new Theme("commandes"), orderPaidEvent);
 
 		CommandeCuisine commandeCuisine = serviceCuisine.findKitchenOrderByOnlineOrderRef(ref);
 		assertThat(commandeCuisine).isNotNull();

@@ -25,7 +25,7 @@ public class DepotEvenementsCommandeCuisineEnCoursDeTraitementTests {
     public void setUp() {
         journalDesEvenements = mock(JournalDesEvenements.class);
         repository = new DepotEvenementsCommandeCuisineEnCoursDeTraitement(journalDesEvenements,
-                new Theme("kitchen_orders"));
+                new Theme("commandes-cuisine"));
         ref = repository.nextIdentity();
         kitchenOrder = CommandeCuisine.builder()
                 .ref(ref)
@@ -47,7 +47,7 @@ public class DepotEvenementsCommandeCuisineEnCoursDeTraitementTests {
         repository.add(kitchenOrder);
         assertThat(kitchenOrder.etat()).isNotNull();
         EvenementCommandeCuisineAjoutee event = new EvenementCommandeCuisineAjoutee(ref, kitchenOrder.etat());
-        verify(journalDesEvenements).publier(eq(new Theme("kitchen_orders")), eq(event));
+        verify(journalDesEvenements).publier(eq(new Theme("commandes-cuisine")), eq(event));
     }
 
 
@@ -56,7 +56,7 @@ public class DepotEvenementsCommandeCuisineEnCoursDeTraitementTests {
     public void should_hydrate_a_kitchen_order_when_found_by_its_reference() {
         repository.add(kitchenOrder);
 
-        when(journalDesEvenements.eventsBy(new Theme("kitchen_orders")))
+        when(journalDesEvenements.eventsBy(new Theme("commandes-cuisine")))
                 .thenReturn(Collections.singletonList(new EvenementCommandeCuisineAjoutee(ref, kitchenOrder.etat())));
 
         assertThat(repository.findByRef(ref)).isEqualTo(kitchenOrder);
@@ -68,7 +68,7 @@ public class DepotEvenementsCommandeCuisineEnCoursDeTraitementTests {
         repository.add(kitchenOrder);
         kitchenOrder.commencerPreparation();
 
-        when(journalDesEvenements.eventsBy(new Theme("kitchen_orders")))
+        when(journalDesEvenements.eventsBy(new Theme("commandes-cuisine")))
                 .thenReturn(Arrays.asList(new EvenementCommandeCuisineAjoutee(ref, kitchenOrder.etat()),
                         new EvenementCommandeCuisinePreparationCommencee(ref)));
 
@@ -82,7 +82,7 @@ public class DepotEvenementsCommandeCuisineEnCoursDeTraitementTests {
         kitchenOrder.commencerPreparation();
         kitchenOrder.commencerCuisson();
 
-        when(journalDesEvenements.eventsBy(new Theme("kitchen_orders")))
+        when(journalDesEvenements.eventsBy(new Theme("commandes-cuisine")))
                 .thenReturn(Arrays.asList(new EvenementCommandeCuisineAjoutee(ref, kitchenOrder.etat()),
                         new EvenementCommandeCuisinePreparationCommencee(ref),
                         new EvenementCommandeCuisineCuissonCommencee(ref)));
@@ -98,7 +98,7 @@ public class DepotEvenementsCommandeCuisineEnCoursDeTraitementTests {
         kitchenOrder.commencerCuisson();
         kitchenOrder.commencerAssemblage();
 
-        when(journalDesEvenements.eventsBy(new Theme("kitchen_orders")))
+        when(journalDesEvenements.eventsBy(new Theme("commandes-cuisine")))
                 .thenReturn(Arrays.asList(new EvenementCommandeCuisineAjoutee(ref, kitchenOrder.etat()),
                         new EvenementCommandeCuisinePreparationCommencee(ref),
                         new EvenementCommandeCuisineCuissonCommencee(ref),
@@ -116,7 +116,7 @@ public class DepotEvenementsCommandeCuisineEnCoursDeTraitementTests {
         kitchenOrder.commencerAssemblage();
         kitchenOrder.terminerAssemblage();
 
-        when(journalDesEvenements.eventsBy(new Theme("kitchen_orders")))
+        when(journalDesEvenements.eventsBy(new Theme("commandes-cuisine")))
                 .thenReturn(Arrays.asList(new EvenementCommandeCuisineAjoutee(ref, kitchenOrder.etat()),
                         new EvenementCommandeCuisinePreparationCommencee(ref),
                         new EvenementCommandeCuisineCuissonCommencee(ref),

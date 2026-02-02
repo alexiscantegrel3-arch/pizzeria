@@ -91,7 +91,7 @@ public final class CommandeEnLigne implements Agregat {
          * private no-args constructor is used
          */
         assert journalDesEvenements != null;
-        journalDesEvenements.publier(new Theme("ordering"), new EvenementPizzaAjoutee(ref, pizza));
+        journalDesEvenements.publier(new Theme("commandes"), new EvenementPizzaAjoutee(ref, pizza));
     }
 
     void submit() {
@@ -115,7 +115,7 @@ public final class CommandeEnLigne implements Agregat {
          * private no-args constructor is used
          */
         assert journalDesEvenements != null;
-        journalDesEvenements.publier(new Theme("ordering"), new EvenementCommandeEnLigneSoumise(ref));
+        journalDesEvenements.publier(new Theme("commandes"), new EvenementCommandeEnLigneSoumise(ref));
     }
 
     void assignPaymentRef(ReferencePaiement paymentRef) {
@@ -126,7 +126,7 @@ public final class CommandeEnLigne implements Agregat {
          * private no-args constructor is used
          */
         assert journalDesEvenements != null;
-        journalDesEvenements.publier(new Theme("ordering"), new EvenementReferencePaiementAffectee(ref, paymentRef));
+        journalDesEvenements.publier(new Theme("commandes"), new EvenementReferencePaiementAffectee(ref, paymentRef));
     }
 
     Montant calculatePrice() {
@@ -152,7 +152,7 @@ public final class CommandeEnLigne implements Agregat {
          * private no-args constructor is used
          */
         assert journalDesEvenements != null;
-        journalDesEvenements.publier(new Theme("ordering"), new EvenementCommandeEnLignePayee(ref));
+        journalDesEvenements.publier(new Theme("commandes"), new EvenementCommandeEnLignePayee(ref));
     }
 
     @Override

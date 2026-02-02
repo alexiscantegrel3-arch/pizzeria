@@ -87,7 +87,7 @@ public final class Paiement implements Agregat {
          * private no-args constructor is used
          */
         assert journalDesEvenements != null;
-        journalDesEvenements.publier(new Theme("payments"), new PaymentRequestedEvent(this.ref));
+        journalDesEvenements.publier(new Theme("paiements"), new PaymentRequestedEvent(this.ref));
     }
 
     void markSuccessful() {
@@ -102,7 +102,7 @@ public final class Paiement implements Agregat {
          * private no-args constructor is used
          */
         assert journalDesEvenements != null;
-        journalDesEvenements.publier(new Theme("payments"), new PaymentSuccessfulEvent(ref));
+        journalDesEvenements.publier(new Theme("paiements"), new PaymentSuccessfulEvent(ref));
     }
 
     void markFailed() {
@@ -117,7 +117,7 @@ public final class Paiement implements Agregat {
          * private no-args constructor is used
          */
         assert journalDesEvenements != null;
-        journalDesEvenements.publier(new Theme("payments"), new PaymentFailedEvent(ref));
+        journalDesEvenements.publier(new Theme("paiements"), new PaymentFailedEvent(ref));
     }
 
     @Override

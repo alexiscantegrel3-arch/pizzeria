@@ -25,7 +25,7 @@ public class InProcessEventSourcedDeliveryOrderRepositoryIntegrationTests {
 	public void setUp() {
 		eventLog = JounalDesEvenementsEnCours.instance();
 		repository = new InProcessEventSourcedDeliveryOrderRepository(eventLog,
-				new Theme("delivery_orders"));
+				new Theme("commandes-livraison"));
 		ReferenceCommandeLivraison ref = repository.nextIdentity();
 		kitchenOrderRef = new ReferenceCommandeCuisine();
 		commandeLivraison = CommandeLivraison.builder()

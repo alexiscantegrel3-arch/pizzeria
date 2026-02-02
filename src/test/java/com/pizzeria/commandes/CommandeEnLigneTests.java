@@ -67,7 +67,7 @@ public class CommandeEnLigneTests {
     public void should_publish_an_event_when_adding_a_pizza() {
         commandeEnLigne.addPizza(pizza);
         verify(journalDesEvenements)
-                .publier(eq(new Theme("ordering")),
+                .publier(eq(new Theme("commandes")),
                         eq(new EvenementPizzaAjoutee(ref, pizza)));
     }
 
@@ -90,7 +90,7 @@ public class CommandeEnLigneTests {
         commandeEnLigne.addPizza(Pizza.builder().size(Pizza.Size.MEDIUM).build());
         commandeEnLigne.submit();
         verify(journalDesEvenements)
-                .publier(eq(new Theme("ordering")),
+                .publier(eq(new Theme("commandes")),
                         isA(EvenementCommandeEnLigneSoumise.class));
     }
 
@@ -124,11 +124,11 @@ public class CommandeEnLigneTests {
     @Test
     public void should_publish_an_event_when_it_receives_the_mark_paid_command() {
         commandeEnLigne.addPizza(pizza);
-        verify(journalDesEvenements).publier(eq(new Theme("ordering")), isA(EvenementPizzaAjoutee.class));
+        verify(journalDesEvenements).publier(eq(new Theme("commandes")), isA(EvenementPizzaAjoutee.class));
         commandeEnLigne.submit();
-        verify(journalDesEvenements).publier(eq(new Theme("ordering")), isA(EvenementCommandeEnLigneSoumise.class));
+        verify(journalDesEvenements).publier(eq(new Theme("commandes")), isA(EvenementCommandeEnLigneSoumise.class));
         commandeEnLigne.markPaid();
-        verify(journalDesEvenements).publier(eq(new Theme("ordering")), isA(EvenementCommandeEnLignePayee.class));
+        verify(journalDesEvenements).publier(eq(new Theme("commandes")), isA(EvenementCommandeEnLignePayee.class));
     }
 
     @Test
@@ -141,7 +141,7 @@ public class CommandeEnLigneTests {
         ReferencePaiement paymentRef = new ReferencePaiement();
         commandeEnLigne.assignPaymentRef(paymentRef);
 
-        verify(journalDesEvenements).publier(eq(new Theme("ordering")), isA(EvenementReferencePaiementAffectee.class));
+        verify(journalDesEvenements).publier(eq(new Theme("commandes")), isA(EvenementReferencePaiementAffectee.class));
     }
 //accumulator_function_should_return_an_assembled_kitchen_order
     @Test

@@ -24,7 +24,7 @@ public class InProcessEventSourcedOnlineOrderRepositoryIntegrationTests {
     public void setUp() {
         eventLog = JounalDesEvenementsEnCours.instance();
         repository = new InProcessEventSourcedOnlineOrderRepository(eventLog,
-                new Theme("ordering"));
+                new Theme("commandes"));
         ReferenceCommandeEnLigne ref = repository.nextIdentity();
         commandeEnLigne = CommandeEnLigne.builder()
                 .ref(ref)

@@ -28,7 +28,7 @@ public class InProcessEventSourcedPaymentRepositoryTests {
     public void setUp() {
         journalDesEvenements = mock(JournalDesEvenements.class);
         repository = new InProcessEventSourcedPaymentRepository(journalDesEvenements,
-                new Theme("payments"));
+                new Theme("paiements"));
         ref = repository.nextIdentity();
         paiement = Paiement.builder()
                 .ref(ref)
@@ -47,14 +47,14 @@ public class InProcessEventSourcedPaymentRepositoryTests {
     public void should_publish_an_event_when_a_payment_is_added() {
         repository.add(paiement);
         PaymentAddedEvent event = new PaymentAddedEvent(paiement.getRef(), paiement.etat());
-        verify(journalDesEvenements).publier(eq(new Theme("payments")), eq(event));
+        verify(journalDesEvenements).publier(eq(new Theme("paiements")), eq(event));
     }
 
     @Test
     public void should_hydrate_an_added_payment_when_found_by_its_reference() {
         repository.add(paiement);
 
-        when(journalDesEvenements.eventsBy(new Theme("payments")))
+        when(journalDesEvenements.eventsBy(new Theme("paiements")))
                 .thenReturn(Collections.singletonList(new PaymentAddedEvent(ref, paiement.etat())));
 
 
@@ -66,7 +66,7 @@ public class InProcessEventSourcedPaymentRepositoryTests {
         repository.add(paiement);
         paiement.request();
 
-        when(journalDesEvenements.eventsBy(new Theme("payments")))
+        when(journalDesEvenements.eventsBy(new Theme("paiements")))
                 .thenReturn(Arrays.asList(new PaymentAddedEvent(ref, paiement.etat()),
                         new PaymentRequestedEvent(ref)));
 
@@ -79,7 +79,7 @@ public class InProcessEventSourcedPaymentRepositoryTests {
         paiement.request();
         paiement.markSuccessful();
 
-        when(journalDesEvenements.eventsBy(new Theme("payments")))
+        when(journalDesEvenements.eventsBy(new Theme("paiements")))
                 .thenReturn(Arrays.asList(new PaymentAddedEvent(ref, paiement.etat()),
                         new PaymentRequestedEvent(ref),
                         new PaymentSuccessfulEvent(ref)));
@@ -93,7 +93,7 @@ public class InProcessEventSourcedPaymentRepositoryTests {
         paiement.request();
         paiement.markFailed();
 
-        when(journalDesEvenements.eventsBy(new Theme("payments")))
+        when(journalDesEvenements.eventsBy(new Theme("paiements")))
                 .thenReturn(Arrays.asList(new PaymentAddedEvent(ref, paiement.etat()),
                         new PaymentRequestedEvent(ref),
                         new PaymentFailedEvent(ref)));

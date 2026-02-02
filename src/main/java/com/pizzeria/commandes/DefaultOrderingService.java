@@ -20,7 +20,7 @@ final class DefaultOrderingService implements ServiceCommandes {
         this.repository = repository;
         this.servicePaiement = servicePaiement;
 
-        journalDesEvenements.souscrire(new Theme("payments"), e -> {
+        journalDesEvenements.souscrire(new Theme("paiements"), e -> {
             if (e instanceof PaymentSuccessfulEvent) {
                 PaymentSuccessfulEvent pse = (PaymentSuccessfulEvent) e;
                 this.markOrderPaid(pse.getRef());
