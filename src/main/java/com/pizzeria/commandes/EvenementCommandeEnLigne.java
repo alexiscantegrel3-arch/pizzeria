@@ -1,9 +1,9 @@
 package com.pizzeria.commandes;
 
-import com.pizzeria.infrastructure.repository.ports.EvenementAggregat;
+import com.pizzeria.infrastructure.repository.ports.EvenementAgregat;
 
 /**
  * @author Matt Stine
  */
-interface EvenementCommandeEnLigne extends EvenementAggregat {
+interface EvenementCommandeEnLigne extends EvenementAgregat {
 }

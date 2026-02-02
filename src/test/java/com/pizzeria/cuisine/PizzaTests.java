@@ -153,7 +153,7 @@ public class PizzaTests {
 	@Tag("Lab4Tests")
     public void accumulator_function_should_return_an_added_pizza() {
         EvenementPizzaAjoutee pizzaAddedEvent = new EvenementPizzaAjoutee(ref, pizza.etat());
-        assertThat(pizza.accumulatorFunction().apply(pizza.identite(), pizzaAddedEvent)).isEqualTo(pizza);
+        assertThat(pizza.fonctionAccumulateur().apply(pizza.identite(), pizzaAddedEvent)).isEqualTo(pizza);
     }
 
     @Test
@@ -168,10 +168,10 @@ public class PizzaTests {
         expectedPizza.commencerPreparation();
 
         EvenementPizzaAjoutee pizzaAddedEvent = new EvenementPizzaAjoutee(ref, pizza.etat());
-        pizza.accumulatorFunction().apply(pizza.identite(), pizzaAddedEvent);
+        pizza.fonctionAccumulateur().apply(pizza.identite(), pizzaAddedEvent);
 
         EvenementPizzaDressageCommencee pizzaPrepStartedEvent = new EvenementPizzaDressageCommencee(ref);
-        assertThat(pizza.accumulatorFunction().apply(pizza, pizzaPrepStartedEvent)).isEqualTo(expectedPizza);
+        assertThat(pizza.fonctionAccumulateur().apply(pizza, pizzaPrepStartedEvent)).isEqualTo(expectedPizza);
     }
 
     @Test
@@ -187,13 +187,13 @@ public class PizzaTests {
         expectedPizza.terminerPreparation();
 
         EvenementPizzaAjoutee pizzaAddedEvent = new EvenementPizzaAjoutee(ref, pizza.etat());
-        pizza.accumulatorFunction().apply(pizza.identite(), pizzaAddedEvent);
+        pizza.fonctionAccumulateur().apply(pizza.identite(), pizzaAddedEvent);
 
         EvenementPizzaDressageCommencee pizzaPrepStartedEvent = new EvenementPizzaDressageCommencee(ref);
-        pizza.accumulatorFunction().apply(pizza, pizzaPrepStartedEvent);
+        pizza.fonctionAccumulateur().apply(pizza, pizzaPrepStartedEvent);
 
         EvenementPizzaDressageFinie pizzaPrepFinishedEvent = new EvenementPizzaDressageFinie(ref);
-        assertThat(pizza.accumulatorFunction().apply(pizza, pizzaPrepFinishedEvent)).isEqualTo(expectedPizza);
+        assertThat(pizza.fonctionAccumulateur().apply(pizza, pizzaPrepFinishedEvent)).isEqualTo(expectedPizza);
     }
 
     @Test
@@ -210,16 +210,16 @@ public class PizzaTests {
         expectedPizza.commencerCuisson();
 
         EvenementPizzaAjoutee pizzaAddedEvent = new EvenementPizzaAjoutee(ref, pizza.etat());
-        pizza.accumulatorFunction().apply(pizza.identite(), pizzaAddedEvent);
+        pizza.fonctionAccumulateur().apply(pizza.identite(), pizzaAddedEvent);
 
         EvenementPizzaDressageCommencee pizzaPrepStartedEvent = new EvenementPizzaDressageCommencee(ref);
-        pizza.accumulatorFunction().apply(pizza, pizzaPrepStartedEvent);
+        pizza.fonctionAccumulateur().apply(pizza, pizzaPrepStartedEvent);
 
         EvenementPizzaDressageFinie pizzaPrepFinishedEvent = new EvenementPizzaDressageFinie(ref);
-        pizza.accumulatorFunction().apply(pizza, pizzaPrepFinishedEvent);
+        pizza.fonctionAccumulateur().apply(pizza, pizzaPrepFinishedEvent);
 
         EvenementPizzaCuissonCommencee pizzaBakeStartedEvent = new EvenementPizzaCuissonCommencee(ref);
-        assertThat(pizza.accumulatorFunction().apply(pizza, pizzaBakeStartedEvent)).isEqualTo(expectedPizza);
+        assertThat(pizza.fonctionAccumulateur().apply(pizza, pizzaBakeStartedEvent)).isEqualTo(expectedPizza);
     }
 
     @Test
@@ -237,19 +237,19 @@ public class PizzaTests {
         expectedPizza.terminerCuisson();
 
         EvenementPizzaAjoutee pizzaAddedEvent = new EvenementPizzaAjoutee(ref, pizza.etat());
-        pizza.accumulatorFunction().apply(pizza.identite(), pizzaAddedEvent);
+        pizza.fonctionAccumulateur().apply(pizza.identite(), pizzaAddedEvent);
 
         EvenementPizzaDressageCommencee pizzaPrepStartedEvent = new EvenementPizzaDressageCommencee(ref);
-        pizza.accumulatorFunction().apply(pizza, pizzaPrepStartedEvent);
+        pizza.fonctionAccumulateur().apply(pizza, pizzaPrepStartedEvent);
 
         EvenementPizzaDressageFinie pizzaPrepFinishedEvent = new EvenementPizzaDressageFinie(ref);
-        pizza.accumulatorFunction().apply(pizza, pizzaPrepFinishedEvent);
+        pizza.fonctionAccumulateur().apply(pizza, pizzaPrepFinishedEvent);
 
         EvenementPizzaCuissonCommencee pizzaBakeStartedEvent = new EvenementPizzaCuissonCommencee(ref);
-        pizza.accumulatorFunction().apply(pizza, pizzaBakeStartedEvent);
+        pizza.fonctionAccumulateur().apply(pizza, pizzaBakeStartedEvent);
 
         EvenementPizzaCuissonFinie pizzaBakeFinishedEvent = new EvenementPizzaCuissonFinie(ref);
-        assertThat(pizza.accumulatorFunction().apply(pizza, pizzaBakeFinishedEvent)).isEqualTo(expectedPizza);
+        assertThat(pizza.fonctionAccumulateur().apply(pizza, pizzaBakeFinishedEvent)).isEqualTo(expectedPizza);
     }
 }
 

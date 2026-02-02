@@ -147,7 +147,7 @@ public class CommandeEnLigneTests {
     @Test
     public void accumulator_function_should_return_an_added_online_order() {
         EvenementCommandeEnLigneAjoutee orderAddedEvent = new EvenementCommandeEnLigneAjoutee(ref, commandeEnLigne.etat());
-        assertThat(commandeEnLigne.accumulatorFunction().apply(commandeEnLigne.identite(), orderAddedEvent)).isEqualTo(commandeEnLigne);
+        assertThat(commandeEnLigne.fonctionAccumulateur().apply(commandeEnLigne.identite(), orderAddedEvent)).isEqualTo(commandeEnLigne);
     }
 
     @Test
@@ -161,7 +161,7 @@ public class CommandeEnLigneTests {
 
         EvenementPizzaAjoutee pae = new EvenementPizzaAjoutee(ref, pizza);
 
-        assertThat(commandeEnLigne.accumulatorFunction().apply(commandeEnLigne, pae)).isEqualTo(expectedOnlineOrder);
+        assertThat(commandeEnLigne.fonctionAccumulateur().apply(commandeEnLigne, pae)).isEqualTo(expectedOnlineOrder);
     }
 
     @Test
@@ -175,11 +175,11 @@ public class CommandeEnLigneTests {
         expectedOnlineOrder.submit();
 
         EvenementPizzaAjoutee pae = new EvenementPizzaAjoutee(ref, pizza);
-        commandeEnLigne.accumulatorFunction().apply(commandeEnLigne, pae);
+        commandeEnLigne.fonctionAccumulateur().apply(commandeEnLigne, pae);
 
         EvenementCommandeEnLigneSoumise ose = new EvenementCommandeEnLigneSoumise(ref);
 
-        assertThat(commandeEnLigne.accumulatorFunction().apply(commandeEnLigne, ose)).isEqualTo(expectedOnlineOrder);
+        assertThat(commandeEnLigne.fonctionAccumulateur().apply(commandeEnLigne, ose)).isEqualTo(expectedOnlineOrder);
     }
 
     @Test
@@ -196,14 +196,14 @@ public class CommandeEnLigneTests {
         expectedOnlineOrder.assignPaymentRef(paymentRef);
 
         EvenementPizzaAjoutee pae = new EvenementPizzaAjoutee(ref, pizza);
-        commandeEnLigne.accumulatorFunction().apply(commandeEnLigne, pae);
+        commandeEnLigne.fonctionAccumulateur().apply(commandeEnLigne, pae);
 
         EvenementCommandeEnLigneSoumise ose = new EvenementCommandeEnLigneSoumise(ref);
-        commandeEnLigne.accumulatorFunction().apply(commandeEnLigne, ose);
+        commandeEnLigne.fonctionAccumulateur().apply(commandeEnLigne, ose);
 
         @SuppressWarnings("SpellCheckingInspection")
         EvenementReferencePaiementAffectee prae = new EvenementReferencePaiementAffectee(ref, paymentRef);
-        assertThat(commandeEnLigne.accumulatorFunction().apply(commandeEnLigne, prae)).isEqualTo(expectedOnlineOrder);
+        assertThat(commandeEnLigne.fonctionAccumulateur().apply(commandeEnLigne, prae)).isEqualTo(expectedOnlineOrder);
     }
 
     @Test
@@ -222,18 +222,18 @@ public class CommandeEnLigneTests {
         expectedOnlineOrder.markPaid();
 
         EvenementPizzaAjoutee pae = new EvenementPizzaAjoutee(ref, pizza);
-        commandeEnLigne.accumulatorFunction().apply(commandeEnLigne, pae);
+        commandeEnLigne.fonctionAccumulateur().apply(commandeEnLigne, pae);
 
         EvenementCommandeEnLigneSoumise ose = new EvenementCommandeEnLigneSoumise(ref);
-        commandeEnLigne.accumulatorFunction().apply(commandeEnLigne, ose);
+        commandeEnLigne.fonctionAccumulateur().apply(commandeEnLigne, ose);
 
         @SuppressWarnings("SpellCheckingInspection")
         EvenementReferencePaiementAffectee prae = new EvenementReferencePaiementAffectee(ref, paymentRef);
-        commandeEnLigne.accumulatorFunction().apply(commandeEnLigne, prae);
+        commandeEnLigne.fonctionAccumulateur().apply(commandeEnLigne, prae);
 
         EvenementCommandeEnLignePayee ope = new EvenementCommandeEnLignePayee(ref);
 
-        assertThat(commandeEnLigne.accumulatorFunction().apply(commandeEnLigne, ope)).isEqualTo(expectedOnlineOrder);
+        assertThat(commandeEnLigne.fonctionAccumulateur().apply(commandeEnLigne, ope)).isEqualTo(expectedOnlineOrder);
     }
 
 }

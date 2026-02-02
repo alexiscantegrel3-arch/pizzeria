@@ -107,7 +107,7 @@ public class PaiementTests {
     public void accumulator_function_should_return_an_added_payment() {
         PaymentAddedEvent paymentAddedEvent = new PaymentAddedEvent(ref, paiement.etat());
 
-        assertThat(paiement.accumulatorFunction().apply(paiement.identite(), paymentAddedEvent)).isEqualTo(paiement);
+        assertThat(paiement.fonctionAccumulateur().apply(paiement.identite(), paymentAddedEvent)).isEqualTo(paiement);
     }
 
     @Test
@@ -122,7 +122,7 @@ public class PaiementTests {
 
         PaymentRequestedEvent pre = new PaymentRequestedEvent(ref);
 
-        assertThat(paiement.accumulatorFunction().apply(paiement, pre)).isEqualTo(expectedPayment);
+        assertThat(paiement.fonctionAccumulateur().apply(paiement, pre)).isEqualTo(expectedPayment);
     }
 
     @Test
@@ -138,7 +138,7 @@ public class PaiementTests {
 
         PaymentSuccessfulEvent pse = new PaymentSuccessfulEvent(ref);
 
-        assertThat(paiement.accumulatorFunction().apply(paiement, pse)).isEqualTo(expectedPayment);
+        assertThat(paiement.fonctionAccumulateur().apply(paiement, pse)).isEqualTo(expectedPayment);
     }
 
     @Test
@@ -154,12 +154,12 @@ public class PaiementTests {
 
         PaymentFailedEvent pfe = new PaymentFailedEvent(ref);
 
-        assertThat(paiement.accumulatorFunction().apply(paiement, pfe)).isEqualTo(expectedPayment);
+        assertThat(paiement.fonctionAccumulateur().apply(paiement, pfe)).isEqualTo(expectedPayment);
     }
 
     @Test
     public void accumulator_function_should_throw_an_exception_with_an_unknown_event_type() {
-        assertThatIllegalStateException().isThrownBy(() -> paiement.accumulatorFunction().apply(paiement, () -> null));
+        assertThatIllegalStateException().isThrownBy(() -> paiement.fonctionAccumulateur().apply(paiement, () -> null));
     }
 
 }

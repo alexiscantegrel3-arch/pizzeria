@@ -45,6 +45,6 @@ public class DepotEvenementPizzaEnCoursDeTraitementIntegrationTests {
 	public void should_hydrate_a_pizza_when_found_by_its_kitchen_order_reference() {
 		repository.add(pizza);
 
-		assertThat(repository.findPizzasByKitchenOrderRef(kitchenOrderRef)).contains(pizza);
+		assertThat(repository.rechercherParReferenceDeCommandeCuisine(kitchenOrderRef)).contains(pizza);
 	}
 }

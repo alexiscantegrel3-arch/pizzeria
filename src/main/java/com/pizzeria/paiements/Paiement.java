@@ -4,8 +4,8 @@ import com.pizzeria.infrastructure.domain.valuetypes.Montant;
 import com.pizzeria.infrastructure.evenements.adaptateurs.JounalDesEvenementsEnCours;
 import com.pizzeria.infrastructure.evenements.ports.JournalDesEvenements;
 import com.pizzeria.infrastructure.evenements.ports.Theme;
-import com.pizzeria.infrastructure.repository.ports.Aggregat;
-import com.pizzeria.infrastructure.repository.ports.EtatAggregat;
+import com.pizzeria.infrastructure.repository.ports.Agregat;
+import com.pizzeria.infrastructure.repository.ports.EtatAgregat;
 import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.NonNull;
@@ -20,7 +20,7 @@ import java.util.function.BiFunction;
 @SuppressWarnings("DefaultAnnotationParam")
 @Value
 @EqualsAndHashCode(callSuper = false, of = {"montant", "etat", "ref"})
-public final class Paiement implements Aggregat {
+public final class Paiement implements Agregat {
     Montant montant;
     ProcesseurDePaiement processeurDePaiement;
     ReferencePaiement ref;
@@ -131,7 +131,7 @@ public final class Paiement implements Aggregat {
     }
 
     @Override
-    public BiFunction<Paiement, EvenementPaiement, Paiement> accumulatorFunction() {
+    public BiFunction<Paiement, EvenementPaiement, Paiement> fonctionAccumulateur() {
         return new Accumulator();
     }
 
@@ -171,7 +171,7 @@ public final class Paiement implements Aggregat {
     }
 
     @Value
-    static class PaymentState implements EtatAggregat {
+    static class PaymentState implements EtatAgregat {
         Etat etat;
         Montant montant;
         ReferencePaiement ref;

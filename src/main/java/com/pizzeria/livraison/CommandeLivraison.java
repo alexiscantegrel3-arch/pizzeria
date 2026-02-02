@@ -1,8 +1,8 @@
 package com.pizzeria.livraison;
 
 import com.pizzeria.infrastructure.evenements.ports.JournalDesEvenements;
-import com.pizzeria.infrastructure.repository.ports.Aggregat;
-import com.pizzeria.infrastructure.repository.ports.EtatAggregat;
+import com.pizzeria.infrastructure.repository.ports.Agregat;
+import com.pizzeria.infrastructure.repository.ports.EtatAgregat;
 import com.pizzeria.infrastructure.repository.ports.Reference;
 import com.pizzeria.cuisine.ReferenceCommandeCuisine;
 import com.pizzeria.commandes.ReferenceCommandeEnLigne;
@@ -18,7 +18,7 @@ import java.util.function.BiFunction;
  * @author Matt Stine
  */
 @Value
-public final class CommandeLivraison implements Aggregat {
+public final class CommandeLivraison implements Agregat {
 
 	@Builder
 	private CommandeLivraison(@NonNull ReferenceCommandeLivraison ref,
@@ -42,7 +42,7 @@ public final class CommandeLivraison implements Aggregat {
 	}
 
 	@Override
-	public BiFunction<CommandeLivraison, EvenementCommandeLivraison, CommandeLivraison> accumulatorFunction() {
+	public BiFunction<CommandeLivraison, EvenementCommandeLivraison, CommandeLivraison> fonctionAccumulateur() {
 		return null;
 	}
 
@@ -89,6 +89,6 @@ public final class CommandeLivraison implements Aggregat {
 	}
 
 	@Value
-	static class OrderState implements EtatAggregat {
+	static class OrderState implements EtatAgregat {
 	}
 }

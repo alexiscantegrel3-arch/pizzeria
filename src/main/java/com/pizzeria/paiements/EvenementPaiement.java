@@ -1,10 +1,10 @@
 package com.pizzeria.paiements;
 
-import com.pizzeria.infrastructure.repository.ports.EvenementAggregat;
+import com.pizzeria.infrastructure.repository.ports.EvenementAgregat;
 
 /**
  * @author Matt Stine
  */
-interface EvenementPaiement extends EvenementAggregat {
+interface EvenementPaiement extends EvenementAgregat {
     ReferencePaiement getRef();
 }

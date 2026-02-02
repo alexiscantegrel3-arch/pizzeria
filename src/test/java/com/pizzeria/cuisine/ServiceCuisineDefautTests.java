@@ -45,7 +45,7 @@ public class ServiceCuisineDefautTests {
 				.ref(new ReferenceCommandeCuisine())
 				.build();
 
-		when(depotCommandeCuisine.findByOnlineOrderRef(eq(onlineOrderRef))).thenReturn(commandeCuisine);
+		when(depotCommandeCuisine.rechercheParReferenceDeCommandeEnLigne(eq(onlineOrderRef))).thenReturn(commandeCuisine);
 
 		assertThat(service.findKitchenOrderByOnlineOrderRef(onlineOrderRef)).isEqualTo(commandeCuisine);
 	}

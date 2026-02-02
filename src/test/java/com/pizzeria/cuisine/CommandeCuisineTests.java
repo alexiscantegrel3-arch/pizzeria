@@ -151,7 +151,7 @@ public class CommandeCuisineTests {
     @Tag("Lab4Tests")
     public void accumulator_function_should_return_an_added_kitchen_order() {
         EvenementCommandeCuisineAjoutee orderAddedEvent = new EvenementCommandeCuisineAjoutee(ref, commandeCuisine.etat());
-        assertThat(commandeCuisine.accumulatorFunction().apply(commandeCuisine.identite(), orderAddedEvent)).isEqualTo(commandeCuisine);
+        assertThat(commandeCuisine.fonctionAccumulateur().apply(commandeCuisine.identite(), orderAddedEvent)).isEqualTo(commandeCuisine);
     }
 
     @Test
@@ -167,10 +167,10 @@ public class CommandeCuisineTests {
         expectedKitchenOrder.commencerPreparation();
 
         EvenementCommandeCuisineAjoutee orderAddedEvent = new EvenementCommandeCuisineAjoutee(ref, commandeCuisine.etat());
-        commandeCuisine.accumulatorFunction().apply(commandeCuisine.identite(), orderAddedEvent);
+        commandeCuisine.fonctionAccumulateur().apply(commandeCuisine.identite(), orderAddedEvent);
 
         EvenementCommandeCuisinePreparationCommencee orderPrepStartedEvent = new EvenementCommandeCuisinePreparationCommencee(ref);
-        assertThat(commandeCuisine.accumulatorFunction().apply(commandeCuisine, orderPrepStartedEvent)).isEqualTo(expectedKitchenOrder);
+        assertThat(commandeCuisine.fonctionAccumulateur().apply(commandeCuisine, orderPrepStartedEvent)).isEqualTo(expectedKitchenOrder);
     }
 
     @Test
@@ -187,13 +187,13 @@ public class CommandeCuisineTests {
         commandeCuisineAttendue.commencerCuisson();
 
         EvenementCommandeCuisineAjoutee orderAddedEvent = new EvenementCommandeCuisineAjoutee(ref, commandeCuisine.etat());
-        commandeCuisine.accumulatorFunction().apply(commandeCuisine.identite(), orderAddedEvent);
+        commandeCuisine.fonctionAccumulateur().apply(commandeCuisine.identite(), orderAddedEvent);
 
         EvenementCommandeCuisinePreparationCommencee orderPrepStartedEvent = new EvenementCommandeCuisinePreparationCommencee(ref);
-        commandeCuisine.accumulatorFunction().apply(commandeCuisine, orderPrepStartedEvent);
+        commandeCuisine.fonctionAccumulateur().apply(commandeCuisine, orderPrepStartedEvent);
 
         EvenementCommandeCuisineCuissonCommencee orderBakeStartedEvent = new EvenementCommandeCuisineCuissonCommencee(ref);
-        assertThat(commandeCuisine.accumulatorFunction().apply(commandeCuisine, orderBakeStartedEvent)).isEqualTo(commandeCuisineAttendue);
+        assertThat(commandeCuisine.fonctionAccumulateur().apply(commandeCuisine, orderBakeStartedEvent)).isEqualTo(commandeCuisineAttendue);
     }
 
     @Test
@@ -211,16 +211,16 @@ public class CommandeCuisineTests {
         commandeCuisineAttendue.commencerAssemblage();
 
         EvenementCommandeCuisineAjoutee orderAddedEvent = new EvenementCommandeCuisineAjoutee(ref, commandeCuisine.etat());
-        commandeCuisine.accumulatorFunction().apply(commandeCuisine.identite(), orderAddedEvent);
+        commandeCuisine.fonctionAccumulateur().apply(commandeCuisine.identite(), orderAddedEvent);
 
         EvenementCommandeCuisinePreparationCommencee orderPrepStartedEvent = new EvenementCommandeCuisinePreparationCommencee(ref);
-        commandeCuisine.accumulatorFunction().apply(commandeCuisine, orderPrepStartedEvent);
+        commandeCuisine.fonctionAccumulateur().apply(commandeCuisine, orderPrepStartedEvent);
 
         EvenementCommandeCuisineCuissonCommencee orderBakeStartedEvent = new EvenementCommandeCuisineCuissonCommencee(ref);
-        commandeCuisine.accumulatorFunction().apply(commandeCuisine, orderBakeStartedEvent);
+        commandeCuisine.fonctionAccumulateur().apply(commandeCuisine, orderBakeStartedEvent);
 
         EvenementCommandeCuisineAssemblageCommence orderAssemblyStartedEvent = new EvenementCommandeCuisineAssemblageCommence(ref);
-        assertThat(commandeCuisine.accumulatorFunction().apply(commandeCuisine, orderAssemblyStartedEvent)).isEqualTo(commandeCuisineAttendue);
+        assertThat(commandeCuisine.fonctionAccumulateur().apply(commandeCuisine, orderAssemblyStartedEvent)).isEqualTo(commandeCuisineAttendue);
     }
 
     @Test
@@ -239,18 +239,18 @@ public class CommandeCuisineTests {
         commandeCuisineAttendue.terminerAssemblage();
 
         EvenementCommandeCuisineAjoutee orderAddedEvent = new EvenementCommandeCuisineAjoutee(ref, commandeCuisine.etat());
-        commandeCuisine.accumulatorFunction().apply(commandeCuisine.identite(), orderAddedEvent);
+        commandeCuisine.fonctionAccumulateur().apply(commandeCuisine.identite(), orderAddedEvent);
 
         EvenementCommandeCuisinePreparationCommencee orderPrepStartedEvent = new EvenementCommandeCuisinePreparationCommencee(ref);
-        commandeCuisine.accumulatorFunction().apply(commandeCuisine, orderPrepStartedEvent);
+        commandeCuisine.fonctionAccumulateur().apply(commandeCuisine, orderPrepStartedEvent);
 
         EvenementCommandeCuisineCuissonCommencee orderBakeStartedEvent = new EvenementCommandeCuisineCuissonCommencee(ref);
-        commandeCuisine.accumulatorFunction().apply(commandeCuisine, orderBakeStartedEvent);
+        commandeCuisine.fonctionAccumulateur().apply(commandeCuisine, orderBakeStartedEvent);
 
         EvenementCommandeCuisineAssemblageCommence orderAssemblyStartedEvent = new EvenementCommandeCuisineAssemblageCommence(ref);
-        commandeCuisine.accumulatorFunction().apply(commandeCuisine, orderAssemblyStartedEvent);
+        commandeCuisine.fonctionAccumulateur().apply(commandeCuisine, orderAssemblyStartedEvent);
 
         EvenementCommandeCuisineAssemblageFini orderAssemblyFinishedEvent = new EvenementCommandeCuisineAssemblageFini(ref);
-        assertThat(commandeCuisine.accumulatorFunction().apply(commandeCuisine, orderAssemblyFinishedEvent)).isEqualTo(commandeCuisineAttendue);
+        assertThat(commandeCuisine.fonctionAccumulateur().apply(commandeCuisine, orderAssemblyFinishedEvent)).isEqualTo(commandeCuisineAttendue);
     }
 }

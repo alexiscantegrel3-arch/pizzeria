@@ -15,7 +15,7 @@ import java.util.function.BiFunction;
  * @author Matt Stine
  */
 @SuppressWarnings({"unchecked", "unused"})
-public abstract class DepotEvenementsEnCoursDeTraitement<K extends Reference, T extends Aggregat, S extends EtatAggregat, U extends EvenementAggregat, V extends DepotAjouterEvenement> implements Depot<K, T, S, U, V> {
+public abstract class DepotEvenementsEnCoursDeTraitement<K extends Reference, T extends Agregat, S extends EtatAgregat, U extends EvenementAgregat, V extends DepotAjouterEvenement> implements Depot<K, T, S, U, V> {
     private final JournalDesEvenements journalDesEvenements;
     private final Class<K> refClass;
     private final Class<T> aggregateClass;
@@ -79,7 +79,7 @@ public abstract class DepotEvenementsEnCoursDeTraitement<K extends Reference, T 
             Constructor ctor = aggregateClass.getDeclaredConstructor();
             ctor.setAccessible(true);
             T aggregateInstance = (T) ctor.newInstance();
-            Method accumulatorFunctionMethod = aggregateClass.getMethod("accumulatorFunction");
+            Method accumulatorFunctionMethod = aggregateClass.getMethod("fonctionAccumulateur");
             accumulatorFunction = (BiFunction<T, U, T>) accumulatorFunctionMethod.invoke(aggregateInstance);
         } catch (NoSuchMethodException | IllegalAccessException | InvocationTargetException e) {
             throw new IllegalStateException("Cannot execute method: " + aggregateClass.getName() + ".accumulatorFunction", e);

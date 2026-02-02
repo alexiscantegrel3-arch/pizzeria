@@ -43,7 +43,7 @@ public class DepotEvenementsCommandeCuisineEnCoursDeTraitementIntegrationTests {
     public void should_hydrate_a_kitchen_order_when_found_by_its_online_order_reference() {
         repository.add(kitchenOrder);
 
-        assertThat(repository.findByOnlineOrderRef(onlineOrderRef)).isEqualTo(kitchenOrder);
+        assertThat(repository.rechercheParReferenceDeCommandeEnLigne(onlineOrderRef)).isEqualTo(kitchenOrder);
     }
 
 }

@@ -48,6 +48,6 @@ public class DeliveryOrderTests {
 	@Tag("Lab7Tests")
 	public void accumulator_function_should_return_an_added_delivery_order() {
 		EvenementCommandeLivraisonAjoutee evenementCommandeLivraisonAjoutee = new EvenementCommandeLivraisonAjoutee(ref, commandeLivraison.etat());
-		assertThat(commandeLivraison.accumulatorFunction().apply(commandeLivraison.identite(), evenementCommandeLivraisonAjoutee)).isEqualTo(commandeLivraison);
+		assertThat(commandeLivraison.fonctionAccumulateur().apply(commandeLivraison.identite(), evenementCommandeLivraisonAjoutee)).isEqualTo(commandeLivraison);
 	}
 }

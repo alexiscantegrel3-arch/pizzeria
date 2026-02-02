@@ -4,5 +4,5 @@ import com.pizzeria.infrastructure.repository.ports.Depot;
 import com.pizzeria.commandes.ReferenceCommandeEnLigne;
 
 interface DepotCommandeCuisine extends Depot<ReferenceCommandeCuisine, CommandeCuisine, CommandeCuisine.EtatCommande, EvenementCommandeCuisine, EvenementCommandeCuisineAjoutee> {
-    CommandeCuisine findByOnlineOrderRef(ReferenceCommandeEnLigne onlineOrderRef);
+    CommandeCuisine rechercheParReferenceDeCommandeEnLigne(ReferenceCommandeEnLigne onlineOrderRef);
 }

@@ -16,7 +16,7 @@ final class DepotEvenementPizzaEnCoursDeTraitement extends DepotEvenementsEnCour
     }
 
     @Override
-    public Set<Pizza> findPizzasByKitchenOrderRef(ReferenceCommandeCuisine kitchenOrderRef) {
+    public Set<Pizza> rechercherParReferenceDeCommandeCuisine(ReferenceCommandeCuisine kitchenOrderRef) {
         return null;
     }
 }

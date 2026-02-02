@@ -5,7 +5,7 @@ import com.pizzeria.infrastructure.evenements.ports.Evenement;
 /**
  * @author Matt Stine
  */
-public interface EvenementAggregat extends Evenement {
+public interface EvenementAgregat extends Evenement {
     @SuppressWarnings("EmptyMethod")
     Reference getRef();
 }

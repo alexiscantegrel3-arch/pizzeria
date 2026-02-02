@@ -1,9 +1,9 @@
 package com.pizzeria.livraison;
 
-import com.pizzeria.infrastructure.repository.ports.EvenementAggregat;
+import com.pizzeria.infrastructure.repository.ports.EvenementAgregat;
 
 /**
  * @author Matt Stine
  */
-interface EvenementCommandeLivraison extends EvenementAggregat {
+interface EvenementCommandeLivraison extends EvenementAgregat {
 }

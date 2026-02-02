@@ -1,8 +1,8 @@
 package com.pizzeria.cuisine;
 
 import com.pizzeria.infrastructure.evenements.ports.JournalDesEvenements;
-import com.pizzeria.infrastructure.repository.ports.Aggregat;
-import com.pizzeria.infrastructure.repository.ports.EtatAggregat;
+import com.pizzeria.infrastructure.repository.ports.Agregat;
+import com.pizzeria.infrastructure.repository.ports.EtatAgregat;
 import lombok.Builder;
 import lombok.NonNull;
 import lombok.Value;
@@ -11,7 +11,7 @@ import lombok.experimental.NonFinal;
 import java.util.function.BiFunction;
 
 @Value
-public final class Pizza implements Aggregat {
+public final class Pizza implements Agregat {
     ReferencePizza ref;
     ReferenceCommandeCuisine referenceCommandeCuisine;
     Size size;
@@ -81,8 +81,8 @@ public final class Pizza implements Aggregat {
     }
 
     @Override
-    public BiFunction<Pizza, EvenementPizza, Pizza> accumulatorFunction() {
-        return new Accumulator();
+    public BiFunction<Pizza, EvenementPizza, Pizza> fonctionAccumulateur() {
+        return new Accumulateur();
     }
 
     @Override
@@ -107,7 +107,7 @@ public final class Pizza implements Aggregat {
         CUITE
     }
 
-    private static class Accumulator implements BiFunction<Pizza, EvenementPizza, Pizza> {
+    private static class Accumulateur implements BiFunction<Pizza, EvenementPizza, Pizza> {
 
         @Override
         public Pizza apply(Pizza pizza, EvenementPizza evenementPizza) {
@@ -116,6 +116,6 @@ public final class Pizza implements Aggregat {
     }
 
     @Value
-    static class EtatPizza implements EtatAggregat {
+    static class EtatPizza implements EtatAgregat {
     }
 }

@@ -20,7 +20,7 @@ final class DepotEvenementsCommandeCuisineEnCoursDeTraitement extends DepotEvene
     }
 
     @Override
-    public CommandeCuisine findByOnlineOrderRef(ReferenceCommandeEnLigne onlineOrderRef) {
+    public CommandeCuisine rechercheParReferenceDeCommandeEnLigne(ReferenceCommandeEnLigne onlineOrderRef) {
         return null;
     }
 }

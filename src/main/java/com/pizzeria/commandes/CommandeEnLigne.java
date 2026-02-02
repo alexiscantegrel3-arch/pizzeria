@@ -4,8 +4,8 @@ import com.pizzeria.infrastructure.domain.valuetypes.Montant;
 import com.pizzeria.infrastructure.evenements.adaptateurs.JounalDesEvenementsEnCours;
 import com.pizzeria.infrastructure.evenements.ports.JournalDesEvenements;
 import com.pizzeria.infrastructure.evenements.ports.Theme;
-import com.pizzeria.infrastructure.repository.ports.Aggregat;
-import com.pizzeria.infrastructure.repository.ports.EtatAggregat;
+import com.pizzeria.infrastructure.repository.ports.Agregat;
+import com.pizzeria.infrastructure.repository.ports.EtatAgregat;
 import com.pizzeria.paiements.ReferencePaiement;
 import lombok.Builder;
 import lombok.EqualsAndHashCode;
@@ -23,7 +23,7 @@ import java.util.function.BiFunction;
 @SuppressWarnings("DefaultAnnotationParam")
 @Value
 @EqualsAndHashCode(callSuper = false, of = {"type", "pizzas", "etat", "paymentRef"})
-public final class CommandeEnLigne implements Aggregat {
+public final class CommandeEnLigne implements Agregat {
     Type type;
     JournalDesEvenements journalDesEvenements;
     ReferenceCommandeEnLigne ref;
@@ -165,8 +165,8 @@ public final class CommandeEnLigne implements Aggregat {
     }
 
     @Override
-    public BiFunction<CommandeEnLigne, EvenementCommandeEnLigne, CommandeEnLigne> accumulatorFunction() {
-        return new Accumulator();
+    public BiFunction<CommandeEnLigne, EvenementCommandeEnLigne, CommandeEnLigne> fonctionAccumulateur() {
+        return new Accumulateur();
     }
 
     @Override
@@ -182,7 +182,7 @@ public final class CommandeEnLigne implements Aggregat {
         IDENTITE, LIVRAISON, RETRAIT
     }
 
-    private static class Accumulator implements BiFunction<CommandeEnLigne, EvenementCommandeEnLigne, CommandeEnLigne> {
+    private static class Accumulateur implements BiFunction<CommandeEnLigne, EvenementCommandeEnLigne, CommandeEnLigne> {
 
         @Override
         public CommandeEnLigne apply(CommandeEnLigne commandeEnLigne, EvenementCommandeEnLigne evenementCommandeEnLigne) {
@@ -222,7 +222,7 @@ public final class CommandeEnLigne implements Aggregat {
     }
 
     @Value
-    static class EtatCommande implements EtatAggregat {
+    static class EtatCommande implements EtatAgregat {
         ReferenceCommandeEnLigne referenceCommandeEnLigne;
         Etat etat;
         Type type;
