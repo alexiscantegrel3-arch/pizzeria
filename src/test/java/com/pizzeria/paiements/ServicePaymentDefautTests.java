@@ -15,19 +15,19 @@ import static org.mockito.Mockito.*;
 @DisplayName("The default payment service")
 @DisplayNameGeneration(DisplayNameGenerator.IndicativeSentences.class)
 @IndicativeSentencesGeneration(separator = " ", generator = DisplayNameGenerator.ReplaceUnderscores.class)
-public class DefaultPaymentServiceTests {
+public class ServicePaymentDefautTests {
 
     private ProcesseurDePaiement processor;
     private DepotPaiement repository;
     private JournalDesEvenements journalDesEvenements;
-    private DefaultPaymentService paymentService;
+    private ServicePaymentDefaut paymentService;
 
     @BeforeEach
     public void setUp() {
         processor = mock(ProcesseurDePaiement.class);
         repository = mock(DepotPaiement.class);
         journalDesEvenements = mock(JournalDesEvenements.class);
-        paymentService = new DefaultPaymentService(processor, repository, journalDesEvenements);
+        paymentService = new ServicePaymentDefaut(processor, repository, journalDesEvenements);
     }
 
     @Test

@@ -3,8 +3,8 @@ package com.pizzeria.suites;
 import com.pizzeria.commandes.*;
 import com.pizzeria.infrastructure.domain.valuetypes.MontantTests;
 import com.pizzeria.infrastructure.evenements.adaptateurs.JounalDesEvenementsEnCoursTests;
-import com.pizzeria.paiements.DefaultPaymentServiceIntegrationTests;
-import com.pizzeria.paiements.DefaultPaymentServiceTests;
+import com.pizzeria.paiements.ServicePaymentDefautIntegrationTests;
+import com.pizzeria.paiements.ServicePaymentDefautTests;
 import com.pizzeria.paiements.InProcessEventSourcedPaymentRepositoryTests;
 import com.pizzeria.paiements.PaiementTests;
 import org.junit.platform.suite.api.SelectClasses;
@@ -20,8 +20,8 @@ import org.junit.platform.suite.api.Suite;
         InProcessEventSourcedOnlineOrderRepositoryIntegrationTests.class,
         CommandeEnLigneTests.class,
         PizzaTests.class,
-        DefaultPaymentServiceIntegrationTests.class,
-        DefaultPaymentServiceTests.class,
+        ServicePaymentDefautIntegrationTests.class,
+        ServicePaymentDefautTests.class,
         InProcessEventSourcedPaymentRepositoryTests.class,
         PaiementTests.class
 })

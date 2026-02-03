@@ -7,12 +7,12 @@ import com.pizzeria.infrastructure.evenements.ports.Theme;
 /**
  * @author Matt Stine
  */
-final class DefaultPaymentService implements ServicePaiement {
+final class ServicePaymentDefaut implements ServicePaiement {
     private final ProcesseurDePaiement processor;
     private final DepotPaiement repository;
     private final JournalDesEvenements journalDesEvenements;
 
-    DefaultPaymentService(ProcesseurDePaiement processor, DepotPaiement repository, JournalDesEvenements journalDesEvenements) {
+    ServicePaymentDefaut(ProcesseurDePaiement processor, DepotPaiement repository, JournalDesEvenements journalDesEvenements) {
         this.processor = processor;
         this.repository = repository;
         this.journalDesEvenements = journalDesEvenements;

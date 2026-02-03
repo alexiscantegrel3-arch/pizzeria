@@ -14,7 +14,7 @@ import static org.mockito.Mockito.mock;
 @DisplayName("The integrated default payment service")
 @DisplayNameGeneration(DisplayNameGenerator.IndicativeSentences.class)
 @IndicativeSentencesGeneration(separator = " ", generator = DisplayNameGenerator.ReplaceUnderscores.class)
-public class DefaultPaymentServiceIntegrationTests {
+public class ServicePaymentDefautIntegrationTests {
 
     private JounalDesEvenementsEnCours journal;
     private DepotPaiement depot;
@@ -26,7 +26,7 @@ public class DefaultPaymentServiceIntegrationTests {
         depot = new InProcessEventSourcedPaymentRepository(journal,
                 new Theme("paiements"));
         processor = mock(ProcesseurDePaiement.class);
-        new DefaultPaymentService(processor,
+        new ServicePaymentDefaut(processor,
                 depot,
                 journal);
     }
