@@ -7,9 +7,9 @@ import com.pizzeria.infrastructure.repository.adapters.DepotEvenementsEnCoursDeT
 /**
  * @author Matt Stine
  */
-final class InProcessEventSourcedPaymentRepository extends DepotEvenementsEnCoursDeTraitement<ReferencePaiement, Paiement, Paiement.PaymentState, EvenementPaiement, PaymentAddedEvent> implements DepotPaiement {
-    InProcessEventSourcedPaymentRepository(JournalDesEvenements journalDesEvenements,
-                                           Theme theme) {
+final class DepotEvenementsPaiementEnCoursDeTraitement extends DepotEvenementsEnCoursDeTraitement<ReferencePaiement, Paiement, Paiement.PaymentState, EvenementPaiement, PaymentAddedEvent> implements DepotPaiement {
+    DepotEvenementsPaiementEnCoursDeTraitement(JournalDesEvenements journalDesEvenements,
+                                               Theme theme) {
         super(journalDesEvenements, ReferencePaiement.class, Paiement.class, Paiement.PaymentState.class, PaymentAddedEvent.class, theme);
     }
 }

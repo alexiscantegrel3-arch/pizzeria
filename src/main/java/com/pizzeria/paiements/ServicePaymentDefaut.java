@@ -8,13 +8,13 @@ import com.pizzeria.infrastructure.evenements.ports.Theme;
  * @author Matt Stine
  */
 final class ServicePaymentDefaut implements ServicePaiement {
-    private final ProcesseurDePaiement processor;
-    private final DepotPaiement repository;
+    private final ProcesseurDePaiement processeur;
+    private final DepotPaiement depot;
     private final JournalDesEvenements journalDesEvenements;
 
-    ServicePaymentDefaut(ProcesseurDePaiement processor, DepotPaiement repository, JournalDesEvenements journalDesEvenements) {
-        this.processor = processor;
-        this.repository = repository;
+    ServicePaymentDefaut(ProcesseurDePaiement processeur, DepotPaiement depot, JournalDesEvenements journalDesEvenements) {
+        this.processeur = processeur;
+        this.depot = depot;
         this.journalDesEvenements = journalDesEvenements;
 
         journalDesEvenements.souscrire(new Theme("payment_processor"), (e) -> {
@@ -31,33 +31,33 @@ final class ServicePaymentDefaut implements ServicePaiement {
 
     @Override
     public ReferencePaiement createPaymentOf(Montant montant) {
-        ReferencePaiement ref = repository.nextIdentity();
+        ReferencePaiement ref = depot.nextIdentity();
 
         Paiement paiement = Paiement.builder()
                 .montant(montant)
                 .ref(ref)
-                .processeurDePaiement(processor)
+                .processeurDePaiement(processeur)
                 .journalDesEvenements(journalDesEvenements)
                 .build();
 
-        repository.add(paiement);
+        depot.add(paiement);
 
         return ref;
     }
 
     @Override
     public void requestPaymentFor(ReferencePaiement ref) {
-        Paiement paiement = repository.findByRef(ref);
+        Paiement paiement = depot.findByRef(ref);
         paiement.request();
     }
 
     private void markPaymentSuccessful(ReferencePaiement ref) {
-        Paiement paiement = repository.findByRef(ref);
+        Paiement paiement = depot.findByRef(ref);
         paiement.markSuccessful();
     }
 
     private void markPaymentFailed(ReferencePaiement ref) {
-        Paiement paiement = repository.findByRef(ref);
+        Paiement paiement = depot.findByRef(ref);
         paiement.markFailed();
     }
 }

@@ -4,12 +4,12 @@ import lombok.AccessLevel;
 import lombok.NoArgsConstructor;
 
 @NoArgsConstructor(access = AccessLevel.PRIVATE)
-final class DummyProcesseurDePaiement implements ProcesseurDePaiement {
-    private static DummyProcesseurDePaiement singleton;
+final class ProcesseurDePaiementFactice implements ProcesseurDePaiement {
+    private static ProcesseurDePaiementFactice singleton;
 
-    public static DummyProcesseurDePaiement instance() {
+    public static ProcesseurDePaiementFactice instance() {
         if (singleton == null) {
-            singleton = new DummyProcesseurDePaiement();
+            singleton = new ProcesseurDePaiementFactice();
         }
         return singleton;
     }

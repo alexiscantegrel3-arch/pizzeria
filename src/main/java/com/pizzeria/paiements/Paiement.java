@@ -152,7 +152,7 @@ public final class Paiement implements Agregat {
                 PaymentState paymentState = pae.getPaymentState();
                 return Paiement.builder()
                         .montant(paymentState.getMontant())
-                        .processeurDePaiement(DummyProcesseurDePaiement.instance())
+                        .processeurDePaiement(ProcesseurDePaiementFactice.instance())
                         .ref(paymentState.getRef())
                         .journalDesEvenements(JounalDesEvenementsEnCours.instance())
                         .build();

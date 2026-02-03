@@ -5,7 +5,7 @@ import com.pizzeria.infrastructure.domain.valuetypes.MontantTests;
 import com.pizzeria.infrastructure.evenements.adaptateurs.JounalDesEvenementsEnCoursTests;
 import com.pizzeria.paiements.ServicePaymentDefautIntegrationTests;
 import com.pizzeria.paiements.ServicePaymentDefautTests;
-import com.pizzeria.paiements.InProcessEventSourcedPaymentRepositoryTests;
+import com.pizzeria.paiements.DepotEvenementsPaiementEnCoursDeTraitementTests;
 import com.pizzeria.paiements.PaiementTests;
 import org.junit.platform.suite.api.SelectClasses;
 import org.junit.platform.suite.api.Suite;
@@ -22,7 +22,7 @@ import org.junit.platform.suite.api.Suite;
         PizzaTests.class,
         ServicePaymentDefautIntegrationTests.class,
         ServicePaymentDefautTests.class,
-        InProcessEventSourcedPaymentRepositoryTests.class,
+        DepotEvenementsPaiementEnCoursDeTraitementTests.class,
         PaiementTests.class
 })
 public class SetupSuite {

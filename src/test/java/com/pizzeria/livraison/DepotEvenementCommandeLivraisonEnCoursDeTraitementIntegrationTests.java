@@ -14,7 +14,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 @DisplayName("The integrated in-process event-sourced delivery order repository")
 @DisplayNameGeneration(DisplayNameGenerator.IndicativeSentences.class)
 @IndicativeSentencesGeneration(separator = " ", generator = DisplayNameGenerator.ReplaceUnderscores.class)
-public class InProcessEventSourcedDeliveryOrderRepositoryIntegrationTests {
+public class DepotEvenementCommandeLivraisonEnCoursDeTraitementIntegrationTests {
 
 	private DepotCommandeLivraison repository;
 	private JounalDesEvenementsEnCours eventLog;
@@ -24,7 +24,7 @@ public class InProcessEventSourcedDeliveryOrderRepositoryIntegrationTests {
 	@BeforeEach
 	public void setUp() {
 		eventLog = JounalDesEvenementsEnCours.instance();
-		repository = new InProcessEventSourcedDeliveryOrderRepository(eventLog,
+		repository = new DepotEvenementCommandeLivraisonEnCoursDeTraitement(eventLog,
 				new Theme("commandes-livraison"));
 		ReferenceCommandeLivraison ref = repository.nextIdentity();
 		kitchenOrderRef = new ReferenceCommandeCuisine();

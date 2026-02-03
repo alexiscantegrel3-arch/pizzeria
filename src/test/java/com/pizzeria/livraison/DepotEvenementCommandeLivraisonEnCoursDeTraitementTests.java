@@ -18,7 +18,7 @@ import static org.mockito.Mockito.*;
 @DisplayName("The in-process event-sourced delivery order repository")
 @DisplayNameGeneration(DisplayNameGenerator.IndicativeSentences.class)
 @IndicativeSentencesGeneration(separator = " ", generator = DisplayNameGenerator.ReplaceUnderscores.class)
-public class InProcessEventSourcedDeliveryOrderRepositoryTests {
+public class DepotEvenementCommandeLivraisonEnCoursDeTraitementTests {
 
 	private DepotCommandeLivraison repository;
 	private JournalDesEvenements journalDesEvenements;
@@ -28,7 +28,7 @@ public class InProcessEventSourcedDeliveryOrderRepositoryTests {
 	@BeforeEach
 	public void setUp() {
 		journalDesEvenements = mock(JournalDesEvenements.class);
-		repository = new InProcessEventSourcedDeliveryOrderRepository(journalDesEvenements,
+		repository = new DepotEvenementCommandeLivraisonEnCoursDeTraitement(journalDesEvenements,
 				new Theme("commandes-livraison"));
 		ref = repository.nextIdentity();
 		commandeLivraison = CommandeLivraison.builder()

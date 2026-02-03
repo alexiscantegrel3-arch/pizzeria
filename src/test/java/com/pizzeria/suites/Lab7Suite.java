@@ -22,8 +22,8 @@ import org.junit.platform.suite.api.Suite;
 		DeliveryOrderTests.class,
 		DefaultDeliveryServiceIntegrationTests.class,
 		DefaultDeliveryServiceTests.class,
-		InProcessEventSourcedDeliveryOrderRepositoryIntegrationTests.class,
-		InProcessEventSourcedDeliveryOrderRepositoryTests.class
+		DepotEvenementCommandeLivraisonEnCoursDeTraitementIntegrationTests.class,
+		DepotEvenementCommandeLivraisonEnCoursDeTraitementTests.class
 })
 @IncludeTags({
 		"Lab1Tests",

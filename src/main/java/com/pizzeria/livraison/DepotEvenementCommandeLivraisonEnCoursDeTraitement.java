@@ -8,9 +8,9 @@ import com.pizzeria.cuisine.ReferenceCommandeCuisine;
 /**
  * @author Matt Stine
  */
-final class InProcessEventSourcedDeliveryOrderRepository extends DepotEvenementsEnCoursDeTraitement<ReferenceCommandeLivraison, CommandeLivraison, CommandeLivraison.OrderState, EvenementCommandeLivraison, EvenementCommandeLivraisonAjoutee> implements DepotCommandeLivraison {
+final class DepotEvenementCommandeLivraisonEnCoursDeTraitement extends DepotEvenementsEnCoursDeTraitement<ReferenceCommandeLivraison, CommandeLivraison, CommandeLivraison.OrderState, EvenementCommandeLivraison, EvenementCommandeLivraisonAjoutee> implements DepotCommandeLivraison {
 
-	InProcessEventSourcedDeliveryOrderRepository(JournalDesEvenements journalDesEvenements, Theme theme) {
+	DepotEvenementCommandeLivraisonEnCoursDeTraitement(JournalDesEvenements journalDesEvenements, Theme theme) {
 		super(journalDesEvenements,
 				ReferenceCommandeLivraison.class,
 				CommandeLivraison.class,
@@ -20,7 +20,7 @@ final class InProcessEventSourcedDeliveryOrderRepository extends DepotEvenements
 	}
 
 	@Override
-	public CommandeLivraison findByKitchenOrderRef(ReferenceCommandeCuisine kitchenOrderRef) {
+	public CommandeLivraison findByKitchenOrderRef(ReferenceCommandeCuisine referenceCommandeCuisine) {
 		return null;
 	}
 }

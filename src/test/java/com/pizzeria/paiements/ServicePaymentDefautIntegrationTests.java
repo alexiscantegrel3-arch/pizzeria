@@ -23,7 +23,7 @@ public class ServicePaymentDefautIntegrationTests {
     @BeforeEach
     public void setUp() {
         journal = JounalDesEvenementsEnCours.instance();
-        depot = new InProcessEventSourcedPaymentRepository(journal,
+        depot = new DepotEvenementsPaiementEnCoursDeTraitement(journal,
                 new Theme("paiements"));
         processor = mock(ProcesseurDePaiement.class);
         new ServicePaymentDefaut(processor,

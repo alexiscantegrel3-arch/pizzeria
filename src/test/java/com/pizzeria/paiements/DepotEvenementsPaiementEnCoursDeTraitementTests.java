@@ -17,7 +17,7 @@ import static org.mockito.Mockito.*;
 @DisplayName("The in-process event-sourced payment repository")
 @DisplayNameGeneration(DisplayNameGenerator.IndicativeSentences.class)
 @IndicativeSentencesGeneration(separator = " ", generator = DisplayNameGenerator.ReplaceUnderscores.class)
-public class InProcessEventSourcedPaymentRepositoryTests {
+public class DepotEvenementsPaiementEnCoursDeTraitementTests {
 
     private DepotPaiement repository;
     private JournalDesEvenements journalDesEvenements;
@@ -27,7 +27,7 @@ public class InProcessEventSourcedPaymentRepositoryTests {
     @BeforeEach
     public void setUp() {
         journalDesEvenements = mock(JournalDesEvenements.class);
-        repository = new InProcessEventSourcedPaymentRepository(journalDesEvenements,
+        repository = new DepotEvenementsPaiementEnCoursDeTraitement(journalDesEvenements,
                 new Theme("paiements"));
         ref = repository.nextIdentity();
         paiement = Paiement.builder()

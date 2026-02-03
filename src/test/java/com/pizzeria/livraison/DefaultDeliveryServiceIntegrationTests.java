@@ -31,7 +31,7 @@ public class DefaultDeliveryServiceIntegrationTests {
 	@BeforeEach
 	public void setUp() {
 		eventLog = JounalDesEvenementsEnCours.instance();
-		DepotCommandeLivraison depotCommandeLivraison = new InProcessEventSourcedDeliveryOrderRepository(eventLog,
+		DepotCommandeLivraison depotCommandeLivraison = new DepotEvenementCommandeLivraisonEnCoursDeTraitement(eventLog,
 				new Theme("commandes-livraison"));
 		serviceCommandes = mock(ServiceCommandes.class);
 		serviceCuisine = mock(ServiceCuisine.class);
