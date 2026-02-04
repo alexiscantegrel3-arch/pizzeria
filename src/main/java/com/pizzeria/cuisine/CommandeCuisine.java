@@ -114,7 +114,7 @@ public final class CommandeCuisine implements Agregat {
 
     @Override
     public EtatCommande etat() {
-        return null;
+        return new EtatCommande(etat,onlineOrderRef,ref);
     }
 
     enum Etat {
@@ -153,5 +153,8 @@ public final class CommandeCuisine implements Agregat {
 
     @Value
     static class EtatCommande implements EtatAgregat {
+        Etat etat;
+        ReferenceCommandeEnLigne refEnLigne;
+        ReferenceCommandeCuisine refCuisine;
     }
 }

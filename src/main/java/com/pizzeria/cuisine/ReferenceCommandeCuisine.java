@@ -1,5 +1,6 @@
 package com.pizzeria.cuisine;
 
+import com.pizzeria.infrastructure.domain.services.GenerateurDeReferences;
 import com.pizzeria.infrastructure.repository.ports.Reference;
 import lombok.Value;
 
@@ -8,15 +9,17 @@ import lombok.Value;
  */
 @Value
 public final class ReferenceCommandeCuisine implements Reference {
-    public static final ReferenceCommandeCuisine IDENTITY = new ReferenceCommandeCuisine("");
-    private String reference = null;
+    public static final ReferenceCommandeCuisine IDENTITY = new ReferenceCommandeCuisine();
+    String reference;
 
     public ReferenceCommandeCuisine() {
-        // Use RefStringGenerator here!
+        this.reference = GenerateurDeReferences.genererReference();
+
     }
 
     @SuppressWarnings("SameParameterValue")
     private ReferenceCommandeCuisine(String reference) {
+        this.reference = reference;
     }
 
     @Override

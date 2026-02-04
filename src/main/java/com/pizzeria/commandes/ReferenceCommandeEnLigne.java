@@ -9,7 +9,7 @@ import lombok.Value;
  */
 @Value
 public final class ReferenceCommandeEnLigne implements Reference {
-    public static final ReferenceCommandeEnLigne IDENTITY = new ReferenceCommandeEnLigne("");
+    public static final ReferenceCommandeEnLigne IDENTITY = new ReferenceCommandeEnLigne();
     String reference;
 
     public ReferenceCommandeEnLigne() {

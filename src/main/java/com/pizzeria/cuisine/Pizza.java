@@ -4,6 +4,8 @@ import com.pizzeria.infrastructure.evenements.ports.JournalDesEvenements;
 import com.pizzeria.infrastructure.repository.ports.Agregat;
 import com.pizzeria.infrastructure.repository.ports.EtatAgregat;
 import com.pizzeria.infrastructure.evenements.ports.Theme;
+import com.pizzeria.infrastructure.repository.ports.Aggregat;
+import com.pizzeria.infrastructure.repository.ports.EtatAggregat;
 import lombok.Builder;
 import lombok.NonNull;
 import lombok.Value;
@@ -117,7 +119,7 @@ public final class Pizza implements Agregat {
 
     @Override
     public EtatPizza etat() {
-        return null;
+        return new EtatPizza(ref,size,etat);
     }
 
     enum Size {
@@ -142,5 +144,8 @@ public final class Pizza implements Agregat {
 
     @Value
     static class EtatPizza implements EtatAgregat {
+        ReferencePizza ref;
+        Size size;
+        Etat etat;
     }
 }
