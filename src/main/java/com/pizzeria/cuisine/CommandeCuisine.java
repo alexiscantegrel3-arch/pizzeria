@@ -2,6 +2,7 @@ package com.pizzeria.cuisine;
 
 
 import com.pizzeria.infrastructure.evenements.ports.JournalDesEvenements;
+import com.pizzeria.infrastructure.evenements.adaptateurs.JounalDesEvenementsEnCours;
 import com.pizzeria.infrastructure.repository.ports.Agregat;
 import com.pizzeria.infrastructure.repository.ports.EtatAgregat;
 import com.pizzeria.infrastructure.evenements.ports.Theme;
@@ -13,6 +14,8 @@ import lombok.Singular;
 import lombok.Value;
 import lombok.experimental.NonFinal;
 
+import java.util.ArrayList;
+import java.util.Collection;
 import java.util.List;
 import java.util.function.BiFunction;
 
@@ -51,12 +54,12 @@ public final class CommandeCuisine implements Agregat {
     }
 
     void commencerPreparation() {
-        if(!this.estNouvelle()){
+        if (!this.estNouvelle()) {
             throw new IllegalStateException("Une commande non crée ne peut pas commencer à être préparée");
         }
         this.etat = Etat.EN_PREPARATION;
         assert journalDesEvenements != null;
-        journalDesEvenements.publier(new Theme("kitchen_orders"), new EvenementCommandeCuisinePreparationCommencee(ref));
+        journalDesEvenements.publier(new Theme("commandes-cuisine"), new EvenementCommandeCuisinePreparationCommencee(ref));
     }
 
     boolean estEnPreparation() {
@@ -64,11 +67,11 @@ public final class CommandeCuisine implements Agregat {
     }
 
     void commencerCuisson() {
-        if(!this.estEnPreparation()){
+        if (!this.estEnPreparation()) {
             throw new IllegalStateException("Une commande ne peut pas commencer à être cuite si elle est pas encore en prépration");
         }
         assert this.journalDesEvenements != null;
-        this.journalDesEvenements.publier(new Theme("kitchen_orders"),new EvenementCommandeCuisineCuissonCommencee(this.ref));
+        this.journalDesEvenements.publier(new Theme("commandes-cuisine"), new EvenementCommandeCuisineCuissonCommencee(this.ref));
         this.etat = Etat.EN_CUISSON;
     }
 
@@ -77,11 +80,11 @@ public final class CommandeCuisine implements Agregat {
     }
 
     void commencerAssemblage() {
-        if(!this.estEnCuisson()){
+        if (!this.estEnCuisson()) {
             throw new IllegalStateException("Une commande ne peut pas commencer à être assemblée si elle est pas encore en cuisson");
         }
         assert this.journalDesEvenements != null;
-        this.journalDesEvenements.publier(new Theme("kitchen_orders"),new EvenementCommandeCuisineAssemblageCommence(this.ref));
+        this.journalDesEvenements.publier(new Theme("commandes-cuisine"), new EvenementCommandeCuisineAssemblageCommence(this.ref));
         this.etat = Etat.EN_ASSEMBLAGE;
     }
 
@@ -90,11 +93,11 @@ public final class CommandeCuisine implements Agregat {
     }
 
     void terminerAssemblage() {
-        if(!this.hasStartedAssembly()){
+        if (!this.hasStartedAssembly()) {
             throw new IllegalStateException("Une commande ne peut pas commencer avoir ete fini d'etre assemblée si elle est encore en cours d'assemblage");
         }
         assert this.journalDesEvenements != null;
-        this.journalDesEvenements.publier(new Theme("kitchen_orders"),new EvenementCommandeCuisineAssemblageFini(this.ref));
+        this.journalDesEvenements.publier(new Theme("commandes-cuisine"), new EvenementCommandeCuisineAssemblageFini(this.ref));
         this.etat = Etat.ASSEMBLEE;
     }
 
@@ -104,7 +107,11 @@ public final class CommandeCuisine implements Agregat {
 
     @Override
     public CommandeCuisine identite() {
-        return null;
+        return CommandeCuisine.builder()
+                .ref(ReferenceCommandeCuisine.IDENTITY)
+                .onlineOrderRef(ReferenceCommandeEnLigne.IDENTITY)
+                .journalDesEvenements(JournalDesEvenements.IDENTITY)
+                .build();
     }
 
     @Override
@@ -114,7 +121,7 @@ public final class CommandeCuisine implements Agregat {
 
     @Override
     public EtatCommande etat() {
-        return new EtatCommande(etat,onlineOrderRef,ref);
+        return new EtatCommande(etat, onlineOrderRef, ref);
     }
 
     enum Etat {
@@ -129,32 +136,59 @@ public final class CommandeCuisine implements Agregat {
 
         @Override
         public CommandeCuisine apply(CommandeCuisine commandeCuisine, EvenementCommandeCuisine evenementCommandeCuisine) {
-            return null;
-        }
+            if (evenementCommandeCuisine instanceof EvenementCommandeCuisineAjoutee) {
+                EvenementCommandeCuisineAjoutee event = (EvenementCommandeCuisineAjoutee) evenementCommandeCuisine;
+                CommandeCuisine.builder()
+                        .ref(event.getState().refCuisine)
+                        .onlineOrderRef(event.getState().refEnLigne)
+                        .pizza(CommandeCuisine.Pizza.builder().taille(CommandeCuisine.Pizza.Taille.PETITE).build())
+                        .pizza(CommandeCuisine.Pizza.builder().taille(Pizza.Taille.MOYENNE).build())
+                        .journalDesEvenements(JournalDesEvenements.IDENTITY)
+                        .build();
+            } else if (evenementCommandeCuisine instanceof EvenementCommandeCuisinePreparationCommencee) {
+                commandeCuisine.etat = Etat.EN_PREPARATION;
+                return commandeCuisine;
+            } else if (evenementCommandeCuisine instanceof EvenementCommandeCuisineCuissonCommencee) {
+                commandeCuisine.etat = Etat.EN_CUISSON;
+                return commandeCuisine;
+            } else if (evenementCommandeCuisine instanceof EvenementCommandeCuisineAssemblageCommence) {
+                commandeCuisine.etat = Etat.EN_ASSEMBLAGE;
+                return commandeCuisine;
+            } else if (evenementCommandeCuisine instanceof EvenementCommandeCuisineAssemblageFini) {
+                commandeCuisine.etat = Etat.ASSEMBLEE;
+                return commandeCuisine;
+            }
 
+            throw new IllegalStateException("Commande inconnue");
+
+        }
     }
 
-    /*
-     * Pizza Value Object for OnlineOrder Details Only
-     */
-    @Value
-    public static final class Pizza {
-        Taille taille;
+        /*
+         * Pizza Value Object for OnlineOrder Details Only
+         */
+        @Value
+        public static final class Pizza {
+            Taille taille;
 
-        @Builder
-        private Pizza(@NonNull CommandeCuisine.Pizza.Taille taille) {
-            this.taille = taille;
+            @Builder
+            private Pizza(@NonNull CommandeCuisine.Pizza.Taille taille) {
+                this.taille = taille;
+            }
+
+            public enum Taille {
+                PETITE, MOYENNE, GRANDE
+            }
         }
 
-        public enum Taille {
-            PETITE, MOYENNE, GRANDE
+        @Value
+        static class EtatCommande implements EtatAgregat {
+            Etat etat;
+            ReferenceCommandeEnLigne refEnLigne;
+            ReferenceCommandeCuisine refCuisine;
         }
-    }
 
-    @Value
-    static class EtatCommande implements EtatAgregat {
-        Etat etat;
-        ReferenceCommandeEnLigne refEnLigne;
-        ReferenceCommandeCuisine refCuisine;
-    }
+
 }
+
+

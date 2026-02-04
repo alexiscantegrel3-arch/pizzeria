@@ -4,8 +4,6 @@ import com.pizzeria.infrastructure.evenements.ports.JournalDesEvenements;
 import com.pizzeria.infrastructure.repository.ports.Agregat;
 import com.pizzeria.infrastructure.repository.ports.EtatAgregat;
 import com.pizzeria.infrastructure.evenements.ports.Theme;
-import com.pizzeria.infrastructure.repository.ports.Aggregat;
-import com.pizzeria.infrastructure.repository.ports.EtatAggregat;
 import lombok.Builder;
 import lombok.NonNull;
 import lombok.Value;
@@ -104,7 +102,11 @@ public final class Pizza implements Agregat {
 
     @Override
     public Pizza identite() {
-        return null;
+        return Pizza.builder()
+                .ref(ReferencePizza.IDENTITE)
+                .referenceCommandeCuisine(ReferenceCommandeCuisine.IDENTITY)
+                .size(Size.IDENTITE).journalDesEvenements(JournalDesEvenements.IDENTITY)
+                .build();
     }
 
     @Override

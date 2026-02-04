@@ -9,7 +9,7 @@ import lombok.Value;
  */
 @Value
 public final class ReferenceCommandeCuisine implements Reference {
-    public static final ReferenceCommandeCuisine IDENTITY = new ReferenceCommandeCuisine();
+    public static final ReferenceCommandeCuisine IDENTITY = new ReferenceCommandeCuisine("");
     String reference;
 
     public ReferenceCommandeCuisine() {

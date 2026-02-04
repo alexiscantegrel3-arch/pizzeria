@@ -9,7 +9,7 @@ import lombok.Value;
  */
 @Value
 public final class ReferencePizza implements Reference {
-    public static final ReferencePizza IDENTITE = new ReferencePizza();
+    public static final ReferencePizza IDENTITE = new ReferencePizza("");
     String reference;
 
     public ReferencePizza() {
