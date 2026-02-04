@@ -3,6 +3,7 @@ package com.pizzeria.cuisine;
 import com.pizzeria.infrastructure.evenements.ports.JournalDesEvenements;
 import com.pizzeria.infrastructure.repository.ports.Agregat;
 import com.pizzeria.infrastructure.repository.ports.EtatAgregat;
+import com.pizzeria.infrastructure.evenements.ports.Theme;
 import lombok.Builder;
 import lombok.NonNull;
 import lombok.Value;
@@ -51,7 +52,8 @@ public final class Pizza implements Agregat {
         if(!this.estNouvelle()){
             throw new IllegalStateException("Une pizza qui n'existe pas ne peut pas être en prépration");
         }
-
+        assert this.journalDesEvenements != null;
+        this.journalDesEvenements.publier(new Theme("pizzas"),new EvenementPizzaDressageCommencee(this.ref));
         this.etat = Etat.EN_PREPARATION;
     }
 
@@ -63,6 +65,8 @@ public final class Pizza implements Agregat {
         if(!this.estEnPreparation()){
             throw new IllegalStateException("Une pizza qui n'est pas en préparation ne peut pas être terminée");
         }
+        assert this.journalDesEvenements != null;
+        this.journalDesEvenements.publier(new Theme("pizzas"),new EvenementPizzaDressageFinie(this.ref));
         this.etat = Etat.DRESSEE;
     }
 
@@ -74,6 +78,8 @@ public final class Pizza implements Agregat {
         if(!this.aFiniPreparation()){
             throw new IllegalStateException("Une pizza qui n'a pas fini d'être préparée ne peut pas être cuite");
         }
+        assert this.journalDesEvenements != null;
+        this.journalDesEvenements.publier(new Theme("pizzas"),new EvenementPizzaCuissonCommencee(this.ref));
         this.etat = Etat.EN_CUISSON;
     }
 
@@ -85,6 +91,8 @@ public final class Pizza implements Agregat {
         if(!this.estEnCuisson()){
             throw new IllegalStateException("Une pizza qui n'est pas en cuisson ne peut pas terminer sa cuisson");
         }
+        assert this.journalDesEvenements != null;
+        this.journalDesEvenements.publier(new Theme("pizzas"),new EvenementPizzaCuissonFinie(this.ref));
         this.etat = Etat.CUITE;
     }
 

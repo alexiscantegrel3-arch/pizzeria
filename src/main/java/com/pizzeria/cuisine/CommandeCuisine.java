@@ -67,6 +67,8 @@ public final class CommandeCuisine implements Agregat {
         if(!this.estEnPreparation()){
             throw new IllegalStateException("Une commande ne peut pas commencer à être cuite si elle est pas encore en prépration");
         }
+        assert this.journalDesEvenements != null;
+        this.journalDesEvenements.publier(new Theme("kitchen_orders"),new EvenementCommandeCuisineCuissonCommencee(this.ref));
         this.etat = Etat.EN_CUISSON;
     }
 
@@ -78,6 +80,8 @@ public final class CommandeCuisine implements Agregat {
         if(!this.estEnCuisson()){
             throw new IllegalStateException("Une commande ne peut pas commencer à être assemblée si elle est pas encore en cuisson");
         }
+        assert this.journalDesEvenements != null;
+        this.journalDesEvenements.publier(new Theme("kitchen_orders"),new EvenementCommandeCuisineAssemblageCommence(this.ref));
         this.etat = Etat.EN_ASSEMBLAGE;
     }
 
@@ -89,6 +93,8 @@ public final class CommandeCuisine implements Agregat {
         if(!this.hasStartedAssembly()){
             throw new IllegalStateException("Une commande ne peut pas commencer avoir ete fini d'etre assemblée si elle est encore en cours d'assemblage");
         }
+        assert this.journalDesEvenements != null;
+        this.journalDesEvenements.publier(new Theme("kitchen_orders"),new EvenementCommandeCuisineAssemblageFini(this.ref));
         this.etat = Etat.ASSEMBLEE;
     }
 
