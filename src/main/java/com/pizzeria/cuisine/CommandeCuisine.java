@@ -119,7 +119,7 @@ public final class CommandeCuisine implements Agregat {
 
     @Override
     public EtatCommande etat() {
-        return new EtatCommande(etat, onlineOrderRef, ref);
+        return new EtatCommande(etat, onlineOrderRef, ref, pizzas);
     }
 
     enum Etat {
@@ -135,15 +135,24 @@ public final class CommandeCuisine implements Agregat {
         @Override
         public CommandeCuisine apply(CommandeCuisine commandeCuisine, EvenementCommandeCuisine evenementCommandeCuisine) {
             if (evenementCommandeCuisine instanceof EvenementCommandeCuisineAjoutee) {
-                EvenementCommandeCuisineAjoutee event = (EvenementCommandeCuisineAjoutee) evenementCommandeCuisine;
-                return CommandeCuisine.builder()
-                        .ref(event.getState().refCuisine)
-                        .onlineOrderRef(event.getState().refEnLigne)
-                        .journalDesEvenements(JournalDesEvenements.IDENTITY)
-                        .pizza(CommandeCuisine.Pizza.builder().taille(CommandeCuisine.Pizza.Taille.PETITE).build())
-                        .pizza(CommandeCuisine.Pizza.builder().taille(Pizza.Taille.MOYENNE).build())
+
+                EvenementCommandeCuisineAjoutee event =
+                        (EvenementCommandeCuisineAjoutee) evenementCommandeCuisine;
+
+                EtatCommande state = event.getState();
+
+                CommandeCuisine nouvelleCommande = CommandeCuisine.builder()
+                        .ref(state.refCuisine)
+                        .onlineOrderRef(state.refEnLigne)
+                        .pizzas(state.pizzas)
+                        .journalDesEvenements(commandeCuisine.journalDesEvenements)
                         .build();
-            } else if (evenementCommandeCuisine instanceof EvenementCommandeCuisinePreparationCommencee) {
+
+                nouvelleCommande.etat = state.etat;
+
+                return nouvelleCommande;
+            }
+            else if (evenementCommandeCuisine instanceof EvenementCommandeCuisinePreparationCommencee) {
                 commandeCuisine.etat = Etat.EN_PREPARATION;
                 return commandeCuisine;
             } else if (evenementCommandeCuisine instanceof EvenementCommandeCuisineCuissonCommencee) {
@@ -162,7 +171,9 @@ public final class CommandeCuisine implements Agregat {
         }
     }
 
-        /*
+
+
+    /*
          * Pizza Value Object for OnlineOrder Details Only
          */
         @Value
@@ -180,11 +191,23 @@ public final class CommandeCuisine implements Agregat {
         }
 
         @Value
-        static class EtatCommande implements EtatAgregat {
+        class EtatCommande implements EtatAgregat {
             Etat etat;
             ReferenceCommandeEnLigne refEnLigne;
             ReferenceCommandeCuisine refCuisine;
+            List<Pizza> pizzas;
+
+            EtatCommande(Etat etat,
+                         ReferenceCommandeEnLigne refEnLigne,
+                         ReferenceCommandeCuisine refCuisine,
+                         List<Pizza> pizzas) {
+                this.etat = etat;
+                this.refEnLigne = refEnLigne;
+                this.refCuisine = refCuisine;
+                this.pizzas = pizzas;
+            }
         }
+
 
 
 }
