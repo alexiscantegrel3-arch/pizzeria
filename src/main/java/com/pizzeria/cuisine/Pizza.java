@@ -5,6 +5,7 @@ import com.pizzeria.infrastructure.repository.ports.Agregat;
 import com.pizzeria.infrastructure.repository.ports.EtatAgregat;
 import com.pizzeria.infrastructure.evenements.ports.Theme;
 import lombok.Builder;
+import lombok.EqualsAndHashCode;
 import lombok.NonNull;
 import lombok.Value;
 import lombok.experimental.NonFinal;
@@ -12,6 +13,7 @@ import lombok.experimental.NonFinal;
 import java.util.function.BiFunction;
 
 @Value
+@EqualsAndHashCode(callSuper = false, of = {"ref","referenceCommandeCuisine","size","etat"})
 public final class Pizza implements Agregat {
     ReferencePizza ref;
     ReferenceCommandeCuisine referenceCommandeCuisine;
@@ -105,7 +107,8 @@ public final class Pizza implements Agregat {
         return Pizza.builder()
                 .ref(ReferencePizza.IDENTITE)
                 .referenceCommandeCuisine(ReferenceCommandeCuisine.IDENTITY)
-                .size(Size.IDENTITE).journalDesEvenements(JournalDesEvenements.IDENTITY)
+                .size(Size.IDENTITE)
+                .journalDesEvenements(JournalDesEvenements.IDENTITY)
                 .build();
     }
 
@@ -121,7 +124,7 @@ public final class Pizza implements Agregat {
 
     @Override
     public EtatPizza etat() {
-        return new EtatPizza(ref,size,etat);
+        return new EtatPizza(ref,referenceCommandeCuisine,size,etat);
     }
 
     enum Size {
@@ -140,13 +143,35 @@ public final class Pizza implements Agregat {
 
         @Override
         public Pizza apply(Pizza pizza, EvenementPizza evenementPizza) {
-            return null;
+            if(evenementPizza instanceof EvenementPizzaAjoutee) {
+                EvenementPizzaAjoutee event = (EvenementPizzaAjoutee) evenementPizza;
+                return Pizza.builder()
+                        .ref(event.getState().ref)
+                        .referenceCommandeCuisine(event.getState().getReferenceCommandeCuisine())
+                        .journalDesEvenements(JournalDesEvenements.IDENTITY)
+                        .size(event.getState().getSize())
+                        .build();
+            }else if (evenementPizza instanceof EvenementPizzaCuissonCommencee){
+                    pizza.etat = Etat.EN_CUISSON;
+                    return pizza;
+            }else if (evenementPizza instanceof EvenementPizzaCuissonFinie){
+                pizza.etat = Etat.CUITE;
+                return pizza;
+            } else if (evenementPizza instanceof EvenementPizzaDressageCommencee) {
+                pizza.etat = Etat.EN_PREPARATION;
+                return pizza;
+            }else if(evenementPizza instanceof EvenementPizzaDressageFinie){
+                pizza.etat = Etat.DRESSEE;
+                return pizza;
+            }
+            throw new IllegalStateException("Pizza inconnue");
         }
     }
 
     @Value
     static class EtatPizza implements EtatAgregat {
         ReferencePizza ref;
+        ReferenceCommandeCuisine referenceCommandeCuisine;
         Size size;
         Etat etat;
     }

@@ -8,10 +8,7 @@ import com.pizzeria.infrastructure.repository.ports.EtatAgregat;
 import com.pizzeria.infrastructure.evenements.ports.Theme;
 import com.pizzeria.commandes.ReferenceCommandeEnLigne;
 import com.pizzeria.paiements.PaymentSuccessfulEvent;
-import lombok.Builder;
-import lombok.NonNull;
-import lombok.Singular;
-import lombok.Value;
+import lombok.*;
 import lombok.experimental.NonFinal;
 
 import java.util.ArrayList;
@@ -20,6 +17,7 @@ import java.util.List;
 import java.util.function.BiFunction;
 
 @Value
+@EqualsAndHashCode(callSuper = false, of = {"ref","onlineOrderRef","pizzas","etat"})
 public final class CommandeCuisine implements Agregat {
     ReferenceCommandeCuisine ref;
     ReferenceCommandeEnLigne onlineOrderRef;
@@ -138,12 +136,12 @@ public final class CommandeCuisine implements Agregat {
         public CommandeCuisine apply(CommandeCuisine commandeCuisine, EvenementCommandeCuisine evenementCommandeCuisine) {
             if (evenementCommandeCuisine instanceof EvenementCommandeCuisineAjoutee) {
                 EvenementCommandeCuisineAjoutee event = (EvenementCommandeCuisineAjoutee) evenementCommandeCuisine;
-                CommandeCuisine.builder()
+                return CommandeCuisine.builder()
                         .ref(event.getState().refCuisine)
                         .onlineOrderRef(event.getState().refEnLigne)
+                        .journalDesEvenements(JournalDesEvenements.IDENTITY)
                         .pizza(CommandeCuisine.Pizza.builder().taille(CommandeCuisine.Pizza.Taille.PETITE).build())
                         .pizza(CommandeCuisine.Pizza.builder().taille(Pizza.Taille.MOYENNE).build())
-                        .journalDesEvenements(JournalDesEvenements.IDENTITY)
                         .build();
             } else if (evenementCommandeCuisine instanceof EvenementCommandeCuisinePreparationCommencee) {
                 commandeCuisine.etat = Etat.EN_PREPARATION;

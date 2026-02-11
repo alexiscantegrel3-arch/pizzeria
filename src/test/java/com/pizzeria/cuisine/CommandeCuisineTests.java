@@ -151,7 +151,7 @@ public class CommandeCuisineTests {
     @Tag("Lab4Tests")
     public void accumulator_function_should_return_an_added_kitchen_order() {
         EvenementCommandeCuisineAjoutee orderAddedEvent = new EvenementCommandeCuisineAjoutee(ref, commandeCuisine.etat());
-        assertThat(commandeCuisine.fonctionAccumulateur().apply(commandeCuisine.identite(), orderAddedEvent)).isEqualTo(commandeCuisine);
+        assertThat(commandeCuisine.fonctionAccumulateur().apply(commandeCuisine.identite(),orderAddedEvent)).isEqualTo(commandeCuisine);
     }
 
     @Test
