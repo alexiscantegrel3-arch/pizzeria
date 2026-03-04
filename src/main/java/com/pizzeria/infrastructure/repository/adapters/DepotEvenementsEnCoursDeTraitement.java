@@ -63,7 +63,7 @@ public abstract class DepotEvenementsEnCoursDeTraitement<K extends Reference, T 
     }
 
     @Override
-    public final T findByRef(K ref) {
+    public T findByRef(K ref) {
         return journalDesEvenements.eventsBy(theme)
                 .stream()
                 .map(e -> (U) e)
