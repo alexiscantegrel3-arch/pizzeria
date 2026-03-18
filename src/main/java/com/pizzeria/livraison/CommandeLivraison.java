@@ -6,10 +6,8 @@ import com.pizzeria.infrastructure.repository.ports.EtatAgregat;
 import com.pizzeria.infrastructure.repository.ports.Reference;
 import com.pizzeria.cuisine.ReferenceCommandeCuisine;
 import com.pizzeria.commandes.ReferenceCommandeEnLigne;
-import lombok.Builder;
-import lombok.NonNull;
-import lombok.Singular;
-import lombok.Value;
+import lombok.*;
+import lombok.experimental.NonFinal;
 
 import java.util.List;
 import java.util.function.BiFunction;
@@ -18,7 +16,16 @@ import java.util.function.BiFunction;
  * @author Matt Stine
  */
 @Value
+@EqualsAndHashCode(of = {"ref", "kitchenOrderRef", "onlineOrderRef", "pizzas", "etat"})
 public final class CommandeLivraison implements Agregat {
+
+	ReferenceCommandeLivraison ref;
+	ReferenceCommandeCuisine kitchenOrderRef;
+	ReferenceCommandeEnLigne onlineOrderRef;
+	List<Pizza> pizzas;
+	JournalDesEvenements journalDesEvenements;
+	@NonFinal
+	State etat;
 
 	@Builder
 	private CommandeLivraison(@NonNull ReferenceCommandeLivraison ref,
@@ -26,7 +33,12 @@ public final class CommandeLivraison implements Agregat {
 							  @NonNull ReferenceCommandeEnLigne onlineOrderRef,
 							  @Singular List<Pizza> pizzas,
 							  @NonNull JournalDesEvenements journalDesEvenements) {
-		throw new IllegalStateException("Builder constructor must be implemented!");
+		this.ref = ref;
+		this.kitchenOrderRef = kitchenOrderRef;
+		this.onlineOrderRef = onlineOrderRef;
+		this.pizzas = pizzas;
+		this.journalDesEvenements = journalDesEvenements;
+		this.etat = State.PRET_POUR_LIVRAISON;
 	}
 
 	/**
@@ -34,45 +46,70 @@ public final class CommandeLivraison implements Agregat {
 	 */
 	@SuppressWarnings("unused")
 	private CommandeLivraison() {
+		this.ref = null;
+		this.kitchenOrderRef = null;
+		this.onlineOrderRef = null;
+		this.pizzas = null;
+		this.journalDesEvenements = null;
 	}
 
 	@Override
 	public CommandeLivraison identite() {
-		return null;
+		return CommandeLivraison.builder()
+				.ref(ReferenceCommandeLivraison.IDENTITE)
+				.kitchenOrderRef(ReferenceCommandeCuisine.IDENTITY)
+				.onlineOrderRef(new ReferenceCommandeEnLigne(""))
+				.journalDesEvenements(JournalDesEvenements.IDENTITY)
+				.build();
 	}
 
 	@Override
 	public BiFunction<CommandeLivraison, EvenementCommandeLivraison, CommandeLivraison> fonctionAccumulateur() {
-		return null;
+		return new Accumulateur();
 	}
 
 	@Override
-	public Reference getRef() {
-		return null;
+	public ReferenceCommandeLivraison getRef() {
+		return ref;
 	}
 
 	@Override
 	public OrderState etat() {
-		return null;
+		return new OrderState(ref, kitchenOrderRef, onlineOrderRef, pizzas);
 	}
 
 	boolean isReadyForDelivery() {
-		return false;
+		return this.etat == State.PRET_POUR_LIVRAISON;
 	}
 
 	enum State {
+		PRET_POUR_LIVRAISON
 	}
 
-	private static class Accumulator implements BiFunction<CommandeLivraison, EvenementCommandeLivraison, CommandeLivraison> {
+	private static class Accumulateur implements BiFunction<CommandeLivraison, EvenementCommandeLivraison, CommandeLivraison> {
 
 		@Override
 		public CommandeLivraison apply(CommandeLivraison commandeLivraison, EvenementCommandeLivraison evenementCommandeLivraison) {
-			return null;
+			if (evenementCommandeLivraison instanceof EvenementCommandeLivraisonAjoutee) {
+				EvenementCommandeLivraisonAjoutee event = (EvenementCommandeLivraisonAjoutee) evenementCommandeLivraison;
+				OrderState state = event.getState();
+
+				CommandeLivraison nouvelle = CommandeLivraison.builder()
+						.ref(state.getRef())
+						.kitchenOrderRef(state.getKitchenOrderRef())
+						.onlineOrderRef(state.getOnlineOrderRef())
+						.pizzas(state.getPizzas())
+						.journalDesEvenements(commandeLivraison.journalDesEvenements)
+						.build();
+				nouvelle.etat = State.PRET_POUR_LIVRAISON;
+				return nouvelle;
+			}
+			throw new IllegalStateException("Événement inconnu");
 		}
 	}
 
 	/*
-	 * Pizza Value Object for KitchenOrder Details Only
+	 * Pizza Value Object for DeliveryOrder Details Only
 	 */
 	@Value
 	public static final class Pizza {
@@ -90,5 +127,9 @@ public final class CommandeLivraison implements Agregat {
 
 	@Value
 	static class OrderState implements EtatAgregat {
+		ReferenceCommandeLivraison ref;
+		ReferenceCommandeCuisine kitchenOrderRef;
+		ReferenceCommandeEnLigne onlineOrderRef;
+		List<Pizza> pizzas;
 	}
 }
