@@ -11,6 +11,8 @@ import lombok.EqualsAndHashCode;
 import lombok.NonNull;
 import lombok.Value;
 import lombok.experimental.NonFinal;
+import org.jmolecules.ddd.annotation.AggregateRoot;
+import org.jmolecules.ddd.annotation.Identity;
 
 import java.util.function.BiFunction;
 
@@ -20,9 +22,11 @@ import java.util.function.BiFunction;
 @SuppressWarnings("DefaultAnnotationParam")
 @Value
 @EqualsAndHashCode(callSuper = false, of = {"montant", "etat", "ref"})
+@AggregateRoot
 public final class Paiement implements Agregat {
     Montant montant;
     ProcesseurDePaiement processeurDePaiement;
+    @Identity
     ReferencePaiement ref;
     JournalDesEvenements journalDesEvenements;
     @NonFinal

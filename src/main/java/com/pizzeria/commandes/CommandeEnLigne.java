@@ -12,6 +12,8 @@ import lombok.EqualsAndHashCode;
 import lombok.NonNull;
 import lombok.Value;
 import lombok.experimental.NonFinal;
+import org.jmolecules.ddd.annotation.AggregateRoot;
+import org.jmolecules.ddd.annotation.Identity;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -23,9 +25,11 @@ import java.util.function.BiFunction;
 @SuppressWarnings("DefaultAnnotationParam")
 @Value
 @EqualsAndHashCode(callSuper = false, of = {"type", "pizzas", "etat", "paymentRef"})
+@AggregateRoot
 public final class CommandeEnLigne implements Agregat {
     Type type;
     JournalDesEvenements journalDesEvenements;
+    @Identity
     ReferenceCommandeEnLigne ref;
     List<Pizza> pizzas;
     @NonFinal

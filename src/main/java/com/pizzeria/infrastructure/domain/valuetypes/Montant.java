@@ -3,12 +3,14 @@ package com.pizzeria.infrastructure.domain.valuetypes;
 import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import lombok.Value;
+import org.jmolecules.ddd.annotation.ValueObject;
 
 /**
  * @author Matt Stine
  */
 @Value
 @AllArgsConstructor(access = AccessLevel.PRIVATE)
+@ValueObject
 public final class Montant {
     public static Montant IDENTITY = Montant.of(0, 0);
     int euros;

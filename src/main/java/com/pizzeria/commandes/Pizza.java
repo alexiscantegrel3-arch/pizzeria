@@ -4,11 +4,13 @@ import com.pizzeria.infrastructure.domain.valuetypes.Montant;
 import lombok.Builder;
 import lombok.NonNull;
 import lombok.Value;
+import org.jmolecules.ddd.annotation.ValueObject;
 
 /**
  * @author Matt Stine
  */
 @Value
+@ValueObject
 public final class Pizza {
 
     Size size;

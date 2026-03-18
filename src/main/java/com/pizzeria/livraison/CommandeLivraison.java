@@ -8,6 +8,8 @@ import com.pizzeria.cuisine.ReferenceCommandeCuisine;
 import com.pizzeria.commandes.ReferenceCommandeEnLigne;
 import lombok.*;
 import lombok.experimental.NonFinal;
+import org.jmolecules.ddd.annotation.AggregateRoot;
+import org.jmolecules.ddd.annotation.Identity;
 
 import java.util.List;
 import java.util.function.BiFunction;
@@ -17,8 +19,10 @@ import java.util.function.BiFunction;
  */
 @Value
 @EqualsAndHashCode(of = {"ref", "kitchenOrderRef", "onlineOrderRef", "pizzas", "etat"})
+@AggregateRoot
 public final class CommandeLivraison implements Agregat {
 
+	@Identity
 	ReferenceCommandeLivraison ref;
 	ReferenceCommandeCuisine kitchenOrderRef;
 	ReferenceCommandeEnLigne onlineOrderRef;

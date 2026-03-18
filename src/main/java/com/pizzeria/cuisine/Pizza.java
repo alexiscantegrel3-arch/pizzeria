@@ -9,12 +9,16 @@ import lombok.EqualsAndHashCode;
 import lombok.NonNull;
 import lombok.Value;
 import lombok.experimental.NonFinal;
+import org.jmolecules.ddd.annotation.AggregateRoot;
+import org.jmolecules.ddd.annotation.Identity;
 
 import java.util.function.BiFunction;
 
 @Value
 @EqualsAndHashCode(callSuper = false, of = {"ref","referenceCommandeCuisine","size","etat"})
+@AggregateRoot
 public final class Pizza implements Agregat {
+    @Identity
     ReferencePizza ref;
     ReferenceCommandeCuisine referenceCommandeCuisine;
     Size size;
